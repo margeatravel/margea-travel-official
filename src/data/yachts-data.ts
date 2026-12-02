@@ -317,8 +317,9 @@ export const yachts: Yacht[] = [
     size: "56 ft",
     capacity: 15,
     maxCapacity: 20,
-    image: media("/yachts/pershing-56/pershing-56-principal.jpg"),
+    image: media("/yachts/pershing-56/pershing-56-12.jpg"),
     images: [
+      media("/yachts/pershing-56/pershing-56-12.jpg"),
       media("/yachts/pershing-56/pershing-56-principal.jpg"),
       media("/yachts/pershing-56/pershing-56-02.jpg"),
       media("/yachts/pershing-56/pershing-56-03.jpg"),
@@ -329,6 +330,10 @@ export const yachts: Yacht[] = [
       media("/yachts/pershing-56/pershing-56-08.jpg"),
       media("/yachts/pershing-56/pershing-56-09.jpg"),
       media("/yachts/pershing-56/pershing-56-10.jpg"),
+      media("/yachts/pershing-56/pershing-56-11.jpg"),
+      media("/yachts/pershing-56/pershing-56-13.jpg"),
+      media("/yachts/pershing-56/pershing-56-14.jpg"),
+      media("/yachts/pershing-56/pershing-56-15.jpg"),
     ],
     description:
       "Pershing de 56 pies con aire acondicionado, 3 camarotes y 3 baños. Tarifa para hasta 15 pasajeros, con máximo de 20.",
