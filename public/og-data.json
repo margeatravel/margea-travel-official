@@ -1,0 +1,74 @@
+{
+  "yachts": {
+    "agavero": {
+      "title": "Agavero — Sunseeker 46 ft | Margea Yachts",
+      "description": "46 ft Sunseeker with excellent value for the experience. Rate for up to 15 passengers, maximum 17.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yachts/agavero/agavero-principal.jpg"
+    },
+    "jackie": {
+      "title": "Jackie — Sea Ray Flybridge 48 ft | Margea Yachts",
+      "description": "48 ft Sea Ray Flybridge with a spacious flybridge and large capacity. Rate for up to 15 passengers, maximum 20.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yachts/jackie/jackie-principal.jpg"
+    },
+    "nash": {
+      "title": "Nash — Fairline 52 ft | Margea Yachts",
+      "description": "52 ft Fairline with a sporty style and open spaces. Rate for up to 15 passengers, maximum 20.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yachts/nash/nash-principal.jpg"
+    },
+    "aria": {
+      "title": "Aria — Trojan 50 ft | Margea Yachts",
+      "description": "50 ft Trojan in Cancún. Rate for up to 15 passengers, maximum 20.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yacht-images/yacht-hero.jpg"
+    },
+    "sin-nombre": {
+      "title": "Sin Nombre — Sea Ray 55 ft | Margea Yachts",
+      "description": "55 ft Sea Ray, ideal for groups and celebrations. Rate for up to 18 passengers, maximum 23.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yachts/sin-nombre/sin-nombre-principal.jpg"
+    },
+    "diva": {
+      "title": "Diva — Cranchi 60 ft | Margea Yachts",
+      "description": "60 ft Cranchi, our premium, largest option. Rate for up to 18 passengers, maximum 23.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yachts/diva/diva-principal.jpg"
+    },
+    "pershing-56": {
+      "title": "Pershing 56 — Pershing 56 ft | Margea Yachts",
+      "description": "56 ft Pershing with air conditioning, 3 cabins and 3 bathrooms. Rate for up to 15 passengers, maximum 20.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yachts/pershing-56/pershing-56-12.jpg"
+    }
+  },
+  "tourImages": {
+    "extreme-adventuring": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/extreme-adventuring-cover.jpg",
+    "extreme-horseback-riding": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/horseback-cover.jpg",
+    "private-snorkeling": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/snorkeling-2.png",
+    "snorkeling-adventure": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/snorkeling-adventure-cover.jpg",
+    "cenote-adventuring": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/cenote-1.png",
+    "city-taco-tour": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/taco-tour-cover.jpg",
+    "chichen-itza": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/chichen-itza-pyramid.jpg",
+    "akumal-sea-turtle": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/akumal-turtle-2.jpg",
+    "dolphin-swim-experience": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/dolphin-tulum-5.jpg",
+    "isla-mujeres": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/snorkeling-adventure-cover.jpg",
+    "wave-runner": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/wave-runner-1.jpeg",
+    "mayan-jungle-tour": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/mayan-jungle-tour-1.jpeg",
+    "extreme-snorkeling-package": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/extreme-combo-1.png",
+    "full-experience-two-days": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/extreme-adventuring-1.png",
+    "snorkeling-cenote-package": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/snorkeling-2.png",
+    "whale-shark-snorkeling": "https://margeatravel.com/__l5e/assets-v1/cf807f07-46b4-4f8b-ace1-291b1bca0b4c/whale-shark-cover.webp"
+  },
+  "cars": {
+    "jac-sei-8": {
+      "title": "JAC SEI 8 Limited 2025 — Car Rental Cancún | Margea",
+      "description": "Roomy 7-passenger family SUV, ideal for group trips around Cancún and the Riviera Maya.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yaab-cars/jac_sei_8_2025_roja.png"
+    },
+    "suzuki-ertiga": {
+      "title": "Suzuki Ertiga Boostergreen 2025 — Car Rental Cancún | Margea",
+      "description": "Comfortable 7-passenger family minivan, practical for families and groups.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yaab-cars/susuki_ertiga_2026_beige.png"
+    },
+    "dodge-attitude": {
+      "title": "Dodge Attitude SE 2022 — Car Rental Cancún | Margea",
+      "description": "Economical automatic sedan, practical for getting around the city.",
+      "image": "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/yaab-cars/dodge_attitude_2022_plata.png"
+    }
+  }
+}
