@@ -151,6 +151,36 @@ export const yachtContent: Record<string, { en: YachtContent; es: YachtContent }
       features: includedFeatures.es,
     },
   },
+  "pershing-56": {
+    en: {
+      name: "Pershing 56",
+      description:
+        "56 ft Pershing with air conditioning, 3 cabins and 3 bathrooms. Rate for up to 15 passengers, maximum 20.",
+      features: [
+        "Captain and sailor included",
+        "24 waters, 24 soft drinks and 24 beers",
+        "4 bags of ice",
+        "Air conditioning",
+        "3 cabins and 3 bathrooms",
+        "Kitchen",
+        "Sound system with new speakers and Bluetooth",
+      ],
+    },
+    es: {
+      name: "Pershing 56",
+      description:
+        "Pershing de 56 pies con aire acondicionado, 3 camarotes y 3 baños. Tarifa para hasta 15 pasajeros, con máximo de 20.",
+      features: [
+        "Capitán y marinero incluidos",
+        "24 aguas, 24 refrescos y 24 cervezas",
+        "4 bolsas de hielo",
+        "Aire acondicionado",
+        "3 camarotes y 3 baños",
+        "Cocina",
+        "Sistema de sonido con bocinas nuevas y Bluetooth",
+      ],
+    },
+  },
 };
 
 export const getYachtContent = (yachtId: string, language: "en" | "es"): YachtContent => {
@@ -278,5 +308,44 @@ export const yachts: Yacht[] = [
     ],
     currency: "MXN",
     features: includedFeatures.es,
+  },
+  {
+    id: "pershing-56",
+    name: "Pershing 56",
+    model: "Pershing",
+    marina: "Cancún",
+    size: "56 ft",
+    capacity: 15,
+    maxCapacity: 20,
+    image: media("/yachts/pershing-56/pershing-56-principal.jpg"),
+    images: [
+      media("/yachts/pershing-56/pershing-56-principal.jpg"),
+      media("/yachts/pershing-56/pershing-56-02.jpg"),
+      media("/yachts/pershing-56/pershing-56-03.jpg"),
+      media("/yachts/pershing-56/pershing-56-04.jpg"),
+      media("/yachts/pershing-56/pershing-56-05.jpg"),
+      media("/yachts/pershing-56/pershing-56-06.jpg"),
+      media("/yachts/pershing-56/pershing-56-07.jpg"),
+      media("/yachts/pershing-56/pershing-56-08.jpg"),
+      media("/yachts/pershing-56/pershing-56-09.jpg"),
+      media("/yachts/pershing-56/pershing-56-10.jpg"),
+    ],
+    description:
+      "Pershing de 56 pies con aire acondicionado, 3 camarotes y 3 baños. Tarifa para hasta 15 pasajeros, con máximo de 20.",
+    pricing: [
+      { hours: 4, price: "26,400", note: routeNotes[4] },
+      { hours: 6, price: "39,600", note: routeNotes[6] },
+      { hours: 8, price: "52,800", note: routeNotes[8] },
+    ],
+    currency: "MXN",
+    features: [
+      "Capitán y marinero incluidos",
+      "24 aguas, 24 refrescos y 24 cervezas",
+      "4 bolsas de hielo",
+      "Aire acondicionado",
+      "3 camarotes y 3 baños",
+      "Cocina",
+      "Sistema de sonido con bocinas nuevas y Bluetooth",
+    ],
   },
 ];
