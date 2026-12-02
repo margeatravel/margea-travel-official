@@ -19,9 +19,9 @@ import { AddressAutocomplete, SelectedPlace } from "@/components/AddressAutocomp
 // ============================================
 // CONFIGURABLE PRICING CONSTANTS (EDIT HERE)
 // ============================================
-const BASE_FEE = 395; // Base fee in MXN (formula: 395 + 21/km, min fare 899)
+const BASE_FEE = 395; // Base fee in MXN (formula: 395 + 21/km, min fare 899 per leg)
 const KM_RATE = 21; // Price per kilometer in MXN
-const MIN_FARE = 899; // Minimum fare in MXN (entry cost for any trip)
+const MIN_FARE = 899; // Minimum fare in MXN, applied PER LEG (per direction)
 const STOP_FEE = 200; // Fee per extra stop in MXN
 const ROUND_TRIP_MULTIPLIER = 2; // Multiplier for round trips
 // ============================================
@@ -62,6 +62,7 @@ const translations = {
     distanceRate: "Distance",
     stopsCharge: "Extra Stops",
     roundTripDiscount: "Round Trip",
+    minFarePerLeg: "Minimum fare per leg",
     total: "Total",
     calculating2: "Calculate distance first",
     enterAddresses: "Enter pickup and dropoff to calculate",
@@ -99,6 +100,7 @@ const translations = {
     distanceRate: "Distancia",
     stopsCharge: "Paradas Extra",
     roundTripDiscount: "Viaje Redondo",
+    minFarePerLeg: "Tarifa mínima por trayecto",
     total: "Total",
     calculating2: "Calcular distancia primero",
     enterAddresses: "Ingresa origen y destino para calcular",
@@ -188,29 +190,32 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   };
 
   // Calculate pricing
+  // The minimum fare applies PER LEG (per direction), not to the trip total:
+  // a short round trip costs at least 2 x MIN_FARE.
   const calculatePrice = () => {
     if (distanceKm === null) return null;
 
     const distanceFee = distanceKm * KM_RATE;
     const stopsFee = extraStops * STOP_FEE;
 
-    let subtotal = BASE_FEE + distanceFee;
+    const perLeg = Math.max(Math.round(BASE_FEE + distanceFee), MIN_FARE);
+    const minApplied = perLeg > Math.round(BASE_FEE + distanceFee);
 
-    // Apply round trip multiplier
+    // Apply round trip multiplier to the per-leg price
+    let total = perLeg;
     if (isRoundTrip) {
-      subtotal = subtotal * ROUND_TRIP_MULTIPLIER;
+      total = total * ROUND_TRIP_MULTIPLIER;
     }
 
     // Add stops fee
-    subtotal += stopsFee;
-
-    // Enforce minimum fare
-    const total = Math.max(Math.round(subtotal), MIN_FARE);
+    total += stopsFee;
 
     return {
       baseFee: BASE_FEE,
       distanceFee: Math.round(distanceFee),
       stopsFee,
+      perLeg,
+      minApplied,
       total,
     };
   };
@@ -619,6 +624,12 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
                   </span>
                   <span>${formatPrice(pricing.distanceFee)} MXN</span>
                 </div>
+                {pricing.minApplied && (
+                  <div className="flex justify-between text-primary">
+                    <span>{t.minFarePerLeg}</span>
+                    <span>${formatPrice(pricing.perLeg)} MXN</span>
+                  </div>
+                )}
                 {isRoundTrip && (
                   <div className="flex justify-between text-primary">
                     <span>
