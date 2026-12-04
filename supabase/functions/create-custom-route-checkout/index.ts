@@ -35,14 +35,18 @@ interface CustomRouteCheckoutRequest {
 // Pricing — SAME formula as the site (CustomRouteSection.tsx).
 // The server recomputes the price and never charges below it, so the
 // $899 minimum holds for every route no matter what the browser sends.
-// per leg = max(round(395 + 21/km), 899); round trip x2; +200 per extra stop.
-const BASE_FEE = 395;
-const KM_RATE = 21;
+// per leg = max(round(799 + 13/km), 899); round trip x2; +200 per extra stop.
+const BASE_FEE = 799;
+const KM_RATE = 13;
 const MIN_FARE = 899;
 const STOP_FEE = 200;
 const ROUND_TRIP_MULTIPLIER = 2;
 
-function calculateTotal(distanceKm: number, isRoundTrip: boolean, extraStops: number) {
+function calculateTotal(
+  distanceKm: number,
+  isRoundTrip: boolean,
+  extraStops: number,
+) {
   if (!Number.isFinite(distanceKm) || distanceKm <= 0) {
     throw new Error("Invalid distance_km");
   }
@@ -66,7 +70,11 @@ serve(async (req) => {
 
     // Recompute the price on the server — the charged total is the formula
     // total, never the browser's number and never below the $899/leg minimum.
-    const serverPricing = calculateTotal(data.distance_km, data.is_round_trip, data.extra_stops);
+    const serverPricing = calculateTotal(
+      data.distance_km,
+      data.is_round_trip,
+      data.extra_stops,
+    );
     const totalPriceMxn = serverPricing.total;
     if (data.total_price_mxn !== totalPriceMxn) {
       console.log(`Price corrected server-side: client sent ${data.total_price_mxn}, charging ${totalPriceMxn} (${data.distance_km} km, round trip: ${data.is_round_trip}, stops: ${data.extra_stops})`);

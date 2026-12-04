@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,8 +19,8 @@ import { AddressAutocomplete, SelectedPlace } from "@/components/AddressAutocomp
 // ============================================
 // CONFIGURABLE PRICING CONSTANTS (EDIT HERE)
 // ============================================
-const BASE_FEE = 395; // Base fee in MXN (formula: 395 + 21/km, min fare 899 per leg)
-const KM_RATE = 21; // Price per kilometer in MXN
+const BASE_FEE = 799; // Base fee in MXN (formula: 799 + 13/km, min fare 899 per leg)
+const KM_RATE = 13; // Price per kilometer in MXN
 const MIN_FARE = 899; // Minimum fare in MXN, applied PER LEG (per direction)
 const STOP_FEE = 200; // Fee per extra stop in MXN
 const ROUND_TRIP_MULTIPLIER = 2; // Multiplier for round trips
@@ -111,9 +111,6 @@ const translations = {
   },
 };
 
-// Keywords to detect airport in addresses
-const AIRPORT_KEYWORDS = ["airport", "aeropuerto", "cun", "tqo", "terminal"];
-
 export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const t = translations[language];
   const { toast } = useToast();
@@ -143,14 +140,6 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const [isCalculating, setIsCalculating] = useState(false);
   const [distanceError, setDistanceError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // Check if pickup or dropoff contains airport keywords
-  const isAirportRide = useCallback(() => {
-    const pickupText = pickupPlace?.formattedAddress || pickupPlace?.name || "";
-    const dropoffText = dropoffPlace?.formattedAddress || dropoffPlace?.name || "";
-    const combined = `${pickupText} ${dropoffText}`.toLowerCase();
-    return AIRPORT_KEYWORDS.some((keyword) => combined.includes(keyword));
-  }, [pickupPlace, dropoffPlace]);
 
   // Calculate distance when both places are selected
   useEffect(() => {
