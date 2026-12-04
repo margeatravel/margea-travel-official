@@ -32,6 +32,29 @@ interface CustomRouteCheckoutRequest {
   };
 }
 
+// Pricing — SAME formula as the site (CustomRouteSection.tsx).
+// The server recomputes the price and never charges below it, so the
+// $899 minimum holds for every route no matter what the browser sends.
+// per leg = max(round(395 + 21/km), 899); round trip x2; +200 per extra stop.
+const BASE_FEE = 395;
+const KM_RATE = 21;
+const MIN_FARE = 899;
+const STOP_FEE = 200;
+const ROUND_TRIP_MULTIPLIER = 2;
+
+function calculateTotal(distanceKm: number, isRoundTrip: boolean, extraStops: number) {
+  if (!Number.isFinite(distanceKm) || distanceKm <= 0) {
+    throw new Error("Invalid distance_km");
+  }
+  const stops = Math.max(0, Math.min(5, Math.floor(extraStops ?? 0)));
+  const distanceFee = Math.round(distanceKm * KM_RATE);
+  const perLeg = Math.max(Math.round(BASE_FEE + distanceFee), MIN_FARE);
+  let total = perLeg * (isRoundTrip ? ROUND_TRIP_MULTIPLIER : 1);
+  const stopsFee = stops * STOP_FEE;
+  total += stopsFee;
+  return { total, perLeg, distanceFee, stopsFee };
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -40,6 +63,14 @@ serve(async (req) => {
   try {
     const data: CustomRouteCheckoutRequest = await req.json();
     console.log("Received custom route checkout request:", JSON.stringify(data));
+
+    // Recompute the price on the server — the charged total is the formula
+    // total, never the browser's number and never below the $899/leg minimum.
+    const serverPricing = calculateTotal(data.distance_km, data.is_round_trip, data.extra_stops);
+    const totalPriceMxn = serverPricing.total;
+    if (data.total_price_mxn !== totalPriceMxn) {
+      console.log(`Price corrected server-side: client sent ${data.total_price_mxn}, charging ${totalPriceMxn} (${data.distance_km} km, round trip: ${data.is_round_trip}, stops: ${data.extra_stops})`);
+    }
 
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
     if (!stripeKey) {
@@ -69,10 +100,12 @@ serve(async (req) => {
       time: data.time,
       is_round_trip: String(data.is_round_trip),
       extra_stops: String(data.extra_stops),
-      total_price_mxn: String(data.total_price_mxn),
-      base_fee: String(data.price_breakdown.base_fee),
-      distance_fee: String(data.price_breakdown.distance_fee),
-      stops_fee: String(data.price_breakdown.stops_fee),
+      total_price_mxn: String(totalPriceMxn),
+      base_fee: String(BASE_FEE),
+      distance_fee: String(serverPricing.distanceFee),
+      stops_fee: String(serverPricing.stopsFee),
+      per_leg_mxn: String(serverPricing.perLeg),
+      client_total_price_mxn: String(data.total_price_mxn),
     };
 
     if (data.airline) metadata.airline = data.airline.substring(0, 500);
@@ -92,7 +125,7 @@ serve(async (req) => {
               name: lineName,
               description: description,
             },
-            unit_amount: data.total_price_mxn * 100, // Stripe expects cents
+            unit_amount: totalPriceMxn * 100, // Stripe expects cents
           },
           quantity: 1,
         },
