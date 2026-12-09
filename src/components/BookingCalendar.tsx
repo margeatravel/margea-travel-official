@@ -185,11 +185,8 @@ export function BookingCalendar({
     return minimumNights;
   }, [dateRange?.from, seasonalPricing, minimumNights]);
 
-  // Calculate the lowest available nightly rate for display
-  const lowestRate = seasonalPricing.length > 0
-    ? Math.min(pricePerNight, ...seasonalPricing.map(s => Number(s.price_modifier)))
-    : pricePerNight;
-  const hasSeasonalPricing = seasonalPricing.length > 0;
+  // Price shown in the header: the check-in night once dates are picked, otherwise tonight's price
+  const headerRate = getPriceForDate(dateRange?.from ?? new Date());
 
   const calculateTotal = () => {
     if (!dateRange?.from || !dateRange?.to) return 0;
@@ -369,11 +366,8 @@ export function BookingCalendar({
       <CardHeader>
         <CardTitle>Book Your Stay</CardTitle>
         <div className="flex items-baseline gap-2">
-          {hasSeasonalPricing && (
-            <span className="text-sm text-muted-foreground">From</span>
-          )}
           <span className="text-3xl font-bold text-primary">
-            {formatPrice(lowestRate)}
+            {formatPrice(headerRate)}
           </span>
           <span className="text-muted-foreground">/ night</span>
         </div>

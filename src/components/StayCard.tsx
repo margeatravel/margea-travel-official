@@ -7,6 +7,7 @@ import { useCurrency } from "@/hooks/use-currency";
 import { cn } from "@/lib/utils";
 import { getRatingData } from "@/lib/ratings";
 import { ShareButton } from "@/components/ShareButton";
+import { useCurrentNightlyPrice } from "@/hooks/useCurrentNightlyPrice";
 
 interface StayCardProps {
   id: string;
@@ -41,6 +42,7 @@ export function StayCard({
 }: StayCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const { formatPrice } = useCurrency();
+  const nightlyPrice = useCurrentNightlyPrice(id, pricePerNight, !isDevelopment && !isHotel);
   
   const ratingData = useMemo(() => 
     getRatingData(id, { rating, reviews }), 
@@ -126,9 +128,9 @@ export function StayCard({
                 <span>{guests} guests</span>
               </div>
               <div className="flex items-baseline gap-1 mt-3">
-                {pricePerNight > 0 ? (
+                {nightlyPrice > 0 ? (
                   <>
-                    <span className="font-inter font-bold text-[19px] text-[#1d2839]">{formatPrice(pricePerNight)}</span>
+                    <span className="font-inter font-bold text-[19px] text-[#1d2839]">{formatPrice(nightlyPrice)}</span>
                     <span className="text-[13px] text-[#9aa5b4] font-inter font-normal">/ night</span>
                   </>
                 ) : (
