@@ -245,7 +245,7 @@ export function BookingCalendar({
       const requiredMin = season?.min_nights || minimumNights;
 
       if (nights < requiredMin) {
-        toast.error(`Minimum stay for ${season?.name || 'this period'} is ${requiredMin} nights`);
+        toast.error(`Minimum stay for these dates is ${requiredMin} nights`);
         // Keep from date, clear to date
         setDateRange({ from: range.from, to: undefined });
         return;
@@ -401,10 +401,6 @@ export function BookingCalendar({
             Crossed out dates are already booked
             {dateRange?.from && dynamicMinNights > 1 && (
               <span> • Min. stay: <strong>{dynamicMinNights} nights</strong>
-                {(() => {
-                  const season = getSeasonForDate(dateRange.from!);
-                  return season ? ` (${season.name})` : '';
-                })()}
               </span>
             )}
             {!dateRange?.from && minimumNights > 1 && ` • Minimum stay: ${minimumNights} nights`}
@@ -440,9 +436,6 @@ export function BookingCalendar({
                 <div key={index} className="flex justify-between text-sm">
                   <span>
                     {formatPrice(breakdown.price)} × {breakdown.nights} night{breakdown.nights > 1 ? 's' : ''}
-                    {breakdown.seasonName && (
-                      <span className="text-xs text-primary ml-1">({breakdown.seasonName})</span>
-                    )}
                   </span>
                   <span>{formatPrice(breakdown.price * breakdown.nights)}</span>
                 </div>
