@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -111,6 +111,8 @@ const translations = {
   },
 };
 
+const AIRPORT_KEYWORDS = ["airport", "aeropuerto", "cun", "tqo", "terminal"];
+
 export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const t = translations[language];
   const { toast } = useToast();
@@ -140,6 +142,13 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const [isCalculating, setIsCalculating] = useState(false);
   const [distanceError, setDistanceError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const isAirportRide = useCallback(() => {
+    const pickupText = pickupPlace?.formattedAddress || pickupPlace?.name || "";
+    const dropoffText = dropoffPlace?.formattedAddress || dropoffPlace?.name || "";
+    const combined = `${pickupText} ${dropoffText}`.toLowerCase();
+    return AIRPORT_KEYWORDS.some((keyword) => combined.includes(keyword));
+  }, [pickupPlace, dropoffPlace]);
 
   // Calculate distance when both places are selected
   useEffect(() => {
