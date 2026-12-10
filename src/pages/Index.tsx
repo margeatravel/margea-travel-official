@@ -19,6 +19,7 @@ import { useEffect, useState, useMemo, useRef } from "react";
 import { sortPropertiesByPriority } from "@/utils/cityMapping";
 import { isPropertyHidden } from "@/config/hidden-properties";
 import { media } from "@/lib/media";
+import { BlogCarouselSection } from "@/components/BlogCarouselSection";
 
 // Define the translations object
 const translations = {
@@ -382,6 +383,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Blog - rotating carousel */}
+      <BlogCarouselSection language={language} />
 
       <Footer language={language} />
     </div>

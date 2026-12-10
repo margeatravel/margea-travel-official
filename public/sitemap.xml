@@ -48,4 +48,11 @@
   <url><loc>https://margeatravel.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://margeatravel.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://margeatravel.com/cancellation</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://margeatravel.com/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://margeatravel.com/blog/best-cenotes-riviera-maya</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://margeatravel.com/blog/chichen-itza-day-trip-tips</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://margeatravel.com/blog/puerto-morelos-guide</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://margeatravel.com/blog/akumal-sea-turtles</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://margeatravel.com/blog/why-book-direct</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://margeatravel.com/blog/private-yacht-day-cancun</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
