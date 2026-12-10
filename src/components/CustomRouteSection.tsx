@@ -19,8 +19,8 @@ import { AddressAutocomplete, SelectedPlace } from "@/components/AddressAutocomp
 // ============================================
 // CONFIGURABLE PRICING CONSTANTS (EDIT HERE)
 // ============================================
-const BASE_FEE = 799; // Base fee in MXN (formula: 799 + 13/km, min fare 899 per leg)
-const KM_RATE = 13; // Price per kilometer in MXN
+const BASE_FEE = 799; // Base fee in MXN (formula: 799 + 13.5/km, min fare 899 per leg)
+const KM_RATE = 13.5; // Price per kilometer in MXN
 const MIN_FARE = 899; // Minimum fare in MXN, applied PER LEG (per direction)
 const STOP_FEE = 200; // Fee per extra stop in MXN
 const ROUND_TRIP_MULTIPLIER = 2; // Multiplier for round trips
