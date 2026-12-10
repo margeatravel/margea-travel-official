@@ -1,9 +1,7 @@
 import tourCenoteWaterfall from "@/assets/tour-cenote-waterfall.jpg";
-import tourChichen from "@/assets/tour-chichen.jpg";
-import tourPuertoMorelosBeach from "@/assets/tour-puerto-morelos-beach.jpg";
-import tourSnorkelReef from "@/assets/tour-snorkel-reef.jpg";
 import stayVilla from "@/assets/stay-villa.jpg";
-import tourCatamaran from "@/assets/tour-catamaran.jpg";
+import yachtGroup from "@/assets/bundle-group.jpg";
+import { media } from "@/lib/media";
 
 /**
  * Margea blog posts.
@@ -90,7 +88,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "chichen-itza-day-trip-tips",
-    image: tourChichen,
+    image: media("/tour-images/chichen-itza-pyramid.jpg"),
     date: "2026-12-08",
     readMinutes: 6,
     cta: { to: "/tours/chichen-itza", en: "Book the Chichén Itzá tour", es: "Reserva el tour a Chichén Itzá" },
@@ -157,7 +155,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "puerto-morelos-guide",
-    image: tourPuertoMorelosBeach,
+    image: "/property-images/distrito-morelos/distrito-morelos-02.jpg",
     date: "2026-12-05",
     readMinutes: 4,
     cta: { to: "/stays/puerto-morelos", en: "Stays in Puerto Morelos", es: "Alojamientos en Puerto Morelos" },
@@ -212,7 +210,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "akumal-sea-turtles",
-    image: tourSnorkelReef,
+    image: media("/tour-images/akumal-turtle-cover.jpg"),
     date: "2026-12-02",
     readMinutes: 4,
     cta: { to: "/tours/akumal-sea-turtle", en: "Book the Akumal turtle tour", es: "Reserva el tour de tortugas en Akumal" },
@@ -322,7 +320,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "private-yacht-day-cancun",
-    image: tourCatamaran,
+    image: yachtGroup,
     date: "2026-11-24",
     readMinutes: 4,
     cta: { to: "/yachts", en: "See our yachts", es: "Ver yates" },
