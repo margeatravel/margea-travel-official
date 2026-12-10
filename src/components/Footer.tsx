@@ -83,7 +83,7 @@ export function Footer({ language }: FooterProps) {
               <li><Link to="/concierge" className={linkClass}>{t.concierge}</Link></li>
               <li><Link to="/property-management" className={linkClass}>{t.propertyManagement}</Link></li>
               <li><Link to="/about" className={linkClass}>{t.about}</Link></li>
-              <li><Link to="/blog" className={linkClass}>Blog</Link></li>
+              <li><Link to={`/${language}/blog`} className={linkClass}>Blog</Link></li>
               <li><Link to="/contact" className={linkClass}>{t.contact}</Link></li>
             </ul>
           </div>

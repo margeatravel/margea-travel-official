@@ -11,7 +11,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { BlogCard } from "@/components/BlogCard";
-import { sortedBlogPosts } from "@/data/blog-posts";
+import { postsByLang } from "@/lib/blog";
 import type { Language } from "@/components/LanguageToggle";
 
 const copy = {
@@ -49,7 +49,7 @@ export function BlogCarouselSection({ language }: { language: Language }) {
             <h2 className="font-cormorant font-light text-[32px] md:text-[44px] text-[#1d2839]">{t.title}</h2>
           </div>
           <Link
-            to="/blog"
+            to={`/${language}/blog`}
             className="group hidden sm:flex items-center gap-1.5 font-inter font-medium text-[13px] text-[#1d2839] hover:text-[#b8975a] transition-colors duration-200"
           >
             {t.viewAll}
@@ -64,9 +64,9 @@ export function BlogCarouselSection({ language }: { language: Language }) {
           className="relative"
         >
           <CarouselContent className="-ml-6">
-            {sortedBlogPosts.map((post) => (
+            {postsByLang(language).map((post) => (
               <CarouselItem key={post.slug} className="pl-6 basis-full sm:basis-1/2 lg:basis-1/3">
-                <BlogCard post={post} language={language} />
+                <BlogCard post={post} />
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -90,7 +90,7 @@ export function BlogCarouselSection({ language }: { language: Language }) {
         )}
 
         <Link
-          to="/blog"
+          to={`/${language}/blog`}
           className="sm:hidden flex items-center justify-center gap-1.5 font-inter font-medium text-[13px] text-[#1d2839] hover:text-[#b8975a] transition-colors duration-200 mt-6 min-h-[44px]"
         >
           {t.viewAll}

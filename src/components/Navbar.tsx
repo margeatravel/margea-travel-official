@@ -317,7 +317,7 @@ export function Navbar({ language, onLanguageChange, forceOpaque = false }: Navb
                 )}
               </div>
               <Link to="/about" className={linkClasses}>{t.about}</Link>
-              <Link to="/blog" className={linkClasses}>{t.blog}</Link>
+              <Link to={`/${language}/blog`} className={linkClasses}>{t.blog}</Link>
               <Link to="/contact" className={linkClasses}>{t.contact}</Link>
               <Link to={membersHref} className={linkClasses}>{t.members}</Link>
               {isSignedIn ? (
@@ -481,7 +481,7 @@ export function Navbar({ language, onLanguageChange, forceOpaque = false }: Navb
               )}
             </div>
             <Link to="/about" className="w-full px-6 py-4 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.about}</Link>
-            <Link to="/blog" className="w-full px-6 py-4 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.blog}</Link>
+            <Link to={`/${language}/blog`} className="w-full px-6 py-4 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.blog}</Link>
             <Link to="/contact" className="w-full px-6 py-4 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.contact}</Link>
             <Link to={membersHref} className="w-full px-6 py-4 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>
               {t.members}

@@ -74,6 +74,7 @@ import RequestConfirmation from "./pages/RequestConfirmation";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import BlogLegacyRedirect from "./pages/BlogLegacyRedirect";
 import Contact from "./pages/Contact";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
@@ -186,8 +187,14 @@ const App = () => {
               <Route path="/custom-package" element={<CustomPackage />} />
               <Route path="/request-confirmation" element={<RequestConfirmation />} />
               <Route path="/about" element={<About />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/blog" element={<BlogLegacyRedirect />} />
+              <Route path="/blog/:slug" element={<BlogLegacyRedirect />} />
+              <Route path="/es/blog" element={<Blog lang="es" />} />
+              <Route path="/en/blog" element={<Blog lang="en" />} />
+              <Route path="/es/blog/categoria/:category" element={<Blog lang="es" />} />
+              <Route path="/en/blog/category/:category" element={<Blog lang="en" />} />
+              <Route path="/es/blog/:slug" element={<BlogPost lang="es" />} />
+              <Route path="/en/blog/:slug" element={<BlogPost lang="en" />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/property-request" element={<PropertyRequest />} />
               <Route path="/payment-success" element={<PaymentSuccess />} />

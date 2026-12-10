@@ -1,1 +1,94 @@
-{"rewrites":[{"destination":"/api/og?type=stay&id=:id","has":[{"key":"user-agent","type":"header","value":".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"}],"source":"/stays/:id"},{"destination":"/api/og?type=stay&id=:id","has":[{"key":"user-agent","type":"header","value":".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"}],"source":"/development/:id"},{"destination":"/api/og?type=stay&id=:id","has":[{"key":"user-agent","type":"header","value":".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"}],"source":"/hotel/:id"},{"destination":"/api/og?type=yacht&id=:id","has":[{"key":"user-agent","type":"header","value":".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"}],"source":"/yachts/:id"},{"destination":"/api/og?type=tour&id=:id","has":[{"key":"user-agent","type":"header","value":".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"}],"source":"/tours/:id"},{"destination":"/api/og?type=car&id=:slug","has":[{"key":"user-agent","type":"header","value":".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"}],"source":"/activities/car-rentals/:slug"},{"destination":"/index.html","source":"/(.*)"}]}
+{
+ "rewrites": [
+  {
+   "destination": "/api/og?type=stay&id=:id",
+   "has": [
+    {
+     "key": "user-agent",
+     "type": "header",
+     "value": ".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"
+    }
+   ],
+   "source": "/stays/:id"
+  },
+  {
+   "destination": "/api/og?type=stay&id=:id",
+   "has": [
+    {
+     "key": "user-agent",
+     "type": "header",
+     "value": ".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"
+    }
+   ],
+   "source": "/development/:id"
+  },
+  {
+   "destination": "/api/og?type=stay&id=:id",
+   "has": [
+    {
+     "key": "user-agent",
+     "type": "header",
+     "value": ".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"
+    }
+   ],
+   "source": "/hotel/:id"
+  },
+  {
+   "destination": "/api/og?type=yacht&id=:id",
+   "has": [
+    {
+     "key": "user-agent",
+     "type": "header",
+     "value": ".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"
+    }
+   ],
+   "source": "/yachts/:id"
+  },
+  {
+   "destination": "/api/og?type=tour&id=:id",
+   "has": [
+    {
+     "key": "user-agent",
+     "type": "header",
+     "value": ".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"
+    }
+   ],
+   "source": "/tours/:id"
+  },
+  {
+   "destination": "/api/og?type=car&id=:slug",
+   "has": [
+    {
+     "key": "user-agent",
+     "type": "header",
+     "value": ".*(?i)(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|facebot|pinterest|googlebot).*"
+    }
+   ],
+   "source": "/activities/car-rentals/:slug"
+  },
+  {
+   "source": "/:lang(es|en)/blog",
+   "destination": "/:lang/blog/index.html"
+  },
+  {
+   "source": "/:lang(es|en)/blog/:path*",
+   "destination": "/:lang/blog/:path*/index.html"
+  },
+  {
+   "destination": "/index.html",
+   "source": "/(.*)"
+  }
+ ],
+ "redirects": [
+  {
+   "source": "/blog",
+   "destination": "/en/blog",
+   "permanent": true
+  },
+  {
+   "source": "/blog/:slug",
+   "destination": "/en/blog/:slug",
+   "permanent": true
+  }
+ ]
+}
