@@ -16,7 +16,7 @@ datePublished: 2026-12-08
 dateModified: 2026-12-10
 readingMinutes: 8
 coverImage:
-  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/chichen-itza-pyramid.jpg"
+  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/chichen-itza-kukulkan.jpg"
   alt: "Temple of Kukulcan pyramid on a Chichen Itza day trip from Cancun"
 tldr:
   - "Chichen Itza is open daily from 8 a.m. to 4 p.m., with last entry at 3 p.m. (as of December 2026, per INAH)."

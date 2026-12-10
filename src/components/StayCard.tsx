@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { useCurrency } from "@/hooks/use-currency";
 import { cn } from "@/lib/utils";
 import { getRatingData } from "@/lib/ratings";
+import { mediaImg } from "@/lib/media";
 import { ShareButton } from "@/components/ShareButton";
 
 interface StayCardProps {
@@ -66,7 +67,7 @@ export function StayCard({
           </div>
           
           <img
-            src={image}
+            src={mediaImg(image, 800)}
             alt={title}
             loading="lazy"
             decoding="async"

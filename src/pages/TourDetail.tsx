@@ -8,10 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Star, Clock, Users, Calendar, Globe, Bus, ArrowLeft, Check, X, AlertCircle, Backpack, Info } from "lucide-react";
 import { useState } from "react";
-import tourExtremeAtv from "@/assets/tour-extreme-atv.jpg";
 import tourHorseback from "@/assets/tour-horseback.jpg";
-import tourCenoteWaterfall from "@/assets/tour-cenote-waterfall.jpg";
-import tourSnorkelReef from "@/assets/tour-snorkel-reef.jpg";
 import tourTacos from "@/assets/tour-tacos.jpg";
 import {
   Carousel,
@@ -23,7 +20,7 @@ import {
 import { TourBookingModule } from "@/components/tours/TourBookingModule";
 import { getTourPricing } from "@/data/toursPricing";
 import { whaleSharkCover, whaleSharkGallery } from "@/data/whaleSharkImages";
-import { media } from "@/lib/media";
+import { media, mediaImg } from "@/lib/media";
 
 const translations = {
   en: {
@@ -642,7 +639,7 @@ const getTours = (language: "en" | "es"): Array<{
 }> => [
   {
     id: "extreme-adventuring",
-    image: tourExtremeAtv,
+    image: mediaImg("/tour-images/extreme-adventuring-2.png", 1200),
     galleryImages: [
       media("/tour-images/extreme-adventuring-1.png"),
       media("/tour-images/extreme-adventuring-2.png"),
@@ -663,7 +660,6 @@ const getTours = (language: "en" | "es"): Array<{
     id: "extreme-horseback-riding",
     image: tourHorseback,
     galleryImages: [
-      media("/tour-images/horseback-cover.jpg"),
       media("/tour-images/horseback-1.png"),
       media("/tour-images/horseback-2.png"),
       media("/tour-images/horseback-3.png")
@@ -676,10 +672,9 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "cenote-adventuring",
-    image: tourCenoteWaterfall,
+    image: mediaImg("/tour-images/cenote-1.png", 1200),
     galleryImages: [
       media("/tour-images/cenote-1.png"),
-      media("/tour-images/cenote-cover.jpg"),
       media("/tour-images/cenote-2.png"),
       media("/tour-images/cenote-3.png"),
       media("/tour-images/cenote-4.png"),
@@ -693,11 +688,11 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "snorkeling-adventure",
-    image: media("/tour-images/snorkeling-2.png"),
+    image: mediaImg("/tour-images/snorkeling-2.png", 1200),
     galleryImages: [
-      media("/tour-images/snorkeling-2.png"),
+      mediaImg("/tour-images/snorkeling-2.png", 1200),
       media("/tour-images/snorkeling-1.png"),
-      tourSnorkelReef,
+      media("/tour-images/snorkeling-adventure-cover.jpg"),
       media("/tour-images/snorkeling-3.png"),
       media("/tour-images/snorkeling-4.png")
     ],
@@ -709,11 +704,10 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "private-snorkeling",
-    image: media("/tour-images/snorkeling-2.png"),
+    image: mediaImg("/tour-images/snorkeling-1.png", 1200),
     galleryImages: [
-      media("/tour-images/snorkeling-2.png"),
       media("/tour-images/snorkeling-1.png"),
-      tourSnorkelReef,
+      media("/tour-images/snorkeling-adventure-cover.jpg"),
       media("/tour-images/snorkeling-3.png"),
       media("/tour-images/snorkeling-4.png")
     ],
@@ -820,9 +814,9 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "snorkeling-cenote-package",
-    image: media("/tour-images/snorkeling-2.png"),
+    image: mediaImg("/tour-images/cenote-2.png", 1200),
     galleryImages: [
-      media("/tour-images/snorkeling-2.png"),
+      mediaImg("/tour-images/cenote-2.png", 1200),
       media("/tour-images/cenote-1.png"),
       media("/tour-images/snorkeling-3.png")
     ],

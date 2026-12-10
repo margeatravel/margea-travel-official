@@ -16,7 +16,7 @@ datePublished: 2026-12-02
 dateModified: 2026-12-10
 readingMinutes: 7
 coverImage:
-  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/akumal-turtle-cover.jpg"
+  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/akumal-turtle-2.jpg"
   alt: "Sea turtle in Akumal Bay, where you can swim with turtles in Akumal"
 tldr:
   - "Akumal Bay is a federally protected marine refuge: to swim in the turtle zone you need an authorized guide and a life jacket."

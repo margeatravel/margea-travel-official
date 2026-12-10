@@ -16,7 +16,7 @@ datePublished: 2026-12-08
 dateModified: 2026-12-10
 readingMinutes: 8
 coverImage:
-  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/chichen-itza-pyramid.jpg"
+  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/chichen-itza-kukulkan.jpg"
   alt: "Pirámide de Kukulcán en Chichén Itzá, destino del tour desde Cancún"
 tldr:
   - "Chichén Itzá abre de lunes a domingo de 8:00 a 16:00, con último acceso a las 15:00 (dato a diciembre 2026, INAH)."

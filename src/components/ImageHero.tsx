@@ -1,19 +1,19 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { cn } from "@/lib/utils";
-import { media } from "@/lib/media";
+import { media, mediaImg } from "@/lib/media";
 
 const HERO_SLIDES = [
-  media("/hero-slides/slide-1.jpg"),
-  media("/hero-slides/slide-2.jpg"),
-  media("/hero-slides/slide-3.jpg"),
+  mediaImg("/property-images/anah-beach-restaurant.jpg", 1920),
+  mediaImg("/property-images/isla-mujeres-turtle.jpg", 1920),
+  mediaImg("/property-images/akumal-u3-playa-2.jpg", 1920),
   media("/hero-slides/slide-4.jpg"),
   media("/hero-slides/slide-5.jpg"),
   media("/hero-slides/slide-6.jpg"),
-  media("/hero-slides/slide-7.jpg"),
+  media("/tour-images/chichen-itza-aerial.jpg"),
   media("/hero-slides/slide-8.jpg"),
   media("/hero-slides/slide-9.jpg"),
-  media("/hero-slides/slide-10.jpg"),
-  media("/property-images/sunset-surfer.jpg"),
+  media("/tour-images/snorkeling-reef-hero.jpg"),
+  mediaImg("/property-images/anah-infinity-pool.jpg", 1920),
 ];
 
 interface ImageHeroProps {

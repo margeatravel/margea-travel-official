@@ -23,6 +23,7 @@ import {
 import { toast } from "sonner";
 import { useCurrency } from "@/hooks/use-currency";
 import { useCarouselPreload } from "@/components/OptimizedImage";
+import { media } from "@/lib/media";
 
 const translations = {
   en: {
@@ -95,7 +96,7 @@ export default function DevelopmentDetail() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  useCarouselPreload(development?.image_urls || [], currentImageIndex);
+  useCarouselPreload((development?.image_urls || []).map(media), currentImageIndex);
 
   useEffect(() => {
     fetchDevelopment();
@@ -220,7 +221,7 @@ export default function DevelopmentDetail() {
               <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             </div>
             <img
-            src={development.image_urls[currentImageIndex]}
+            src={media(development.image_urls[currentImageIndex])}
             alt={development.title}
             onLoad={() => setImageLoaded(true)}
             className={cn(

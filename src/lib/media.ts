@@ -18,3 +18,14 @@ export function media(path: string | null | undefined): string {
   if (path.startsWith("http://") || path.startsWith("https://")) return path;
   return `${STORAGE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+// Misma foto servida por el endpoint de transformación de imágenes de
+// Supabase (redimensionada + WebP), para no servir PNG/JPG gigantes en
+// tarjetas y héroe. El archivo original en Storage no se toca.
+export function mediaImg(path: string | null | undefined, width = 800): string {
+  if (!path) return "";
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  const renderBase = STORAGE_URL.replace("/object/public/", "/render/image/public/");
+  return `${renderBase}${clean}?width=${width}&quality=78&format=webp`;
+}

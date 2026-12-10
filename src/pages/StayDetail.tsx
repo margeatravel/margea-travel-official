@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useCarouselPreload } from "@/components/OptimizedImage";
+import { media } from "@/lib/media";
 import { PropertyHouseRules, getCasaAzanikRules } from "@/components/PropertyHouseRules";
 import { isPropertyHidden } from "@/config/hidden-properties";
 import { cn } from "@/lib/utils";
@@ -154,7 +155,7 @@ export default function StayDetail() {
   const [isHotel, setIsHotel] = useState(false);
 
   // Preload adjacent carousel images
-  useCarouselPreload(property?.image_urls || [], currentImageIndex);
+  useCarouselPreload((property?.image_urls || []).map(media), currentImageIndex);
 
   useEffect(() => {
     fetchProperty();
@@ -258,14 +259,14 @@ export default function StayDetail() {
         title={`${property.title} | Margea Stays`}
         description={(property.description || `${property.title} in ${property.location} — ${property.bedrooms} bedrooms, sleeps ${property.max_guests}. Book direct with Margea.`).slice(0, 160)}
         path={`/stays/${property.id}`}
-        image={property.image_urls?.[0]}
+        image={media(property.image_urls?.[0])}
         type="product"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "LodgingBusiness",
           name: property.title,
           description: property.description,
-          image: property.image_urls,
+          image: property.image_urls?.map(media),
           address: { "@type": "PostalAddress", addressLocality: property.location, addressCountry: "MX" },
           numberOfRooms: property.bedrooms,
           priceRange: `$${property.price_per_night} USD / night`,
@@ -301,7 +302,7 @@ export default function StayDetail() {
                 </div>
                 
                 <img
-                src={property.image_urls[currentImageIndex]}
+                src={media(property.image_urls[currentImageIndex])}
                 alt={property.title}
                 loading={currentImageIndex === 0 ? "eager" : "lazy"}
                 decoding="async"

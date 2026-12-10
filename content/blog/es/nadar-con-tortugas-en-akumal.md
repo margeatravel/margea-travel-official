@@ -16,7 +16,7 @@ datePublished: 2026-12-02
 dateModified: 2026-12-10
 readingMinutes: 7
 coverImage:
-  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/akumal-turtle-cover.jpg"
+  src: "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/tour-images/akumal-turtle-2.jpg"
   alt: "Tortuga marina en la bahía de Akumal, nadar con tortugas en Akumal"
 tldr:
   - "La Bahía de Akumal es un Área de Refugio para la Protección de Especies Marinas: para nadar en la zona de tortugas necesitas guía autorizado y chaleco salvavidas."

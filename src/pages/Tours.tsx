@@ -9,7 +9,7 @@ import { akumalTour } from "@/data/akumalTour";
 import { dolphinTour, getTotalReviews as getDolphinTotalReviews, getBestRating as getDolphinBestRating } from "@/data/dolphinTour";
 import { getFromPrice, getCardPricing } from "@/data/toursPricing";
 import { whaleSharkCover } from "@/data/whaleSharkImages";
-import { media } from "@/lib/media";
+import { media, mediaImg } from "@/lib/media";
 
 const translations = {
   en: {
@@ -29,7 +29,7 @@ const translations = {
 const tours = [
   {
     id: "extreme-adventuring",
-    image: media("/tour-images/extreme-adventuring-cover.jpg"),
+    image: mediaImg("/tour-images/extreme-adventuring-2.png", 800),
     title: "Extreme Adventuring",
     subtitle: "ATV, Zipline, Cenote and Mayan Show",
     duration: "4 hours",
@@ -40,7 +40,7 @@ const tours = [
   },
   {
     id: "extreme-horseback-riding",
-    image: media("/tour-images/horseback-cover.jpg"),
+    image: mediaImg("/tour-images/horseback-1.png", 800),
     title: "Extreme Horseback Riding",
     subtitle: "Horseback and ATV circuit, Zipline, cenote and Mayan show",
     duration: "4 hours",
@@ -51,7 +51,7 @@ const tours = [
   },
   {
     id: "private-snorkeling",
-    image: media("/tour-images/snorkeling-2.png"),
+    image: mediaImg("/tour-images/snorkeling-1.png", 800),
     title: "Private Snorkeling",
     subtitle: "Private boat ride & Snorkeling in Puerto Morelos",
     duration: "4 hours",
@@ -85,7 +85,7 @@ const tours = [
   },
   {
     id: "city-taco-tour",
-    image: media("/tour-images/taco-tour-cover.jpg"),
+    image: mediaImg("/tour-images/taco-1.png", 800),
     title: "Beach Taco Tour",
     subtitle: "Beachside tacos & town tour with tequila tasting (From Cancun)",
     duration: "4 hours",
@@ -224,7 +224,7 @@ const packages = [
   },
   {
     id: "snorkeling-cenote-package",
-    image: media("/tour-images/snorkeling-2.png"),
+    image: mediaImg("/tour-images/cenote-2.png", 800),
     title: "Snorkeling Adventure with Cenote Adventure Package",
     subtitle: "Extreme Adventuring Package",
     duration: "6 hours",

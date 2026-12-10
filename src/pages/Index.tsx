@@ -12,9 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Star, Shield, Clock, Award, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { allTourCards } from "@/pages/Tours";
-import tourExtremeAtv from "@/assets/tour-extreme-atv.jpg";
-import tourSnorkelReef from "@/assets/tour-snorkel-reef.jpg";
-import tourCenoteWaterfall from "@/assets/tour-cenote-waterfall.jpg";
+import { media, mediaImg } from "@/lib/media";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState, useMemo, useRef } from "react";
 import { sortPropertiesByPriority } from "@/utils/cityMapping";
@@ -70,7 +68,7 @@ const translations = {
 const popularTours = [
   {
     id: "extreme-adventuring",
-    image: tourExtremeAtv,
+    image: mediaImg("/tour-images/extreme-adventuring-2.png", 800),
     title: "Extreme Adventuring",
     subtitle: "Cuatrimoto, Tirolesa, Cenote y Show Maya",
     duration: "4 horas",
@@ -96,7 +94,7 @@ const popularTours = [
   },
   {
     id: "snorkeling-adventure",
-    image: tourSnorkelReef,
+    image: media("/tour-images/snorkeling-adventure-cover.jpg"),
     title: "Snorkeling Adventure",
     subtitle: "Snorkel en el arrecife más grande de \"Las Américas\"",
     duration: "4 horas",
@@ -117,7 +115,7 @@ const popularTours = [
   },
   {
     id: "cenote-adventuring",
-    image: tourCenoteWaterfall,
+    image: mediaImg("/tour-images/cenote-1.png", 800),
     title: "Cenote Adventuring",
     subtitle: "Experiencia Boutique en 3 Cenotes Privados",
     duration: "4 horas",
