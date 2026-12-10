@@ -86,14 +86,14 @@ const BlogPost = ({ lang }: { lang: Language }) => {
           </div>
         </header>
 
-        <div className="max-w-[1000px] mx-auto px-5 md:px-4 mb-10">
+        <div className="max-w-[760px] mx-auto px-5 md:px-4 mb-10">
           <img
             src={post.coverImage.src}
             alt={post.coverImage.alt}
             width={1600}
             height={900}
             fetchPriority="high"
-            className="w-full aspect-[16/9] object-cover rounded-[12px]"
+            className="w-full aspect-[3/2] object-cover object-center rounded-[12px] bg-[#eef0f3]"
           />
         </div>
 
