@@ -235,6 +235,9 @@ const packages = [
   },
 ];
 
+// All tour cards in display order (also used by the home carousel)
+export const allTourCards = [chichenItzaCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard];
+
 export default function Tours() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];

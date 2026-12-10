@@ -11,6 +11,7 @@ import { ImageHero } from "@/components/ImageHero";
 import { Button } from "@/components/ui/button";
 import { Star, Shield, Clock, Award, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { allTourCards } from "@/pages/Tours";
 import tourExtremeAtv from "@/assets/tour-extreme-atv.jpg";
 import tourSnorkelReef from "@/assets/tour-snorkel-reef.jpg";
 import tourCenoteWaterfall from "@/assets/tour-cenote-waterfall.jpg";
@@ -216,7 +217,17 @@ const Index = () => {
         const text = `${prop.title || ''} ${prop.description || ''}`.toLowerCase();
         return type.includes('villa') || /villa|ocean ?(view|front)|beach ?front|seaside|vista al mar|frente al mar/.test(prop.title?.toLowerCase() || '') || /ocean views?|vista al mar/.test(text.slice(0, 200));
       };
-      const homeIds = new Set((data || []).filter(isVillaOrOceanView).map(p => p.id));
+      const HOME_INCLUDE = [
+        'e9635621-2174-47c8-865e-234237b03ca4', // Riva – 4 bed apartment Puerto Cancún
+        '1d8cb739-c291-4c53-bb71-9867fa304696', // Condo in Azara Tulum
+      ];
+      const HOME_EXCLUDE = ['3d8e07ad-d4a3-4279-ba50-be65b5956ea9']; // Ana y Jose Hotel
+      const homeIds = new Set(
+        (data || [])
+          .filter(p => HOME_INCLUDE.includes(p.id) || isVillaOrOceanView(p))
+          .filter(p => !HOME_EXCLUDE.includes(p.id))
+          .map(p => p.id)
+      );
       const visibleProperties = formattedProperties.filter(p => !isPropertyHidden(p) && homeIds.has(p.id));
       setProperties(visibleProperties);
     } catch (error) {
@@ -307,11 +318,21 @@ const Index = () => {
             </Link>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {popularTours.map((tour) => (
-              <TourCard key={tour.id} {...tour} />
-            ))}
-          </div>
+          <Carousel
+            opts={{ align: "start", loop: true }}
+            plugins={[Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true })]}
+            className="relative"
+          >
+            <CarouselContent className="-ml-6">
+              {allTourCards.map((tour: any) => (
+                <CarouselItem key={tour.id} className="pl-6 basis-full sm:basis-1/2 lg:basis-1/3">
+                  <TourCard {...tour} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex -left-5 bg-white border-[rgba(29,40,57,0.15)] text-[#1d2839]" />
+            <CarouselNext className="hidden md:flex -right-5 bg-white border-[rgba(29,40,57,0.15)] text-[#1d2839]" />
+          </Carousel>
           <Link to="/tours" className="sm:hidden flex items-center justify-center gap-1.5 font-inter font-medium text-[13px] text-[#1d2839] hover:text-[#b8975a] transition-colors duration-200 mt-8 min-h-[44px]">
             {t.viewAllTours}
             <ArrowRight className="h-4 w-4" />
