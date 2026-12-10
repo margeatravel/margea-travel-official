@@ -18,7 +18,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState, useMemo, useRef } from "react";
 import { sortPropertiesByPriority } from "@/utils/cityMapping";
 import { isPropertyHidden } from "@/config/hidden-properties";
-import { media } from "@/lib/media";
+import { yachts } from "@/data/yachts-data";
+import Autoplay from "embla-carousel-autoplay";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { BlogCarouselSection } from "@/components/BlogCarouselSection";
 
 // Define the translations object
@@ -30,7 +32,7 @@ const translations = {
     viewAllStays: "View All Stays",
     popularTours: "Popular Tours & Activities",
     viewAllTours: "View All Tours",
-    featuredYacht: "Featured Yacht Experience",
+    featuredYacht: "Private Yacht Charters",
     viewAllYachts: "View All Yachts",
     whyMargea: "Why Book Direct with Margea?",
     bestPrice: "Best Price Guarantee",
@@ -49,7 +51,7 @@ const translations = {
     viewAllStays: "Ver Todos los Alojamientos",
     popularTours: "Tours y Actividades Populares",
     viewAllTours: "Ver Todos los Tours",
-    featuredYacht: "Experiencia en Yate Destacada",
+    featuredYacht: "Yates Privados",
     viewAllYachts: "Ver Todos los Yates",
     whyMargea: "¿Por qué Reservar Directo con Margea?",
     bestPrice: "Mejor Precio Garantizado",
@@ -136,24 +138,9 @@ const popularTours = [
   },
 ];
 
-const featuredYacht = {
-  id: "diva",
-  name: "Diva",
-  model: "Cranchi",
-  marina: "Cancún",
-  size: "60 ft",
-  capacity: 18,
-  maxCapacity: 23,
-  image: media("/yachts/diva/diva-principal.jpg"),
-  description: "Cranchi de 60 pies, nuestra opción premium de mayor tamaño. Tarifa para hasta 18 pasajeros, con máximo de 23.",
-  pricing: [
-    { hours: 4, price: "16,900" },
-    { hours: 6, price: "18,900" },
-    { hours: 8, price: "19,900" },
-  ],
-  currency: "MXN" as const,
-  features: ["Agua, refrescos y hielo incluidos", "Tripulación profesional", "Puedes llevar alimentos y bebidas (sin vino tinto)"],
-};
+
+// Home yachts: Pershing 56 first, then the rest
+const homeYachts = [...yachts].sort((a, b) => (a.id === "pershing-56" ? -1 : b.id === "pershing-56" ? 1 : 0));
 
 // Simple IntersectionObserver hook for fade-in-up
 function useFadeInUp() {
@@ -222,7 +209,15 @@ const Index = () => {
         isHotel: prop.unit_type === 'hotel',
       })) || [];
 
-      const visibleProperties = formattedProperties.filter(p => !isPropertyHidden(p));
+      // Home: only villas and ocean-view / beachfront properties
+      const isVillaOrOceanView = (prop: any) => {
+        if (prop.unit_type === 'hotel') return false;
+        const type = String(prop.property_type || '').toLowerCase();
+        const text = `${prop.title || ''} ${prop.description || ''}`.toLowerCase();
+        return type.includes('villa') || /villa|ocean ?(view|front)|beach ?front|seaside|vista al mar|frente al mar/.test(prop.title?.toLowerCase() || '') || /ocean views?|vista al mar/.test(text.slice(0, 200));
+      };
+      const homeIds = new Set((data || []).filter(isVillaOrOceanView).map(p => p.id));
+      const visibleProperties = formattedProperties.filter(p => !isPropertyHidden(p) && homeIds.has(p.id));
       setProperties(visibleProperties);
     } catch (error) {
       console.error('Error fetching properties:', error);
@@ -338,9 +333,21 @@ const Index = () => {
             </Link>
           </div>
           
-          <div className="max-w-[680px] mx-auto">
-            <YachtCard {...featuredYacht} />
-          </div>
+          <Carousel
+            opts={{ align: "start", loop: true }}
+            plugins={[Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true })]}
+            className="relative"
+          >
+            <CarouselContent className="-ml-6">
+              {homeYachts.map((yacht) => (
+                <CarouselItem key={yacht.id} className="pl-6 basis-full sm:basis-1/2 lg:basis-1/3">
+                  <YachtCard {...yacht} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex -left-5 bg-white border-[rgba(29,40,57,0.15)] text-[#1d2839]" />
+            <CarouselNext className="hidden md:flex -right-5 bg-white border-[rgba(29,40,57,0.15)] text-[#1d2839]" />
+          </Carousel>
           <Link to="/yachts" className="sm:hidden flex items-center justify-center gap-1.5 font-inter font-medium text-[13px] text-[#1d2839] hover:text-[#b8975a] transition-colors duration-200 mt-8 min-h-[44px]">
             {t.viewAllYachts}
             <ArrowRight className="h-4 w-4" />
