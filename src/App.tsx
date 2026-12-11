@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { FloatingContactButtons } from "@/components/FloatingContactButtons";
 import { CartProvider } from "@/contexts/CartContext";
+import { WhatsAppProvider } from "@/contexts/WhatsAppContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { FloatingCartButton } from "@/components/cart/FloatingCartButton";
 import Index from "./pages/Index";
@@ -122,6 +123,7 @@ const App = () => {
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <WhatsAppProvider>
             <ScrollToTop />
             <FloatingContactButtons />
             <FloatingCartButton />
@@ -237,6 +239,7 @@ const App = () => {
               <Route path="/admin/members" element={<AdminMembers />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </WhatsAppProvider>
           </BrowserRouter>
         </CartProvider>
       </TooltipProvider>
