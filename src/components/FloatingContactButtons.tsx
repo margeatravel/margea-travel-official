@@ -1,15 +1,25 @@
 import { Phone } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useLanguage } from "@/components/LanguageToggle";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { getWhatsAppUrl, getGenericWhatsAppMessage, getTransportWhatsAppMessage } from "@/lib/whatsapp";
+import { useWhatsAppMessage } from "@/contexts/WhatsAppContext";
 
 const PHONE_NUMBER = "+529982334867";
 const TEL_URL = `tel:${PHONE_NUMBER}`;
 
 export function FloatingContactButtons() {
   const { language } = useLanguage();
-  const WHATSAPP_URL = getWhatsAppUrl(language);
+  const { pathname } = useLocation();
+  const { message } = useWhatsAppMessage();
+  // Detail pages set the contextual message (tour/stay name). Otherwise
+  // fall back to the transport quote on transportation pages and to the
+  // generic greeting everywhere else.
+  const fallback = pathname.startsWith("/activities/transportation")
+    ? getTransportWhatsAppMessage(language)
+    : getGenericWhatsAppMessage(language);
+  const WHATSAPP_URL = getWhatsAppUrl(language, message ?? fallback);
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col-reverse gap-3">
       {/* WhatsApp Button */}
