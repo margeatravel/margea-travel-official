@@ -11,6 +11,8 @@ import { dolphinTour, DolphinTourVariant } from "@/data/dolphinTour";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TourBookingModule } from "@/components/tours/TourBookingModule";
 import { getTourPricing } from "@/data/toursPricing";
+import { useSetWhatsAppMessage } from "@/contexts/WhatsAppContext";
+import { getTourWhatsAppMessage } from "@/lib/whatsapp";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 const translations = {
@@ -50,6 +52,8 @@ export default function DolphinTourDetail() {
 
   // Get pricing config for this tour
   const tourPricing = getTourPricing("dolphin-swim-experience");
+
+  useSetWhatsAppMessage(getTourWhatsAppMessage(language, selectedVariant.title));
 
   return (
     <div className="min-h-screen bg-background">

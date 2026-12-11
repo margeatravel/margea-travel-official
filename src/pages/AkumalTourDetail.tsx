@@ -18,6 +18,8 @@ const akumalGalleryImages = [
 import { akumalTour } from "@/data/akumalTour";
 import { TourBookingModule } from "@/components/tours/TourBookingModule";
 import { getTourPricing } from "@/data/toursPricing";
+import { useSetWhatsAppMessage } from "@/contexts/WhatsAppContext";
+import { getTourWhatsAppMessage } from "@/lib/whatsapp";
 import { media } from "@/lib/media";
 
 const translations = {
@@ -52,6 +54,8 @@ export default function AkumalTourDetail() {
 
   // Get pricing config for this tour
   const tourPricing = getTourPricing("akumal-sea-turtle");
+
+  useSetWhatsAppMessage(getTourWhatsAppMessage(language, akumalTour.title));
 
   return (
     <div className="min-h-screen bg-background">

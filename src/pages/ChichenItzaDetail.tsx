@@ -21,6 +21,8 @@ import { chichenItzaTour, ChichenItzaVariant } from "@/data/chichenItzaTour";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TourBookingModule } from "@/components/tours/TourBookingModule";
 import { getTourPricing } from "@/data/toursPricing";
+import { useSetWhatsAppMessage } from "@/contexts/WhatsAppContext";
+import { getTourWhatsAppMessage } from "@/lib/whatsapp";
 import { media } from "@/lib/media";
 
 const translations = {
@@ -62,6 +64,8 @@ export default function ChichenItzaDetail() {
 
   // Get pricing config for this tour
   const tourPricing = getTourPricing("chichen-itza");
+
+  useSetWhatsAppMessage(getTourWhatsAppMessage(language, chichenItzaTour.title));
 
   return (
     <div className="min-h-screen bg-background">

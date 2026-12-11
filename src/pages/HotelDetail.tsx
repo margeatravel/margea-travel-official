@@ -28,6 +28,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getRatingData } from "@/lib/ratings";
+import { useSetWhatsAppMessage } from "@/contexts/WhatsAppContext";
+import { getStayWhatsAppMessage } from "@/lib/whatsapp";
 import { media } from "@/lib/media";
 
 interface Property {
@@ -63,6 +65,8 @@ export default function HotelDetail() {
   const [rooms, setRooms] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [heroIndex, setHeroIndex] = useState(0);
+
+  useSetWhatsAppMessage(hotel ? getStayWhatsAppMessage(language, hotel.title) : null);
 
   // Search state
   const [searchDone, setSearchDone] = useState(false);

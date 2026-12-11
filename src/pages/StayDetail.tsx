@@ -11,6 +11,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useCarouselPreload } from "@/components/OptimizedImage";
+import { useSetWhatsAppMessage } from "@/contexts/WhatsAppContext";
+import { getStayWhatsAppMessage } from "@/lib/whatsapp";
 import { media } from "@/lib/media";
 import { PropertyHouseRules, getCasaAzanikRules } from "@/components/PropertyHouseRules";
 import { isPropertyHidden } from "@/config/hidden-properties";
@@ -153,6 +155,7 @@ export default function StayDetail() {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isDevelopment, setIsDevelopment] = useState(false);
   const [isHotel, setIsHotel] = useState(false);
+  useSetWhatsAppMessage(property ? getStayWhatsAppMessage(language, property.title) : null);
 
   // Preload adjacent carousel images
   useCarouselPreload((property?.image_urls || []).map(media), currentImageIndex);

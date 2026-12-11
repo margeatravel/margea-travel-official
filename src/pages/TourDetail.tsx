@@ -18,6 +18,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { TourBookingModule } from "@/components/tours/TourBookingModule";
+import { useSetWhatsAppMessage } from "@/contexts/WhatsAppContext";
+import { getTourWhatsAppMessage } from "@/lib/whatsapp";
 import { getTourPricing } from "@/data/toursPricing";
 import { whaleSharkCover, whaleSharkGallery } from "@/data/whaleSharkImages";
 import { media, mediaImg } from "@/lib/media";
@@ -837,6 +839,7 @@ export default function TourDetail() {
 
   const tours = getTours(language);
   const tour = tours.find((t) => t.id === id);
+  useSetWhatsAppMessage(tour ? getTourWhatsAppMessage(language, tour.title) : null);
   
   // Get pricing from centralized config
   const tourPricing = id ? getTourPricing(id) : undefined;
