@@ -23,6 +23,8 @@ import {
 import { toast } from "sonner";
 import { useCurrency } from "@/hooks/use-currency";
 import { useCarouselPreload } from "@/components/OptimizedImage";
+import { useSetWhatsAppMessage } from "@/contexts/WhatsAppContext";
+import { getStayWhatsAppMessage } from "@/lib/whatsapp";
 import { media } from "@/lib/media";
 
 const translations = {
@@ -95,6 +97,8 @@ export default function DevelopmentDetail() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageLoaded, setImageLoaded] = useState(false);
+
+  useSetWhatsAppMessage(development ? getStayWhatsAppMessage(language, development.title) : null);
 
   useCarouselPreload((development?.image_urls || []).map(media), currentImageIndex);
 
