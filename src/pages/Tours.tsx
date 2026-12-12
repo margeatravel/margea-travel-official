@@ -10,6 +10,7 @@ import { dolphinTour, getTotalReviews as getDolphinTotalReviews, getBestRating a
 import { getFromPrice, getCardPricing } from "@/data/toursPricing";
 import { whaleSharkCover } from "@/data/whaleSharkImages";
 import { media, mediaImg } from "@/lib/media";
+import { useSearchParams } from "react-router-dom";
 
 const translations = {
   en: {
@@ -241,6 +242,13 @@ export const allTourCards = [chichenItzaCard, whaleSharkCard, akumalCard, dolphi
 export default function Tours() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get("q") || "";
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const matches = (card: any) =>
+    !query || norm(card.title).includes(norm(query)) || norm(card.subtitle || "").includes(norm(query));
+  const filteredPackages = packages.filter(matches);
+  const filteredTours = allTourCards.filter(matches);
 
   return (
     <div className="min-h-screen bg-background">
@@ -259,11 +267,19 @@ export default function Tours() {
 
       <section className="py-16 bg-muted/50">
         <div className="container mx-auto px-4 space-y-12">
+          {query && (
+            <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
+              <span>{language === "es" ? "Resultados para" : "Results for"} "{query}"</span>
+              <button onClick={() => setSearchParams({})} className="underline underline-offset-2 hover:text-foreground transition-colors">
+                {language === "es" ? "Quitar filtros" : "Clear filters"}
+              </button>
+            </div>
+          )}
           {/* Packages Section */}
           <div>
             <h2 className="text-2xl md:text-3xl font-bold mb-4">{t.packagesSection}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {packages.map((pkg) => (
+              {filteredPackages.map((pkg) => (
                 <TourCard key={pkg.id} {...pkg} />
               ))}
             </div>
@@ -273,15 +289,9 @@ export default function Tours() {
           <div>
             <h2 className="text-2xl md:text-3xl font-bold mb-4">{t.toursSection}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              <TourCard {...chichenItzaCard} />
-              <TourCard {...whaleSharkCard} />
-              <TourCard {...akumalCard} />
-              <TourCard {...dolphinCard} />
-              {tours.map((tour) => (
+              {filteredTours.map((tour) => (
                 <TourCard key={tour.id} {...tour} />
               ))}
-              <TourCard {...waveRunnerCard} />
-              <TourCard {...mayanJungleCard} />
             </div>
           </div>
 

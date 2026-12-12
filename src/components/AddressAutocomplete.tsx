@@ -26,6 +26,9 @@ interface AddressAutocompleteProps {
   onChange: (place: SelectedPlace | null) => void;
   error?: string;
   required?: boolean;
+  // Texto inicial (ej. viene del buscador del home); el usuario confirma
+  // eligiendo una sugerencia para que se calcule la distancia.
+  initialText?: string;
 }
 
 const FUNCTION_URL = `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/places-autocomplete`;
@@ -41,8 +44,9 @@ export const AddressAutocomplete = ({
   onChange,
   error,
   required = false,
+  initialText = "",
 }: AddressAutocompleteProps) => {
-  const [inputValue, setInputValue] = useState(value?.formattedAddress || "");
+  const [inputValue, setInputValue] = useState(value?.formattedAddress || initialText);
   const [predictions, setPredictions] = useState<Prediction[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);

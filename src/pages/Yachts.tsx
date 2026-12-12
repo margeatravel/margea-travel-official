@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/LanguageToggle";
 import { yachts } from "@/data/yachts-data";
 import { ActivityHero } from "@/components/ActivityHero";
 import { media } from "@/lib/media";
+import { useSearchParams } from "react-router-dom";
 
 const translations = {
   en: {
@@ -34,6 +35,15 @@ const translations = {
 export default function Yachts() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get("q") || "";
+  const guests = Number(searchParams.get("guests")) || 0;
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const filteredYachts = yachts.filter(
+    (y) =>
+      (!query || norm(y.name).includes(norm(query)) || norm(y.model).includes(norm(query))) &&
+      (!guests || y.maxCapacity >= guests)
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -47,8 +57,20 @@ export default function Yachts() {
       
       <section className="py-16 bg-muted/50">
         <div className="container mx-auto px-4">
+          {(query || guests > 0) && (
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-8 text-sm text-muted-foreground">
+              <span>
+                {language === "es" ? "Resultados" : "Results"}
+                {query && ` "${query}"`}
+                {guests > 0 && ` · ${guests} ${language === "es" ? "personas" : "people"}`}
+              </span>
+              <button onClick={() => setSearchParams({})} className="underline underline-offset-2 hover:text-foreground transition-colors">
+                {language === "es" ? "Quitar filtros" : "Clear filters"}
+              </button>
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {yachts.map((yacht) => (
+            {filteredYachts.map((yacht) => (
               <YachtCard
                 key={yacht.id}
                 id={yacht.id}

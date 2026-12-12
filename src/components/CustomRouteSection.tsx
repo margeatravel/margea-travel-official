@@ -15,6 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AIRLINES } from "@/data/airlines";
 import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
 import { AddressAutocomplete, SelectedPlace } from "@/components/AddressAutocomplete";
+import { useSearchParams } from "react-router-dom";
 
 // ============================================
 // CONFIGURABLE PRICING CONSTANTS (EDIT HERE)
@@ -116,15 +117,19 @@ const AIRPORT_KEYWORDS = ["airport", "aeropuerto", "cun", "tqo", "terminal"];
 export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const t = translations[language];
   const { toast } = useToast();
+  // Prefill desde el buscador del home (?from=&to=&date=&time=&guests=)
+  const [searchParams] = useSearchParams();
+  const initialFrom = searchParams.get("from") || "";
+  const initialTo = searchParams.get("to") || "";
 
   // Form state - use SelectedPlace for address autocomplete
   const [pickupPlace, setPickupPlace] = useState<SelectedPlace | null>(null);
   const [dropoffPlace, setDropoffPlace] = useState<SelectedPlace | null>(null);
   const [isRoundTrip, setIsRoundTrip] = useState(false);
   const [extraStops, setExtraStops] = useState(0);
-  const [passengers, setPassengers] = useState("2");
-  const [date, setDate] = useState<Date>();
-  const [time, setTime] = useState("");
+  const [passengers, setPassengers] = useState(searchParams.get("guests") || "2");
+  const [date, setDate] = useState<Date | undefined>(() => { const d = searchParams.get("date"); return d ? new Date(`${d}T12:00:00`) : undefined; });
+  const [time, setTime] = useState(searchParams.get("time") || "");
   const [fullName, setFullName] = useState("");
   const [whatsappE164, setWhatsappE164] = useState("");
   const [isPhoneValid, setIsPhoneValid] = useState(false);
@@ -346,6 +351,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               placeholder={t.pickupPlaceholder}
               value={pickupPlace}
               onChange={setPickupPlace}
+              initialText={initialFrom}
               required
             />
             <AddressAutocomplete
@@ -353,6 +359,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               placeholder={t.dropoffPlaceholder}
               value={dropoffPlace}
               onChange={setDropoffPlace}
+              initialText={initialTo}
               required
             />
 

@@ -57,6 +57,7 @@ export default function Stays() {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
   const [searchParams, setSearchParams] = useSearchParams();
   const destination = searchParams.get('destination') || '';
+  const query = searchParams.get('q') || '';
   const urlGuests = Number(searchParams.get('guests')) || 0;
 
   useEffect(() => {
@@ -105,6 +106,11 @@ export default function Stays() {
     if (destination) {
       result = result.filter(p => getPropertyCity(p.title, p.location) === destination);
     }
+    if (query) {
+      const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const q = norm(query);
+      result = result.filter(p => norm(p.title).includes(q) || norm(p.location || '').includes(q));
+    }
     if (urlGuests > 0) {
       result = result.filter(p => !p.guests || p.guests >= urlGuests);
     }
@@ -116,7 +122,7 @@ export default function Stays() {
       return result.filter(p => !p.isHotel && !p.isDevelopment);
     }
     return result;
-  }, [properties, activeTab, destination, urlGuests]);
+  }, [properties, activeTab, destination, urlGuests, query]);
 
   const tabs: { key: FilterTab; label: string; icon: React.ReactNode }[] = [
     { key: 'all', label: t.all, icon: null },
@@ -150,11 +156,12 @@ export default function Stays() {
         <div className="container mx-auto px-4">
           
           {/* Active search filters banner */}
-          {(destination || urlGuests > 0) && (
+          {(destination || urlGuests > 0 || query) && (
             <div className="flex flex-wrap items-center justify-center gap-3 mb-8 text-sm text-muted-foreground">
               <span>
                 {t.resultsFor}
                 {destination && ` ${destination.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}`}
+                {query && ` "${query}"`}
                 {urlGuests > 0 && ` · ${urlGuests} ${t.guestsLabel}`}
               </span>
               <button
