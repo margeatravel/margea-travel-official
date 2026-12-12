@@ -59,6 +59,8 @@ export default function Stays() {
   const destination = searchParams.get('destination') || '';
   const query = searchParams.get('q') || '';
   const urlGuests = Number(searchParams.get('guests')) || 0;
+  const urlCheckIn = searchParams.get('checkIn') || '';
+  const urlCheckOut = searchParams.get('checkOut') || '';
 
   useEffect(() => {
     fetchProperties();
@@ -163,6 +165,7 @@ export default function Stays() {
                 {destination && ` ${destination.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}`}
                 {query && ` "${query}"`}
                 {urlGuests > 0 && ` · ${urlGuests} ${t.guestsLabel}`}
+                {urlCheckIn && ` · ${urlCheckIn}${urlCheckOut ? ` → ${urlCheckOut}` : ''}`}
               </span>
               <button
                 onClick={() => setSearchParams({})}

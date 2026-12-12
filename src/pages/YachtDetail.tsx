@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ShareButton } from "@/components/ShareButton";
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -51,6 +51,14 @@ const translations = {
       "Rates valid from December 1, 2026.",
     ],
     durationLabel: "Duration",
+    yourTotal: "Your total",
+    yachtRate: "Yacht rate",
+    extraPassengers: "Extra passengers",
+    pierTax: "Pier tax",
+    specialDate: "Special date",
+    total: "Total",
+    dateLabel: "Date",
+    guestsLabel: "Guests",
   },
   es: {
     backToYachts: "Volver a Yates",
@@ -77,6 +85,14 @@ const translations = {
       "Tarifas vigentes desde el 1 de diciembre de 2026.",
     ],
     durationLabel: "Duración",
+    yourTotal: "Tu total",
+    yachtRate: "Tarifa del yate",
+    extraPassengers: "Pasajeros extra",
+    pierTax: "Impuesto de muelle",
+    specialDate: "Fecha especial",
+    total: "Total",
+    dateLabel: "Fecha",
+    guestsLabel: "Personas",
   },
 };
 
@@ -88,13 +104,14 @@ export default function YachtDetail() {
   const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [appliedMemberCode, setAppliedMemberCode] = useState<MemberCode | null>(null);
+  const [searchParams] = useSearchParams();
   const [bookingData, setBookingData] = useState({
     name: "",
     email: "",
     phone: "",
-    requestedDate: "",
-    guests: "",
-    duration: "",
+    requestedDate: searchParams.get("date") || "",
+    guests: searchParams.get("guests") || "",
+    duration: searchParams.get("hours") || "",
     specialRequests: "",
   });
 
@@ -213,7 +230,17 @@ export default function YachtDetail() {
 
   const selectedPricing =
     yacht.pricing.find((p) => String(p.hours) === bookingData.duration) || yacht.pricing[0];
-  const selectedSubtotal = Number(selectedPricing.price.replace(/,/g, "")) || 1000;
+  const baseRate = Number(selectedPricing.price.replace(/,/g, "")) || 0;
+  const guestCount = parseInt(bookingData.guests, 10) || 0;
+  const extraPassengers = Math.max(0, guestCount - yacht.capacity);
+  const extraPassengersTotal = extraPassengers * 1000;
+  const pierTaxTotal = guestCount * 200;
+  const monthDay = bookingData.requestedDate.slice(5);
+  const isSpecialDate = ["12-24", "12-31", "01-01"].includes(monthDay);
+  const specialDateTotal = isSpecialDate ? 2000 : 0;
+  const grandTotal = baseRate + extraPassengersTotal + pierTaxTotal + specialDateTotal;
+  const selectedSubtotal = grandTotal || baseRate || 1000;
+  const money = (n: number) => `$${n.toLocaleString("en-US")} ${yacht.currency}`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -386,9 +413,79 @@ export default function YachtDetail() {
                     </div>
                   </div>
 
+                  {/* Resumen tipo checkout: fecha, horas y personas precargadas del buscador */}
                   <div className="space-y-3">
-                    <Button 
-                      variant="navy" 
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="space-y-1">
+                        <Label htmlFor="cardDate">{t.dateLabel}</Label>
+                        <Input
+                          id="cardDate"
+                          type="date"
+                          value={bookingData.requestedDate}
+                          onChange={(e) => setBookingData({ ...bookingData, requestedDate: e.target.value })}
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <Label htmlFor="cardGuests">{t.guestsLabel}</Label>
+                        <Input
+                          id="cardGuests"
+                          type="number"
+                          min="1"
+                          max={yacht.maxCapacity}
+                          value={bookingData.guests}
+                          onChange={(e) => setBookingData({ ...bookingData, guests: e.target.value })}
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <Label htmlFor="cardDuration">{t.durationLabel}</Label>
+                      <select
+                        id="cardDuration"
+                        value={bookingData.duration || String(selectedPricing.hours)}
+                        onChange={(e) => setBookingData({ ...bookingData, duration: e.target.value })}
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        {yacht.pricing.map((price) => (
+                          <option key={price.hours} value={String(price.hours)}>
+                            {price.hours} {t.hours} — ${price.price} {yacht.currency}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="rounded-lg bg-muted/50 p-4 space-y-2 text-sm">
+                      <div className="font-semibold">{t.yourTotal}</div>
+                      <div className="flex justify-between">
+                        <span>{t.yachtRate} · {selectedPricing.hours} {t.hours}</span>
+                        <span>{money(baseRate)}</span>
+                      </div>
+                      {extraPassengers > 0 && (
+                        <div className="flex justify-between">
+                          <span>{t.extraPassengers} × {extraPassengers}</span>
+                          <span>{money(extraPassengersTotal)}</span>
+                        </div>
+                      )}
+                      {guestCount > 0 && (
+                        <div className="flex justify-between">
+                          <span>{t.pierTax} × {guestCount}</span>
+                          <span>{money(pierTaxTotal)}</span>
+                        </div>
+                      )}
+                      {isSpecialDate && (
+                        <div className="flex justify-between">
+                          <span>{t.specialDate}</span>
+                          <span>{money(specialDateTotal)}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between border-t border-border pt-2 font-bold text-base">
+                        <span>{t.total}</span>
+                        <span>{money(grandTotal)}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <Button
+                      variant="navy"
                       size="lg" 
                       className="w-full"
                       onClick={() => setIsBookingDialogOpen(true)}

@@ -58,6 +58,11 @@ const translations = {
     typeLabel: { stays: "Stay", tours: "Tour", yachts: "Yacht", transport: "Transport", destination: "Destination" },
     airport: "Cancún Airport",
     airportTransport: "Airport transportation",
+    pickYacht: "Pick your yacht",
+    pickTour: "Pick your tour",
+    pickCity: "Pick a city",
+    fromPrice: "From",
+    peopleShort: "people",
   },
   es: {
     tabs: { stays: "Estancias", tours: "Tours", yachts: "Yates", transport: "Transporte" },
@@ -79,6 +84,11 @@ const translations = {
     typeLabel: { stays: "Estancia", tours: "Tour", yachts: "Yate", transport: "Transporte", destination: "Destino" },
     airport: "Aeropuerto de Cancún",
     airportTransport: "Transporte al aeropuerto",
+    pickYacht: "Escoge tu yate",
+    pickTour: "Escoge tu tour",
+    pickCity: "Escoge una ciudad",
+    fromPrice: "Desde",
+    peopleShort: "personas",
   },
 };
 
@@ -140,17 +150,25 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  const dateParams = () => {
+  const dateParams = (target: Tab | "destination" = tab) => {
     const p = new URLSearchParams();
-    if (tab === "stays") {
+    if (target === "stays" || target === "destination") {
       if (dateRange?.from) p.set("checkIn", format(dateRange.from, "yyyy-MM-dd"));
       if (dateRange?.to) p.set("checkOut", format(dateRange.to, "yyyy-MM-dd"));
-    } else if (singleDate) {
-      p.set("date", format(singleDate, "yyyy-MM-dd"));
+      if (guests) p.set("guests", String(guests));
+    } else {
+      if (singleDate) p.set("date", format(singleDate, "yyyy-MM-dd"));
+      // El módulo de reserva de tours lee "adults"; yates/transporte, "guests".
+      if (guests) p.set(target === "tours" ? "adults" : "guests", String(guests));
+      if (target === "yachts") p.set("hours", hours);
     }
-    if (guests) p.set("guests", String(guests));
-    if (tab === "yachts") p.set("hours", hours);
     return p;
+  };
+
+  const goWithParams = (path: string, target: Tab | "destination") => {
+    const p = dateParams(target);
+    const sep = path.includes("?") ? "&" : "?";
+    navigate(p.toString() ? `${path}${sep}${p.toString()}` : path);
   };
 
   const suggestions = useMemo<Suggestion[]>(() => {
@@ -184,9 +202,7 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
 
   const goSuggestion = (s: Suggestion) => {
     setOpenSuggestions(false);
-    const p = dateParams();
-    const sep = s.path.includes("?") ? "&" : "?";
-    navigate(p.toString() ? `${s.path}${sep}${p.toString()}` : s.path);
+    goWithParams(s.path, s.type);
   };
 
   const handleSearch = () => {
@@ -275,6 +291,22 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
   );
 
   const separator = <div className="hidden lg:block w-px h-8 bg-white/[0.18]" />;
+
+  const qNorm = normalize(query.trim());
+  const pickerYachts = yachts.filter(
+    (y) => !qNorm || normalize(y.name).includes(qNorm) || normalize(y.model).includes(qNorm)
+  );
+  const pickerTours = (allTourCards as any[]).filter(
+    (tour) => !qNorm || normalize(tour.title).includes(qNorm) || normalize(tour.subtitle || "").includes(qNorm)
+  );
+  const tourFromPrice = (tour: any) =>
+    tour.pricing?.shared?.currentPrice || tour.pricing?.currentPrice || 0;
+
+  const pickerCardClass =
+    "shrink-0 w-44 text-left rounded-[12px] overflow-hidden bg-white shadow-lg hover:-translate-y-0.5 transition-transform duration-200";
+  const pickerLabel = (text: string) => (
+    <div className="text-left text-white text-sm font-inter mb-2 drop-shadow">{text}</div>
+  );
 
   return (
     <div ref={boxRef} className="relative">
@@ -399,6 +431,17 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
                   <CalendarIcon className="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70 z-10 pointer-events-none" />
                   {dateButton(t.date, singleDate ? format(singleDate, "MMM dd") : undefined)}
                 </div>
+                <div className="relative w-20">
+                  <Users className="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70 z-10 pointer-events-none" />
+                  <input
+                    type="number"
+                    min="1"
+                    value={guests}
+                    onChange={(e) => setGuests(parseInt(e.target.value))}
+                    aria-label={t.people}
+                    className={cn(fieldClass, "[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none")}
+                  />
+                </div>
                 <div className="relative w-28">
                   <Clock className="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70 z-10 pointer-events-none" />
                   <input
@@ -465,6 +508,71 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
           </div>
         </div>
       </div>
+
+      {/* Selector directo por pestaña: yates/tours para escoger, ciudades en estancias */}
+      {tab === "yachts" && pickerYachts.length > 0 && (
+        <div className="mt-4">
+          {pickerLabel(t.pickYacht)}
+          <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1">
+            {pickerYachts.map((y) => {
+              const price = y.pricing.find((pr) => String(pr.hours) === hours) || y.pricing[0];
+              return (
+                <button key={y.id} type="button" className={pickerCardClass}
+                  onClick={() => goWithParams(`/yachts/${y.id}`, "yachts")}>
+                  <img src={y.image} alt={y.name} loading="lazy" className="h-24 w-full object-cover" />
+                  <span className="block p-3">
+                    <span className="block text-sm font-semibold text-black truncate">{y.name}</span>
+                    <span className="block text-xs text-black/55 truncate">{y.model} · {y.size} · {y.capacity}–{y.maxCapacity} {t.peopleShort}</span>
+                    <span className="block mt-1 text-sm font-bold text-black">${price.price} {y.currency} <span className="text-xs font-normal text-black/55">· {price.hours} {t.hours.toLowerCase()}</span></span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {tab === "tours" && pickerTours.length > 0 && (
+        <div className="mt-4">
+          {pickerLabel(t.pickTour)}
+          <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1">
+            {pickerTours.map((tour) => (
+              <button key={tour.id} type="button" className={pickerCardClass}
+                onClick={() => goWithParams(`/tours/${tour.id}`, "tours")}>
+                <img src={tour.image} alt={tour.title} loading="lazy" className="h-24 w-full object-cover" />
+                <span className="block p-3">
+                  <span className="block text-sm font-semibold text-black truncate">{tour.title}</span>
+                  <span className="block text-xs text-black/55 truncate">{tour.duration}</span>
+                  {tourFromPrice(tour) > 0 && (
+                    <span className="block mt-1 text-sm font-bold text-black">{t.fromPrice} ${tourFromPrice(tour).toLocaleString()}</span>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tab === "stays" && (
+        <div className="mt-4">
+          {pickerLabel(t.pickCity)}
+          <div className="flex flex-wrap gap-2">
+            {DESTINATIONS.map((d) => (
+              <button key={d.value} type="button"
+                onClick={() => onSearch?.({
+                  destination: d.value,
+                  checkIn: dateRange?.from ? format(dateRange.from, "yyyy-MM-dd") : "",
+                  checkOut: dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "",
+                  guests,
+                })}
+                className="px-4 py-2 rounded-full text-sm font-inter text-white border border-white/[0.35] bg-white/[0.18] hover:bg-white/[0.3] transition-all duration-200"
+                style={{ backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}>
+                {d.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
