@@ -96,6 +96,8 @@ serve(async (req) => {
 
     // Build metadata
     const metadata: Record<string, string> = {
+      source: "web",
+      kind: "transport",
       route_type: "custom",
       full_name: data.full_name.substring(0, 500),
       whatsapp_e164: data.whatsapp_e164.substring(0, 500),

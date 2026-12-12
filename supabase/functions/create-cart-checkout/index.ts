@@ -231,7 +231,10 @@ serve(async (req: Request) => {
 
     // Merge extra metadata from checkout summary page
     const sessionMetadata: Record<string, string> = {
+      source: "web",
+      kind: "cart",
       cart_checkout: "true",
+      items_json: JSON.stringify(items).slice(0, 490),
       items_count: items.length.toString(),
       items_summary: itemsSummary,
     };

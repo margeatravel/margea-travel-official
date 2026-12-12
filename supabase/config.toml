@@ -56,3 +56,9 @@ verify_jwt = false
 
 [functions.send-car-rental-notification]
 verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.create-tour-checkout]
+verify_jwt = false

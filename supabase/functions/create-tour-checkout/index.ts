@@ -110,6 +110,8 @@ const handler = async (req: Request): Promise<Response> => {
       success_url: `${origin}/tours/booking-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: data.returnUrl,
       metadata: {
+        source: "web",
+        kind: "tour",
         tour_id: data.tourId,
         tour_title: data.tourTitle,
         variant_id: data.variantId,

@@ -102,6 +102,8 @@ const handler = async (req: Request): Promise<Response> => {
       success_url: `${req.headers.get("origin")}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${req.headers.get("origin")}/stays/${bookingData.propertyId}`,
       metadata: {
+        source: "web",
+        kind: "stay",
         propertyId: bookingData.propertyId,
         propertyTitle: bookingData.propertyTitle,
         checkIn: bookingData.checkIn,
