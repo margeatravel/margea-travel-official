@@ -23,7 +23,7 @@ tldr:
   - "Los meses con menos sargazo suelen ser de noviembre a abril; julio y agosto son los más fuertes."
   - "Cada tour tiene su edad mínima: en varios tours de aventura y snorkel de nuestro sitio va de 4 a 6 años."
   - "Si eres turista extranjero, Visitax se paga también por los niños: unos 294 MXN por persona."
-  - "No tomen agua de la llave y lleven tu propia silla de auto."
+  - "No tomen agua de la llave y lleven su propia silla de auto."
 cta:
   type: stays
   text: "Encuentra un departamento con cocina y alberca para tu familia y reserva directo, sin comisiones de plataforma."
