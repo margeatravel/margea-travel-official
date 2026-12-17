@@ -54,7 +54,7 @@ export function ImageHero({ children, title, subtitle }: ImageHeroProps) {
   }, [imagesLoaded]);
 
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[100svh] md:h-screen flex items-center justify-center overflow-hidden">
       {/* Stacked background images */}
       {HERO_SLIDES.map((src, i) => (
         <div
@@ -78,10 +78,10 @@ export function ImageHero({ children, title, subtitle }: ImageHeroProps) {
       />
 
       {/* Content */}
-      <div className="relative z-20 w-full px-5 md:px-4 flex flex-col items-center pt-6 md:pt-0" style={{ marginTop: "-10vh" }}>
+      <div className="relative z-20 w-full px-5 md:px-4 flex flex-col items-center pt-28 pb-10 md:pt-0 md:pb-0 md:-mt-[10vh]">
         {/* Eyebrow */}
         <div
-          className="flex items-center gap-3 mb-6 mt-10 md:mt-0 opacity-0 translate-y-4"
+          className="flex items-center gap-3 mb-6 mt-0 opacity-0 translate-y-4"
           style={{ animation: "heroFadeUp 0.6s ease-out 0.4s forwards" }}
         >
           <span className="block w-10 h-px bg-white/30" />
@@ -108,10 +108,10 @@ export function ImageHero({ children, title, subtitle }: ImageHeroProps) {
 
         {/* Search bar */}
         <div
-          className="w-full max-w-5xl mt-[120px] md:mt-10 opacity-0 translate-y-3 scale-[0.92] md:scale-100 origin-top"
+          className="w-full max-w-5xl mt-10 opacity-0 translate-y-3 scale-[0.92] md:scale-100 origin-top"
           style={{ animation: "heroFadeUp 0.6s ease-out 1.05s forwards" }}
         >
-          <div className="mt-8 md:mt-0">
+          <div className="mt-0">
             {children}
           </div>
         </div>
