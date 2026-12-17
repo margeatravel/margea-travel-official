@@ -75,7 +75,9 @@ const handler = async (req: Request): Promise<Response> => {
       supabaseClient
         .from("external_bookings")
         .select("id, check_in, check_out, summary, external_id, source_name, source_url")
-        .eq("property_id", propertyId),
+        .eq("property_id", propertyId)
+        // Never re-export what came from the Margea Operaciones export link (it imports this feed back: loop)
+        .not("source_url", "ilike", "%togmuxhqyfiozxciwcwf%"),
     ]);
 
     if (bookingsRes.error) {
