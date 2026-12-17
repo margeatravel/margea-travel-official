@@ -87,7 +87,21 @@ const handler = async (req: Request): Promise<Response> => {
     const providedSyncSecret = req.headers.get("x-sync-secret") ?? "";
 
     const isServiceRole = token && token === serviceRoleKey;
-    const isScheduledCaller = syncSecret.length > 0 && providedSyncSecret === syncSecret;
+    let isScheduledCaller = syncSecret.length > 0 && providedSyncSecret === syncSecret;
+
+    // Fallback: the cron job's secret is verified against its SHA-256 stored in
+    // public.internal_job_secrets (RLS on, no public access), so the env secret is optional.
+    if (!isScheduledCaller && providedSyncSecret.length >= 32 && serviceRoleKey) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(providedSyncSecret));
+      const providedHash = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const adminClient = createClient(supabaseUrl, serviceRoleKey);
+      const { data: secretRow } = await adminClient
+        .from("internal_job_secrets")
+        .select("secret_sha256")
+        .eq("name", "ical_sync")
+        .maybeSingle();
+      isScheduledCaller = !!secretRow && secretRow.secret_sha256 === providedHash;
+    }
 
     if (!isServiceRole && !isScheduledCaller) {
       if (!token) {
