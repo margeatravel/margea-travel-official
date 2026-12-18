@@ -222,19 +222,25 @@ export function DetourGolfCartSection({ language }: { language: Language }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             <div>
-              <div className="grid grid-cols-2 gap-3">
-                <img
-                  src="https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/detour/detour-four-perfil.png"
-                  alt="Detour Four golf cart in Tulum"
-                  className="w-full h-full rounded-xl border border-border object-cover"
-                  loading="lazy"
-                />
-                <img
-                  src="https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/detour/detour-four-en-selva.jpg"
-                  alt="Detour Four golf cart in the Tulum jungle"
-                  className="w-full h-full rounded-xl border border-border object-cover"
-                  loading="lazy"
-                />
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                {[
+                  "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/detour/detour-four-perfil.png",
+                  "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/detour/detour-four-en-selva.jpg",
+                  "https://www.detour.com.mx/detour/img/blog/renta-1.jpg",
+                  "https://www.detour.com.mx/detour/img/blog/costos-2.jpg",
+                  "https://www.detour.com.mx/detour/img/blog/tres-dias-2.jpg",
+                  "https://www.detour.com.mx/detour/img/blog/aeropuerto-2.jpg",
+                  "https://www.detour.com.mx/detour/img/blog/tres-dias-1.jpg",
+                  "https://detour.com.mx/detour/img/blog/carrito-o-coche-2-v2.jpg",
+                ].map((src, i) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={`Detour Four golf cart in Tulum ${i + 1}`}
+                    className="w-full aspect-[4/3] rounded-xl border border-border object-cover"
+                    loading="lazy"
+                  />
+                ))}
               </div>
               <p className="mt-4 text-lg">
                 {t.from} <strong className="text-primary text-2xl">{money(PRICES.low.day)}</strong>
