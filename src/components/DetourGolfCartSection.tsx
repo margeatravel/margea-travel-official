@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ShieldCheck, Clock, Users, Zap, MapPin, MessageCircle, CreditCard, Minus, Plus } from "lucide-react";
+import { ShieldCheck, Clock, Users, Zap, MapPin, MessageCircle, CreditCard, Minus, Plus, CheckCircle2, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -85,6 +85,12 @@ const translations = {
     orWhatsApp: "or ask us on WhatsApp",
     fillError: "Please fill in date, name and email",
     checkoutError: "Failed to initiate payment",
+    confirming: "Confirming your payment...",
+    paidTitle: "Payment received!",
+    paidText: "We are confirming availability and will email you within 24 hours with the final confirmation. If no cart is available, your payment is refunded in full.",
+    reference: "Booking reference",
+    paidNow: "Paid online",
+    confirmError: "We could not confirm automatically. Please contact us with your payment receipt.",
     waIntro: "Hi Margea, I want to rent a Detour golf cart in Tulum:",
   },
   es: {
@@ -123,6 +129,12 @@ const translations = {
     orWhatsApp: "o pregúntanos por WhatsApp",
     fillError: "Completa fecha, nombre y correo electrónico",
     checkoutError: "No se pudo iniciar el pago",
+    confirming: "Confirmando tu pago...",
+    paidTitle: "¡Pago recibido!",
+    paidText: "Estamos confirmando la disponibilidad y te escribiremos en menos de 24 horas con la confirmación final. Si no hubiera carrito, se te reembolsa el pago completo.",
+    reference: "Número de referencia",
+    paidNow: "Pagado en línea",
+    confirmError: "No pudimos confirmar automáticamente. Contáctanos con tu comprobante de pago.",
     waIntro: "Hola Margea, quiero rentar un carrito de golf Detour en Tulum:",
   },
 };
@@ -141,6 +153,34 @@ export function DetourGolfCartSection({ language }: { language: Language }) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
+  const [confirmation, setConfirmation] = useState<null | {
+    confirmationNumber: string; date: string; mode: string; days: number;
+    totalMxn: number; paidMxn: number; securityDepositMxn: number | null;
+  }>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [confirmFailed, setConfirmFailed] = useState(false);
+  const confirmStarted = useRef(false);
+
+  // Return from Stripe (?detour=success&session_id=...): record the booking
+  // and trigger confirmation emails. Idempotent on the server.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("session_id");
+    if (params.get("detour") !== "success" || !sessionId || confirmStarted.current) return;
+    confirmStarted.current = true;
+    setConfirming(true);
+    supabase.functions
+      .invoke("confirm-detour-payment", { body: { sessionId } })
+      .then(({ data, error }) => {
+        if (error || data?.error || !data?.confirmationNumber) {
+          setConfirmFailed(true);
+          return;
+        }
+        setConfirmation(data);
+      })
+      .catch(() => setConfirmFailed(true))
+      .finally(() => setConfirming(false));
+  }, []);
 
   const high = isHighSeason(date);
   const season: Season = high ? "high" : seasonChoice;
@@ -219,6 +259,31 @@ export function DetourGolfCartSection({ language }: { language: Language }) {
         <div className="max-w-5xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">{t.title}</h2>
           <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-10">{t.subtitle}</p>
+
+          {(confirming || confirmation || confirmFailed) && (
+            <div className="max-w-2xl mx-auto mb-10 rounded-xl border border-border p-5 text-center bg-background">
+              {confirming ? (
+                <p className="flex items-center justify-center gap-2 text-muted-foreground">
+                  <Loader2 className="w-5 h-5 animate-spin" /> {t.confirming}
+                </p>
+              ) : confirmation ? (
+                <>
+                  <CheckCircle2 className="w-10 h-10 text-green-500 mx-auto mb-2" />
+                  <h3 className="font-bold text-xl">{t.paidTitle}</h3>
+                  <p className="text-muted-foreground mt-1">{t.paidText}</p>
+                  <p className="mt-3 text-sm text-muted-foreground">{t.reference}</p>
+                  <p className="text-2xl font-bold text-primary">{confirmation.confirmationNumber}</p>
+                  <p className="mt-2 text-sm">
+                    {confirmation.date} · {confirmation.mode === "day" ? `${confirmation.days} ${t.days.toLowerCase()}` : t.sixHours}
+                    {" · "}{t.paidNow}: <strong>{money(confirmation.paidMxn)}</strong>
+                    {confirmation.securityDepositMxn ? <> · {t.depositOnDelivery}: {money(confirmation.securityDepositMxn)}</> : null}
+                  </p>
+                </>
+              ) : (
+                <p className="text-destructive">{t.confirmError}</p>
+              )}
+            </div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             <div>
