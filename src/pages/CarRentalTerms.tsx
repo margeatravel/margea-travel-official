@@ -11,7 +11,7 @@ const translations = {
       about: {
         title: "1. About this rental service",
         content:
-          "Car rentals booked on Margea Travel are operated by YAAB Rental Car Cancún. Margea Travel acts as an intermediary: we take your booking and your 50% deposit, and YAAB delivers the car, confirms availability and provides the service under its own lease contract (contrato de arrendamiento), which you sign at delivery. YAAB Rental Car Cancún — Carretera Cancún–Tulum 786, Cancún, Quintana Roo 77504. WhatsApp +52 998 104 9534, reservas@yaabcar.mx.",
+          "Car rentals booked on Margea Travel are operated by YAAB Rental Car Cancún. Margea Travel acts as an intermediary: we take your booking and your 3-day rental advance, and YAAB delivers the car, confirms availability and provides the service under its own lease contract (contrato de arrendamiento), which you sign at delivery. YAAB Rental Car Cancún — Carretera Cancún–Tulum 786, Cancún, Quintana Roo 77504. WhatsApp +52 998 104 9534, reservas@yaabcar.mx.",
       },
       requirements: {
         title: "2. Requirements",
@@ -21,12 +21,12 @@ const translations = {
       booking: {
         title: "3. Booking, payment and availability",
         content:
-          "To confirm a reservation, a 50% deposit is paid online through Margea (Stripe). The remaining 50% is paid at delivery, in cash or by bank transfer to YAAB. Daily rates are in MXN and the minimum rental is 3 days. Availability is confirmed with YAAB within 24 hours; if no car is available, your deposit is refunded in full.",
+          "To reserve a car, an advance of 3 days of rent is paid online through Margea (Stripe), whether the rental lasts 3 or 10 days. At delivery you pay the remaining rental days plus the refundable security deposit, in cash or by bank transfer to YAAB. Daily rates are in MXN and the minimum rental is 3 days. Availability is confirmed with YAAB within 24 hours; if no car is available, your deposit is refunded in full.",
       },
       deposit: {
         title: "4. Security deposit",
         content:
-          "Depending on the vehicle, a refundable security deposit may apply. When it applies, YAAB informs the amount before delivery; it is not charged online. It is refunded after the rental, once the car is inspected and returned in the conditions set in the contract.",
+          "Depending on the vehicle, a refundable security deposit may apply. When it applies, it is paid at delivery together with the remaining rental days; it is not charged online. It is refunded after the rental, once the car is inspected and returned in the conditions set in the contract.",
       },
       insurance: {
         title: "5. Insurance and mileage",
@@ -68,7 +68,7 @@ const translations = {
       about: {
         title: "1. Sobre este servicio de renta",
         content:
-          "Las rentas de autos reservadas en Margea Travel son operadas por YAAB Rental Car Cancún. Margea Travel actúa como intermediario: nosotros tomamos tu reserva y tu anticipo del 50%, y YAAB entrega el auto, confirma la disponibilidad y presta el servicio bajo su propio contrato de arrendamiento, que se firma a la entrega. YAAB Rental Car Cancún — Carretera Cancún–Tulum 786, Cancún, Quintana Roo 77504. WhatsApp +52 998 104 9534, reservas@yaabcar.mx.",
+          "Las rentas de autos reservadas en Margea Travel son operadas por YAAB Rental Car Cancún. Margea Travel actúa como intermediario: nosotros tomamos tu reserva y tu anticipo de 3 días de renta, y YAAB entrega el auto, confirma la disponibilidad y presta el servicio bajo su propio contrato de arrendamiento, que se firma a la entrega. YAAB Rental Car Cancún — Carretera Cancún–Tulum 786, Cancún, Quintana Roo 77504. WhatsApp +52 998 104 9534, reservas@yaabcar.mx.",
       },
       requirements: {
         title: "2. Requisitos",
@@ -78,12 +78,12 @@ const translations = {
       booking: {
         title: "3. Reserva, pago y disponibilidad",
         content:
-          "Para confirmar una reserva se paga un anticipo del 50% en línea a través de Margea (Stripe). El 50% restante se paga a la entrega, en efectivo o por transferencia bancaria a YAAB. Las tarifas por día son en MXN y la renta mínima es de 3 días. La disponibilidad se confirma con YAAB en menos de 24 horas; si no hay auto disponible, se te reembolsa el anticipo completo.",
+          "Para apartar un auto se paga en línea un anticipo de 3 días de renta a través de Margea (Stripe), ocupes el auto 3 o 10 días. Al entregarte la unidad cubres el resto de los días de renta y el depósito en garantía reembolsable, en efectivo o por transferencia bancaria a YAAB. Las tarifas por día son en MXN y la renta mínima es de 3 días. La disponibilidad se confirma con YAAB en menos de 24 horas; si no hay auto disponible, se te reembolsa el anticipo completo.",
       },
       deposit: {
         title: "4. Depósito en garantía",
         content:
-          "Según el vehículo, puede aplicar un depósito en garantía reembolsable. Cuando aplica, YAAB informa el monto antes de la entrega; no se cobra en línea. Se reembolsa al finalizar la renta, una vez revisada la unidad y siempre que se entregue en las condiciones establecidas en el contrato.",
+          "Según el vehículo, puede aplicar un depósito en garantía reembolsable. Cuando aplica, se cubre a la entrega junto con el resto de los días de renta; no se cobra en línea. Se reembolsa al finalizar la renta, una vez revisada la unidad y siempre que se entregue en las condiciones establecidas en el contrato.",
       },
       insurance: {
         title: "5. Seguro y kilometraje",

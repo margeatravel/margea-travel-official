@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CarCard } from "@/components/CarCard";
+import { DetourGolfCartSection } from "@/components/DetourGolfCartSection";
 import { ActivityHero } from "@/components/ActivityHero";
 import { Button } from "@/components/ui/button";
 import { Car, Mail, Phone, ShieldCheck, Fuel, Clock, Users } from "lucide-react";
@@ -27,7 +28,7 @@ const translations = {
     disclaimer: "Daily rates in MXN. Minimum rental 3 days. Availability subject to confirmation with YAAB within 24 hours.",
     termsTitle: "Good to know",
     terms: [
-      "50% deposit online to confirm — the remaining 50% at delivery (cash or bank transfer to YAAB).",
+      "To reserve, you pay 3 days of rent online — whether you rent 3 or 10 days. At delivery you pay the remaining days plus the refundable security deposit (cash or bank transfer to YAAB).",
       "Insurance included and unlimited mileage on all cars.",
       "Delivery and return 24h in Cancún (airport, hotels, Hotel Zone).",
       "18+ years old, valid driver's license and official ID (INE or passport).",
@@ -52,7 +53,7 @@ const translations = {
     disclaimer: "Tarifas por día en MXN. Renta mínima 3 días. Disponibilidad sujeta a confirmación con YAAB en menos de 24 horas.",
     termsTitle: "Lo que debes saber",
     terms: [
-      "Anticipo del 50% en línea para confirmar — el 50% restante a la entrega (efectivo o transferencia a YAAB).",
+      "Para apartar pagas 3 días de renta en línea, ocupes el auto 3 o 10 días. Al entregarte la unidad cubres el resto de los días y el depósito en garantía reembolsable (efectivo o transferencia a YAAB).",
       "Seguro incluido y kilometraje libre en todos los autos.",
       "Entrega y devolución 24 h en Cancún (aeropuerto, hoteles, Zona Hotelera).",
       "18 años o más, licencia de conducir vigente e identificación oficial (INE o pasaporte).",
@@ -172,6 +173,8 @@ const CarRentals = () => {
           <p className="text-center text-sm text-muted-foreground mt-10">{t.disclaimer}</p>
         </div>
       </section>
+
+      <DetourGolfCartSection language={language} />
 
       {/* Terms */}
       <section className="py-16 bg-muted/20">

@@ -47,7 +47,7 @@ const handler = async (req: Request): Promise<Response> => {
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
             <h1 style="color: white; margin: 0; font-size: 28px;">🔴 Nueva Reserva de Coche</h1>
-            <p style="color: white; margin: 10px 0 0 0; font-size: 16px;">Anticipo del 50% pagado — falta confirmar disponibilidad con YAAB</p>
+            <p style="color: white; margin: 10px 0 0 0; font-size: 16px;">Anticipo de 3 días de renta pagado — falta confirmar disponibilidad con YAAB</p>
           </div>
           <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 10px 10px;">
             <div style="padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
@@ -87,11 +87,11 @@ const handler = async (req: Request): Promise<Response> => {
                 <td style="padding: 12px;">${money(booking.total_mxn)}</td>
               </tr>
               <tr style="background: #f0f4ff;">
-                <td style="padding: 12px; font-weight: bold; color: #333;">Anticipo pagado (50%):</td>
+                <td style="padding: 12px; font-weight: bold; color: #333;">Anticipo pagado (3 días de renta):</td>
                 <td style="padding: 12px; font-weight: bold; color: #667eea; font-size: 18px;">${money(booking.deposit_paid_mxn)}</td>
               </tr>
               <tr>
-                <td style="padding: 12px; color: #666;"><strong>Saldo a la entrega (50%):</strong></td>
+                <td style="padding: 12px; color: #666;"><strong>Resto de días a la entrega:</strong></td>
                 <td style="padding: 12px;">${money(booking.balance_due_mxn)} (efectivo o transferencia a YAAB)</td>
               </tr>
               ${booking.security_deposit_mxn ? `<tr>
@@ -125,7 +125,7 @@ const handler = async (req: Request): Promise<Response> => {
           </div>
           <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 10px 10px;">
             <p style="font-size: 16px; color: #333; line-height: 1.6;">
-              Recibimos tu anticipo del 50% para rentar <strong>${booking.car_name}</strong>.
+              Recibimos tu anticipo de 3 días de renta para rentar <strong>${booking.car_name}</strong>.
               Estamos confirmando la disponibilidad con YAAB y te escribiremos en menos de 24 horas
               con la confirmación final. Si no hubiera auto disponible, te reembolsamos el anticipo completo.
             </p>
@@ -156,11 +156,11 @@ const handler = async (req: Request): Promise<Response> => {
                 <td style="padding: 12px;">${money(booking.total_mxn)}</td>
               </tr>
               <tr style="background: #f0f4ff;">
-                <td style="padding: 12px; font-weight: bold; color: #333;">Anticipo pagado (50%):</td>
+                <td style="padding: 12px; font-weight: bold; color: #333;">Anticipo pagado (3 días de renta):</td>
                 <td style="padding: 12px; font-weight: bold; color: #667eea; font-size: 18px;">${money(booking.deposit_paid_mxn)}</td>
               </tr>
               <tr>
-                <td style="padding: 12px; color: #666;"><strong>Saldo a la entrega (50%):</strong></td>
+                <td style="padding: 12px; color: #666;"><strong>Resto de días a la entrega:</strong></td>
                 <td style="padding: 12px;">${money(booking.balance_due_mxn)} (efectivo o transferencia a YAAB)</td>
               </tr>
               ${booking.security_deposit_mxn ? `<tr>

@@ -29,6 +29,7 @@ const FALLBACK_CARS: Record<string, { id: string; name: string; trim: string; ye
   "jac-sei-8": { id: "jac-sei-8", name: "JAC SEI 8", trim: "Limited", year: 2025, pricePerDay: 1850, deposit: 5000, minDays: 3 },
   "suzuki-ertiga": { id: "suzuki-ertiga", name: "Suzuki Ertiga", trim: "Boostergreen", year: 2025, pricePerDay: 1500, deposit: null, minDays: 3 },
   "dodge-attitude": { id: "dodge-attitude", name: "Dodge Attitude", trim: "SE", year: 2022, pricePerDay: 650, deposit: null, minDays: 3 },
+  "hyundai-tucson": { id: "hyundai-tucson", name: "Hyundai Tucson", trim: "Limited", year: 2023, pricePerDay: 1499, deposit: 5000, minDays: 3 },
 };
 
 const parseLocalDate = (s: string) => {
@@ -98,8 +99,11 @@ serve(async (req) => {
     // 3-day quoter totals do not form a consistent discount rule, so the
     // exact discount rule is pending confirmation with YAAB.
     const totalMxn = totalDays * pricePerDay;
-    const depositMxn = Math.round(totalMxn / 2); // 50% advance via Stripe
-    const balanceDueMxn = totalMxn - depositMxn; // 50% on delivery (cash/transfer to YAAB)
+    // Santiago 18 Dec 2026: advance = 3 days of rent, whether the rental is 3 or 10 days.
+    // At delivery the client pays the remaining days + refundable security deposit.
+    const advanceDays = Math.min(3, totalDays);
+    const depositMxn = advanceDays * pricePerDay;
+    const balanceDueMxn = totalMxn - depositMxn;
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
       apiVersion: "2025-08-27.basil",
@@ -126,8 +130,8 @@ serve(async (req) => {
           price_data: {
             currency: "mxn",
             product_data: {
-              name: `Anticipo 50% — Renta ${carName}`,
-              description: `${totalDays} días (${body.pickupDate} – ${body.returnDate}) | Total $${totalMxn.toLocaleString("es-MX")} MXN | Saldo a la entrega: $${balanceDueMxn.toLocaleString("es-MX")} MXN`,
+              name: `Anticipo 3 días — Renta ${carName}`,
+              description: `${totalDays} días (${body.pickupDate} – ${body.returnDate}) | Total $${totalMxn.toLocaleString("es-MX")} MXN | A la entrega: resto de días $${balanceDueMxn.toLocaleString("es-MX")} MXN${deposit != null ? ` + depósito en garantía reembolsable $${deposit.toLocaleString("es-MX")} MXN` : " + depósito en garantía reembolsable"}`,
             },
             unit_amount: depositMxn * 100,
           },
@@ -151,6 +155,7 @@ serve(async (req) => {
         pricePerDay: pricePerDay.toString(),
         totalMxn: totalMxn.toString(),
         depositMxn: depositMxn.toString(),
+        advanceDays: advanceDays.toString(),
         balanceDueMxn: balanceDueMxn.toString(),
         securityDepositMxn: deposit != null ? deposit.toString() : "",
         driverName: body.driverName,

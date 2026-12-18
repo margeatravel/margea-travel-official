@@ -21,7 +21,7 @@ const translations = {
       use: {
         title: "3. How we use your information",
         content:
-          "To process and manage your booking, confirm availability with YAAB, send your booking confirmation and updates, and process the 50% deposit securely.",
+          "To process and manage your booking, confirm availability with YAAB, send your booking confirmation and updates, and process the 3-day rental advance securely.",
       },
       sharing: {
         title: "4. Who we share it with",
@@ -63,7 +63,7 @@ const translations = {
       use: {
         title: "3. Cómo usamos tu información",
         content:
-          "Para procesar y gestionar tu reserva, confirmar la disponibilidad con YAAB, enviarte la confirmación y actualizaciones de tu reserva, y procesar el anticipo del 50% de forma segura.",
+          "Para procesar y gestionar tu reserva, confirmar la disponibilidad con YAAB, enviarte la confirmación y actualizaciones de tu reserva, y procesar el anticipo de 3 días de renta de forma segura.",
       },
       sharing: {
         title: "4. Con quién la compartimos",

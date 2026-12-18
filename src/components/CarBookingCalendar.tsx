@@ -48,13 +48,13 @@ const translations = {
     notesPlaceholder: "Flight number, hotel, special requests...",
     pricePerDay: "Price per day",
     total: "Rental total",
-    depositNow: "Deposit due now (50%)",
-    balanceDelivery: "Balance on delivery (50%)",
-    balanceNote: "Cash or bank transfer to YAAB at delivery",
-    securityDeposit: "Security deposit (refundable, not charged online)",
+    depositNow: "Advance to reserve (3 days of rent)",
+    balanceDelivery: "Remaining days, due on delivery",
+    balanceNote: "Remaining days + refundable security deposit are paid at delivery (cash or bank transfer to YAAB)",
+    securityDeposit: "Security deposit (refundable, paid on delivery)",
     securityDepositNote: "YAAB will inform the amount before delivery",
     selectDatesFirst: "Select dates to see total",
-    bookButton: "Book — pay 50% deposit",
+    bookButton: "Book — pay 3-day advance",
     processing: "Processing...",
     confirmNote: "Availability is confirmed with YAAB within 24 hours. If no car is available, your deposit is refunded in full.",
     minDaysError: "Minimum rental is",
@@ -91,13 +91,13 @@ const translations = {
     notesPlaceholder: "Número de vuelo, hotel, peticiones especiales...",
     pricePerDay: "Precio por día",
     total: "Total de la renta",
-    depositNow: "Anticipo a pagar ahora (50%)",
-    balanceDelivery: "Saldo a la entrega (50%)",
-    balanceNote: "Efectivo o transferencia a YAAB al recibir el auto",
-    securityDeposit: "Depósito en garantía (reembolsable, no se cobra en línea)",
+    depositNow: "Anticipo para apartar (3 días de renta)",
+    balanceDelivery: "Resto de días, a la entrega",
+    balanceNote: "Al recibir el auto cubres el resto de los días y el depósito en garantía reembolsable (efectivo o transferencia a YAAB)",
+    securityDeposit: "Depósito en garantía (reembolsable, se cubre a la entrega)",
     securityDepositNote: "YAAB informará el monto antes de la entrega",
     selectDatesFirst: "Elige las fechas para ver el total",
-    bookButton: "Reservar — pagar anticipo del 50%",
+    bookButton: "Reservar — pagar anticipo de 3 días",
     processing: "Procesando...",
     confirmNote: "La disponibilidad se confirma con YAAB en menos de 24 horas. Si no hay auto disponible, se te reembolsa el anticipo completo.",
     minDaysError: "La renta mínima es de",
@@ -193,7 +193,9 @@ export function CarBookingCalendar({ car, language }: CarBookingCalendarProps) {
   }, [dateRange]);
 
   const totalMxn = totalDays * car.pricePerDayMxn;
-  const depositMxn = Math.round(totalMxn / 2);
+  // Santiago 18 Dec 2026: advance = 3 days of rent, whether the rental is 3 or 10 days.
+  const advanceDays = Math.min(3, totalDays);
+  const depositMxn = advanceDays * car.pricePerDayMxn;
   const balanceDueMxn = totalMxn - depositMxn;
 
   const handleDateSelect = (range: DateRange | undefined) => {
