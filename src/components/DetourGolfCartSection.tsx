@@ -222,15 +222,20 @@ export function DetourGolfCartSection({ language }: { language: Language }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             <div>
-              {/* TODO: subir copia a Storage/public (binario, no va por push-files).
-                  Fotos locales: detour-tulum/photos/detour-four-perfil.png y
-                  detour-four-en-selva.jpg (segunda foto pendiente de subir). */}
-              <img
-                src="https://detour.com.mx/detour/img/recortes/carrito-perfil.png"
-                alt="Detour Four golf cart in Tulum"
-                className="w-full rounded-xl border border-border object-cover"
-                loading="lazy"
-              />
+              <div className="grid grid-cols-2 gap-3">
+                <img
+                  src="https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/detour/detour-four-perfil.png"
+                  alt="Detour Four golf cart in Tulum"
+                  className="w-full h-full rounded-xl border border-border object-cover"
+                  loading="lazy"
+                />
+                <img
+                  src="https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images/detour/detour-four-en-selva.jpg"
+                  alt="Detour Four golf cart in the Tulum jungle"
+                  className="w-full h-full rounded-xl border border-border object-cover"
+                  loading="lazy"
+                />
+              </div>
               <p className="mt-4 text-lg">
                 {t.from} <strong className="text-primary text-2xl">{money(PRICES.low.day)}</strong>
                 <span className="text-muted-foreground"> {t.perDay}</span>
