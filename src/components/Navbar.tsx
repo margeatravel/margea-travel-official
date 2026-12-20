@@ -22,6 +22,7 @@ const translations = {
     stays: "Stays",
     activities: "Activities",
     tours: "Tours",
+    party: "Party",
     yachts: "Yachts",
     customPackage: "Custom Package",
     concierge: "Concierge",
@@ -45,6 +46,7 @@ const translations = {
     stays: "Alojamientos",
     activities: "Actividades",
     tours: "Tours",
+    party: "Party",
     yachts: "Yates",
     customPackage: "Paquete Personalizado",
     concierge: "Concierge",
@@ -275,6 +277,7 @@ export function Navbar({ language, onLanguageChange, forceOpaque = false }: Navb
                   >
                     <div className="min-w-[180px] z-[1001] p-2" style={{ background: 'rgba(255,255,255,0.96)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', border: '1px solid rgba(29,40,57,0.08)', borderRadius: '12px', boxShadow: '0 8px 32px rgba(29,40,57,0.12)' }}>
                       <Link to="/tours" className={dropdownLinkClasses} onClick={() => setActivitiesOpen(false)}>{t.tours}</Link>
+                      <Link to="/party" className={dropdownLinkClasses} onClick={() => setActivitiesOpen(false)}>{t.party}</Link>
                       <Link to="/yachts" className={dropdownLinkClasses} onClick={() => setActivitiesOpen(false)}>{t.yachts}</Link>
                       <Link to="/concierge" className={dropdownLinkClasses} onClick={() => setActivitiesOpen(false)}>{t.concierge}</Link>
                       <Link to="/bundles" className={dropdownLinkClasses} onClick={() => setActivitiesOpen(false)}>{t.bundles}</Link>
@@ -451,6 +454,7 @@ export function Navbar({ language, onLanguageChange, forceOpaque = false }: Navb
               {mobileActivitiesOpen && (
                 <div className="flex flex-col bg-white/5">
                   <Link to="/tours" className="w-full px-6 py-3 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.tours}</Link>
+                  <Link to="/party" className="w-full px-6 py-3 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.party}</Link>
                   <Link to="/yachts" className="w-full px-6 py-3 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.yachts}</Link>
                   <Link to="/concierge" className="w-full px-6 py-3 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.concierge}</Link>
                   <Link to="/bundles" className="w-full px-6 py-3 font-inter font-medium text-white/80 uppercase tracking-[0.1em] text-[13px] transition-all duration-200 ease-out hover:text-white hover:[text-shadow:0_0_20px_rgba(255,255,255,0.9),0_0_40px_rgba(255,255,255,0.4)] text-center" onClick={() => setMobileMenuOpen(false)}>{t.bundles}</Link>
