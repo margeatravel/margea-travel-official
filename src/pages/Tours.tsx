@@ -18,12 +18,14 @@ const translations = {
     subtitle: "Explore the best experiences in Riviera Maya",
     packagesSection: "Packages",
     toursSection: "Tours",
+    partySection: "Party",
   },
   es: {
     title: "Tours y Actividades",
     subtitle: "Explora las mejores experiencias en Riviera Maya",
     packagesSection: "Paquetes",
     toursSection: "Tours",
+    partySection: "Party",
   },
 };
 
@@ -200,8 +202,8 @@ const whaleSharkCard = {
   pricing: { currentPrice: getFromPrice("whale-shark-snorkeling") },
 };
 
-// Coco Bongo show & disco (direct supplier, day-of-week pricing)
-const cocoBongoCards = [
+// Party: Coco Bongo show & disco (direct supplier, day-of-week pricing)
+export const partyCards = [
   {
     id: "coco-bongo-cancun",
     image: "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
@@ -263,7 +265,7 @@ const packages = [
 ];
 
 // All tour cards in display order (also used by the home carousel)
-export const allTourCards = [chichenItzaCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...cocoBongoCards];
+export const allTourCards = [chichenItzaCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...partyCards];
 
 export default function Tours() {
   const { language, setLanguage } = useLanguage();
@@ -274,7 +276,9 @@ export default function Tours() {
   const matches = (card: any) =>
     !query || norm(card.title).includes(norm(query)) || norm(card.subtitle || "").includes(norm(query));
   const filteredPackages = packages.filter(matches);
-  const filteredTours = allTourCards.filter(matches);
+  const partyIds = new Set(partyCards.map((c) => c.id));
+  const filteredTours = allTourCards.filter((c) => !partyIds.has(c.id)).filter(matches);
+  const filteredParty = partyCards.filter(matches);
 
   return (
     <div className="min-h-screen bg-background">
@@ -320,6 +324,18 @@ export default function Tours() {
               ))}
             </div>
           </div>
+
+          {/* Party Section */}
+          {filteredParty.length > 0 && (
+            <div id="party" className="scroll-mt-24">
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">{t.partySection}</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {filteredParty.map((tour) => (
+                  <TourCard key={tour.id} {...tour} />
+                ))}
+              </div>
+            </div>
+          )}
 
         </div>
       </section>
