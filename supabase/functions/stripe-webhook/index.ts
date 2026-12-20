@@ -55,7 +55,7 @@ async function sendEmail(to: string, subject: string, text: string): Promise<boo
 
 async function crm(path: string, init: RequestInit = {}): Promise<any> {
   const key = Deno.env.get("CRM_AGENT_KEY");
-  if (!key) return null;
+  if (!key) { console.error("[webhook] CRM_AGENT_KEY no configurada"); return null; }
   const r = await fetch(`${CRM_BASE}/${path}`, {
     ...init,
     headers: { "x-agent-key": key, "Content-Type": "application/json", ...(init.headers || {}) },
@@ -109,7 +109,14 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
   }
   if (m.kind === "cart" || m.cart_checkout === "true") {
     try {
-      const items = JSON.parse(m.items_json || "[]");
+      const compact = Object.keys(m).filter((k) => /^item_\d+$/.test(k))
+        .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)))
+        .map((k) => {
+          const x = JSON.parse(m[k]);
+          return { tourTitle: x.t, variantTitle: x.v, date: x.d, time: x.h, adults: x.a, children: x.c,
+            adultPrice: x.ap, childPrice: x.cp, currency: x.cu };
+        });
+      const items = compact.length ? compact : JSON.parse(m.items_json || "[]");
       return items.map((i: any) => ({
         kind: "Tour" as const,
         description: `${i.tourTitle} (${i.variantTitle || ""}) · hora ${i.time || ""} · ${i.adults || 0} adultos${i.children ? `, ${i.children} niños` : ""}`,
@@ -127,7 +134,11 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
 const norm = (t: string) =>
   t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
-const catalogName = (t: any) => norm(t.tour || t.title || t.name || "");
+const catalogName = (t: any) => norm(t.nombre || t.tour || t.title || t.name || "");
+const catalogRates = (t: any): any[] => {
+  const r = t.tarifas_netas ?? t.net_rates;
+  return Array.isArray(r) ? r : [];
+};
 
 // Catalog rows can be one per ticket type (e.g. "Coco Bongo Cancún - Gold Member").
 // Prefer the longest catalog name whose words all appear in "tour + variant"
@@ -138,7 +149,7 @@ function findCatalogMatch(tours: any[], tourTitle: string, variantTitle: string)
   const byWords = tours
     .filter((t) => {
       const name = catalogName(t);
-      return name && (t.net_rates || []).length > 0 &&
+      return name && catalogRates(t).length > 0 &&
         name.split(" ").every((w: string) => words.has(w));
     })
     .sort((a, b) => catalogName(b).length - catalogName(a).length)[0];
@@ -160,22 +171,29 @@ function pickRate(rates: any[], date?: string): any {
   return rates[0];
 }
 
-async function providerEmailFor(svc: Service, clientName: string, clientPhone: string, alerts: string[]) {
+interface NetInfo { catalogId?: string; net: number; currency: string; providerFx?: number }
+
+// Returns the net cost found in the catalog (also when the provider email can't be sent),
+// so the CRM sale gets its cost of sale.
+async function providerEmailFor(svc: Service, clientName: string, clientPhone: string, alerts: string[]): Promise<NetInfo | null> {
   const catalog = await crm("agent-catalog");
   const tours = catalog?.tours || catalog?.data || catalog || [];
   const match = findCatalogMatch(Array.isArray(tours) ? tours : [], svc.tourTitle || "", svc.variantTitle || "");
-  if (!match) { alerts.push(`Sin tarifa neta en catálogo para: ${svc.tourTitle}`); return; }
-  const rates = match.net_rates || [];
+  if (!match) { alerts.push(`Sin tarifa neta en catálogo para: ${svc.tourTitle}`); return null; }
+  const rates = catalogRates(match);
   const rate = pickRate(rates, svc.date);
-  if (!rate) { alerts.push(`Catálogo sin tarifa neta para: ${svc.tourTitle}`); return; }
+  if (!rate) { alerts.push(`Catálogo sin tarifa neta para: ${svc.tourTitle}`); return { catalogId: match.id, net: 0, currency: "USD" }; }
   const net = (svc.adults || 0) * Number(rate.adult || 0) +
     (svc.children || 0) * Number(rate.child || rate.adult || 0);
+  const netCurrency = String(rate.currency || rate.moneda || match.moneda || "USD").toUpperCase().includes("MXN") ? "MXN" : "USD";
+  const info: NetInfo = { catalogId: match.id, net, currency: netCurrency,
+    providerFx: Number(rate.tipo_cambio) > 0 ? Number(rate.tipo_cambio) : undefined };
   const providerName = match.proveedor || match.provider || "";
   const providers = await crm("agent-providers");
   const list = providers?.providers || providers?.data || providers || [];
   const provider = (Array.isArray(list) ? list : []).find((p: any) =>
     norm(p.name || "") === norm(providerName));
-  if (!provider?.email) { alerts.push(`Proveedor sin email: ${providerName || svc.tourTitle}`); return; }
+  if (!provider?.email) { alerts.push(`Proveedor sin email: ${providerName || svc.tourTitle}`); return info; }
   const subject = `Nueva reserva pagada — ${svc.tourTitle} — ${svc.date || ""} — ${clientName}`;
   const text = [
     `Hola ${providerName},`,
@@ -183,22 +201,34 @@ async function providerEmailFor(svc: Service, clientName: string, clientPhone: s
     `Les confirmamos una nueva reserva ya pagada:`,
     ``,
     `• Actividad: ${svc.tourTitle}`,
-    svc.variantTitle ? `• Tipo de boleto / opción: ${svc.variantTitle}` : ``,
+    svc.variantTitle ? `• Tipo de boleto / opción: ${svc.variantTitle}` : null,
     `• Fecha: ${svc.date || ""}`,
     `• Hora: ${svc.time || ""}`,
     `• Personas: ${svc.people || ""}`,
     `• Cliente: ${clientName}`,
-    clientPhone ? `• Teléfono del cliente: ${clientPhone}` : ``,
-    `• Precio a reportar: ${money(net, rate.currency || rate.moneda || match.moneda || "USD")}`,
+    clientPhone ? `• Teléfono del cliente: ${clientPhone}` : null,
+    `• Precio a reportar: ${money(net, netCurrency)}`,
     ``,
     `Por favor confirmen la reserva respondiendo a este correo.`,
     ``,
     `Gracias,`,
     `Margea Travel`,
     `reservas@margeatravel.com`,
-  ].filter(Boolean).join("\n");
-  await sendEmail(provider.email, subject, text);
+  ].filter((l) => l !== null).join("\n");
+  const sent = await sendEmail(provider.email, subject, text);
+  if (!sent) alerts.push(`No se pudo enviar el email a ${providerName} (${provider.email})`);
+  return info;
 }
+
+async function usdToMxn(): Promise<number> {
+  try {
+    const d = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
+    return Math.round((d?.rates?.MXN || 0) * 100) / 100;
+  } catch { return 0; }
+}
+
+// Sale date in Cancún (UTC-5), YYYY-MM-DD.
+const cancunDate = (unix: number) => new Date((unix - 5 * 3600) * 1000).toISOString().slice(0, 10);
 
 serve(async (req: Request) => {
   const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", { apiVersion: "2023-10-16" });
@@ -256,8 +286,9 @@ serve(async (req: Request) => {
   await sendEmail(INTERNAL_TO, `💰 Venta pagada web — ${clientName} — ${money(total, currency)}`,
     [`Venta pagada en margeatravel.com`, ``, ...lines, ``, `Total: ${money(total, currency)}`].join("\n"));
 
+  const nets: (NetInfo | null)[] = [];
   for (const svc of services) {
-    if (svc.kind === "Tour") await providerEmailFor(svc, clientName, clientPhone, alerts);
+    nets.push(svc.kind === "Tour" ? await providerEmailFor(svc, clientName, clientPhone, alerts) : null);
     if (svc.kind === "Transporte") {
       alerts.push(`Transporte Jet Set sin tarifa neta conectada: ${svc.description} ${svc.date || ""}`);
     }
@@ -267,37 +298,67 @@ serve(async (req: Request) => {
       alerts.join("\n"));
   }
 
-  const crmServices = services.map((s) => {
-    let netCost = 0;
+  // CRM sale in Margea Operaciones (agent-create-sale). Income = amount paid;
+  // cost = catalog net rates. A provider with its own exchange rate (net_rates[].tipo_cambio,
+  // e.g. Coco Bongo) has its USD cost converted to MXN at that rate.
+  const saleCurrency = currency === "USD" ? "USD" : "MXN";
+  const fx = await usdToMxn();
+  let costMxn = 0;
+  services.forEach((s, i) => {
+    const n = nets[i];
+    if (n && n.net > 0) costMxn += n.currency === "USD" ? n.net * (n.providerFx || fx) : n.net;
     if (s.kind === "Otro") {
       const key = Object.keys(STAY_RATES).find((k) => norm(s.propertyTitle || "").includes(k));
-      if (key) netCost = Math.round(s.salePrice * (1 - STAY_RATES[key].commission / 100) * 100) / 100;
+      if (key) {
+        const netSale = s.salePrice * (1 - STAY_RATES[key].commission / 100);
+        costMxn += s.currency === "USD" ? netSale * fx : netSale;
+      }
     }
-    return {
-      type: s.kind,
-      description: s.description,
-      service_date: s.date || null,
-      sale_price: s.salePrice,
-      price_currency: s.currency,
-      net_cost: netCost,
-    };
   });
-  const sale = await crm("agent-create-sale", {
+  const missingFx = saleCurrency === "USD" || services.some((s, i) => nets[i]?.currency === "USD");
+  if (missingFx && !(fx > 0)) {
+    await sendEmail(INTERNAL_TO, `⚠️ Venta web no entró al CRM — ${clientName}`,
+      `Pago ${money(total, currency)}, sesión ${session.id}. No se pudo obtener el tipo de cambio USD/MXN; captúrala a mano.`);
+    return new Response(JSON.stringify({ ok: true, crm: false }), { status: 200 });
+  }
+  const costo = Math.round((saleCurrency === "USD" ? costMxn / fx : costMxn) * 100) / 100;
+  const personas = (s: Service) => {
+    const n = (s.adults || 0) + (s.children || 0) || parseInt(s.people || "", 10);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+  const validDate = (d?: string) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
+  const salePayload = {
+    fecha: cancunDate(session.created),
+    cliente_nombre: clientName,
+    cliente_telefono: clientPhone || null,
+    cliente_email: clientEmail || null,
+    moneda: saleCurrency,
+    ...(saleCurrency === "USD" ? { tipo_cambio: fx } : {}),
+    ingreso: total,
+    costo,
+    vendedor: "Santiago Castilla",
+    notas: [
+      `Venta web margeatravel.com · Stripe ${session.id}`,
+      ...services.map((s) => `• ${s.description} — ${s.date || ""}`),
+      alerts.length ? `Revisar: ${alerts.join(" | ")}` : "",
+    ].filter(Boolean).join("\n"),
+    stripe_payment_id: session.id,
+    servicios: services.map((s, i) => ({
+      tipo: s.kind,
+      descripcion: s.description.slice(0, 1000),
+      catalogo_id: nets[i]?.catalogId || null,
+      ...(s.kind === "Transporte" ? { modalidad: "Sencillo" } : {}),
+      fecha_servicio: validDate(s.date),
+      personas: personas(s),
+    })),
+  };
+  const sale = total > 0 ? await crm("agent-create-sale", {
     method: "POST",
-    body: JSON.stringify({
-      client_name: clientName,
-      client_email: clientEmail || null,
-      client_phone: clientPhone || null,
-      seller_name: "Santiago Castilla",
-      currency,
-      income_amount: total,
-      notes: `Venta web margeatravel.com · Stripe ${session.id}`,
-      services: crmServices,
-    }),
-  });
+    body: JSON.stringify(salePayload),
+  }) : null;
   if (!sale) {
     await sendEmail(INTERNAL_TO, `⚠️ Venta web no entró al CRM — ${clientName}`,
-      `Pago ${money(total, currency)}, sesión ${session.id}. Revisar CRM_AGENT_KEY / agent-create-sale.`);
+      `Pago ${money(total, currency)}, sesión ${session.id}. Revisar CRM_AGENT_KEY / agent-create-sale (logs de stripe-webhook).`);
   }
 
   return new Response(JSON.stringify({ ok: true }), { status: 200 });
