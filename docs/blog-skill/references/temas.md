@@ -11,6 +11,7 @@ Mapa para que el blog cubra todo el turismo de la Riviera Maya con estructura pi
 6. **Viajes por tipo de viajero** — familias, parejas/luna de miel, grupos/despedidas, nómadas digitales, adultos mayores, mascotas
 7. **Gastronomía y cultura** — comida yucateca, dónde comer, tradiciones mayas, Hanal Pixán
 8. **Property management (dueños e inversionistas)** — rentar tu propiedad, administración, rentabilidad
+9. **Dinero** — cuánto dinero llevar, tipo de cambio, dónde cambiar, pesos vs dólares, tarjetas y cajeros, propinas, presupuesto (nunca impuestos, cuotas ni trámites obligatorios como el Visitax)
 
 ## Clusters por pilar (ES / EN)
 
@@ -103,6 +104,20 @@ Mapa para que el blog cubra todo el turismo de la Riviera Maya con estructura pi
 - invertir en bienes raíces en Tulum: pros y contras / investing in Tulum real estate
 - requisitos legales para rentas vacacionales en Quintana Roo / vacation rental regulations Quintana Roo
 - coanfitrión vs administradora / co-host vs property manager
+
+### 9. Dinero (categoría "Dinero" / "Money")
+- cuánto dinero llevar a Cancún / how much money to bring to Cancun ✅
+- dónde cambiar dólares en Cancún / where to exchange money in Cancun ✅
+- pesos o dólares en Cancún / pesos or dollars in Cancun ✅
+- propinas en México / tipping in Mexico ✅
+- cajeros en Cancún: comisiones y seguridad / ATMs in Cancun
+- presupuesto para viajar a Tulum / Tulum trip cost
+- cuánto cuesta un día en Playa del Carmen / Playa del Carmen daily budget
+- propinas en un todo incluido / tipping at all-inclusive resorts Mexico
+- qué hacer si pierdes la tarjeta en México / lost credit card in Mexico
+- tarjetas sin comisión para viajar a México / best cards for Mexico travel (sin recomendar bancos como patrocinio)
+
+Regla: todos los blogs llevan además una sección de dinero relacionada con su tema (presupuesto, cambio, efectivo/tarjeta, propinas), con fuente y fecha en cada cifra.
 
 ## Calendario estacional (escribir con 6–10 semanas de anticipación)
 | Publicar en | Tema estacional |
