@@ -11,7 +11,7 @@ import { format, addDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { ParticipantCounter } from "./ParticipantCounter";
 import { TourBookingSummary } from "./TourBookingSummary";
-import { TourVariantPricing } from "@/data/toursPricing";
+import { TourVariantPricing, getVariantAdultPriceForDate } from "@/data/toursPricing";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useBokunAvailability } from "@/hooks/useBokunAvailability";
@@ -29,6 +29,7 @@ interface TourBookingModuleProps {
   bokunExperienceId?: string;
   seasonMonths?: number[];
   seasonNote?: string;
+  closedWeekdays?: number[];
 }
 
 export function TourBookingModule({
@@ -42,6 +43,7 @@ export function TourBookingModule({
   bokunExperienceId,
   seasonMonths,
   seasonNote,
+  closedWeekdays,
 }: TourBookingModuleProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   
@@ -78,7 +80,16 @@ export function TourBookingModule({
     enabled: useBokun,
   });
 
-  const selectedVariant = variants.find((v) => v.id === selectedVariantId) || variants[0];
+  const baseVariant = variants.find((v) => v.id === selectedVariantId) || variants[0];
+  // Day-of-week pricing: the price follows the selected date when the variant defines weekdayPrices
+  const datePrice = baseVariant ? getVariantAdultPriceForDate(baseVariant, selectedDate) : null;
+  const selectedVariant = baseVariant
+    ? { ...baseVariant, adultPrice: datePrice ?? baseVariant.adultPrice }
+    : baseVariant;
+  const hasWeekdayPricing = variants.some((v) => !!v.weekdayPrices);
+  const isDateUnavailable = (date: Date, variant: TourVariantPricing | undefined = baseVariant) =>
+    (!!closedWeekdays?.length && closedWeekdays.includes(date.getDay())) ||
+    (!!variant && getVariantAdultPriceForDate(variant, date) === null);
   const hasChildPricing = selectedVariant?.childPrice !== null;
 
   // Update URL params when selections change (for state persistence)
@@ -166,6 +177,10 @@ export function TourBookingModule({
     setSelectedVariantId(variantId);
     // Reset children if new variant doesn't have child pricing
     const newVariant = variants.find((v) => v.id === variantId);
+    // Clear a date the new option is not sold on
+    if (selectedDate && newVariant && isDateUnavailable(selectedDate, newVariant)) {
+      setSelectedDate(undefined);
+    }
     if (newVariant?.childPrice === null && children > 0) {
       setChildren(0);
     }
@@ -191,7 +206,11 @@ export function TourBookingModule({
                 >
                   <span className="text-sm">{variant.title}</span>
                   <span className="font-semibold text-sm">
-                    ${variant.adultPrice} {currency}
+                    {variant.weekdayPrices && !selectedDate ? "From " : ""}$
+                    {getVariantAdultPriceForDate(variant, selectedDate) ?? variant.adultPrice} {currency}
+                    {variant.weekdayPrices && selectedDate && getVariantAdultPriceForDate(variant, selectedDate) === null
+                      ? " (not available this day)"
+                      : ""}
                   </span>
                 </Label>
               </div>
@@ -233,6 +252,9 @@ export function TourBookingModule({
         {seasonNote && (
           <p className="text-xs text-muted-foreground mb-3">{seasonNote}</p>
         )}
+        {hasWeekdayPricing && !seasonNote && (
+          <p className="text-xs text-muted-foreground mb-3">Prices vary by day of the week.</p>
+        )}
         <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
           <PopoverTrigger asChild>
             <Button
@@ -256,7 +278,8 @@ export function TourBookingModule({
               }}
               disabled={(date) =>
                 date < addDays(new Date(), 1) ||
-                (!!seasonMonths?.length && !seasonMonths.includes(date.getMonth() + 1))
+                (!!seasonMonths?.length && !seasonMonths.includes(date.getMonth() + 1)) ||
+                isDateUnavailable(date)
               }
               initialFocus
               className="pointer-events-auto"

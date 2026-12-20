@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { CartItem } from "@/contexts/CartContext";
-import { getTourPricing } from "@/data/toursPricing";
+import { getTourPricing, getVariantAdultPriceForDate } from "@/data/toursPricing";
 
 interface CartItemEditModalProps {
   item: CartItem;
@@ -30,13 +30,22 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
     [tourPricing, variantId]
   );
 
+  // Day-of-week pricing (e.g. Coco Bongo): price follows the chosen date
+  const dateObj = useMemo(() => (date ? new Date(`${date}T12:00:00`) : null), [date]);
+  const adultPriceForDate = useMemo(() => {
+    if (!selectedVariant) return null;
+    return getVariantAdultPriceForDate(selectedVariant, dateObj);
+  }, [selectedVariant, dateObj]);
+  const isClosedDay =
+    !!dateObj && !!tourPricing?.closedWeekdays?.includes(dateObj.getDay());
+
   const hasMultipleVariants = (tourPricing?.variants.length ?? 0) > 1;
   const hasChildPricing = selectedVariant?.childPrice !== null && selectedVariant?.childPrice !== undefined;
 
   const computedTotal = useMemo(() => {
     if (!selectedVariant) return 0;
-    return adults * selectedVariant.adultPrice + children * (selectedVariant.childPrice || 0);
-  }, [selectedVariant, adults, children]);
+    return adults * (adultPriceForDate ?? selectedVariant.adultPrice) + children * (selectedVariant.childPrice || 0);
+  }, [selectedVariant, adultPriceForDate, adults, children]);
 
   const handleSave = () => {
     if (!selectedVariant) return;
@@ -46,6 +55,10 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
     }
     if (!date) {
       setError("Please select a date.");
+      return;
+    }
+    if (isClosedDay || adultPriceForDate === null) {
+      setError("This option is not available on the selected date.");
       return;
     }
     if (!time) {
@@ -61,7 +74,7 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
       time,
       adults,
       children: hasChildPricing ? children : 0,
-      adultPrice: selectedVariant.adultPrice,
+      adultPrice: adultPriceForDate ?? selectedVariant.adultPrice,
       childPrice: selectedVariant.childPrice,
     });
     onClose();
