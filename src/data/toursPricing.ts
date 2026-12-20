@@ -173,7 +173,7 @@ export const toursPricing: TourPricing[] = [
       { id: "royal-service", title: "Royal Service (Sun–Wed)", adultPrice: 175, childPrice: null, weekdayPrices: [175, 175, 175, 175, null, null, null] },
       { id: "front-row", title: "Front Row", adultPrice: 195, childPrice: null, weekdayPrices: [195, 195, 195, 195, 210, 210, 210] },
     ],
-    timeSlots: ["10:30 PM"],
+    timeSlots: ["9:30 PM"],
   },
   {
     id: "coco-bongo-playa-del-carmen",
@@ -187,7 +187,7 @@ export const toursPricing: TourPricing[] = [
       { id: "royal-service", title: "Royal Service", adultPrice: 180, childPrice: null, weekdayPrices: [180, null, 180, 180, 180, 180, 180] },
       { id: "front-row", title: "Front Row", adultPrice: 190, childPrice: null, weekdayPrices: [190, null, 190, 190, 190, 190, 190] },
     ],
-    timeSlots: ["10:30 PM"],
+    timeSlots: ["10:00 PM"],
     closedWeekdays: [1],
     seasonNote: "Closed on Mondays. Prices vary by day of the week.",
   },
