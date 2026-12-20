@@ -23,6 +23,7 @@ import { getTourWhatsAppMessage } from "@/lib/whatsapp";
 import { getTourPricing } from "@/data/toursPricing";
 import { whaleSharkCover, whaleSharkGallery } from "@/data/whaleSharkImages";
 import { media, mediaImg } from "@/lib/media";
+import { getRatingData } from "@/lib/ratings";
 
 const translations = {
   en: {
@@ -227,6 +228,64 @@ const tourContent = {
         "Cap or sunglasses",
         "Swimsuit",
         "Biodegradable sunscreen and insect repellent",
+      ],
+    },
+    "coco-bongo-cancun": {
+      title: "Coco Bongo Cancún",
+      subtitle: "Show & Disco in the Hotel Zone (Blvd. Kukulcán Km 9.5)",
+      description: "The most famous night out in Cancún: a non-stop mix of live show, acrobats, music tributes, confetti and party in Coco Bongo's Hotel Zone venue. Choose your ticket type, from a Drink Pack to Front Row seats right by the stage. Prices change by day of the week; the price for your date appears when you pick it.",
+      duration: "About 3 hours + party",
+      transport: "not included",
+      languages: ["English", "Spanish"],
+      includes: [
+        "Access from 8:30 pm; main show at 9:30 pm (may vary by season)",
+        "Drink Pack: general access, show, 5 national drinks",
+        "Regular: general access, show, unlimited national drinks 8:30 pm–2:15 am, 1 snack",
+        "Premium: general access, show, unlimited premium drinks 8:30 pm–2:15 am, 1 snack",
+        "Gold Member: preferential access, show, unlimited premium drinks, 1 snack, reserved seat in the Gold Member area (2nd and 3rd levels)",
+        "Gold Member and Front Row include a pre-show at Bongo Bar (7:30–8:30 pm)",
+        "Royal Service: premium seating and service (details confirmed by your Margea concierge)",
+        "Front Row: preferential access, show, unlimited premium drinks, personalized service, 1 snack, reserved first-row seat with unobstructed view",
+      ],
+      notIncluded: [
+        "Transportation",
+        "Gratuities",
+      ],
+      importantInfo: [
+        "18+ only; official photo ID is required at the door",
+        "Dress code: tropical chic (avoid wet clothing and beach sandals)",
+        "Prices vary by day of the week",
+        "Drink Pack is sold Monday to Wednesday; Royal Service Sunday to Wednesday; Regular is not sold on Saturdays",
+        "Your Margea concierge confirms availability with Coco Bongo after booking",
+      ],
+    },
+    "coco-bongo-playa-del-carmen": {
+      title: "Coco Bongo Playa del Carmen",
+      subtitle: "Show & Disco on Calle 12, Playa del Carmen",
+      description: "Coco Bongo's Playa del Carmen venue brings the same high-energy mix of live show, acrobats, music tributes and party to the heart of Playa. Pick your ticket type, from Drink Pack (Ladies Night on Wednesdays) to Front Row seats right by the stage.",
+      duration: "About 3 hours + party",
+      transport: "not included",
+      languages: ["English", "Spanish"],
+      includes: [
+        "Access from 8:30 pm; main show at 10:00 pm (may vary by season)",
+        "Drink Pack: general access, show, 5 national drinks",
+        "Ladies Night (Wednesdays, women only): general access, shows, unlimited national drinks, 1 snack",
+        "Regular: general access, show, unlimited national drinks 9:00 pm–2:30 am, 1 snack",
+        "Premium: general access, show, unlimited premium drinks 9:00 pm–2:30 am, 1 snack",
+        "Gold Member: preferential access, show, unlimited premium drinks, 1 snack, reserved seat in the Gold Member area (2nd and 3rd levels)",
+        "Royal Service: premium seating and service (details confirmed by your Margea concierge)",
+        "Front Row: preferential access, show, unlimited premium drinks, personalized service, 1 snack, reserved first-row seat with unobstructed view",
+      ],
+      notIncluded: [
+        "Transportation",
+        "Gratuities",
+      ],
+      importantInfo: [
+        "Closed on Mondays; no parking at the venue",
+        "18+ only; official photo ID is required at the door",
+        "Dress code: tropical chic (avoid wet clothing and beach sandals)",
+        "Drink Pack is sold Tuesdays and Sundays; Wednesday is Ladies Night ($80)",
+        "Your Margea concierge confirms availability with Coco Bongo after booking",
       ],
     },
     "whale-shark-snorkeling": {
@@ -503,6 +562,64 @@ const tourContent = {
         "Gorra o lentes de sol",
         "Traje de baño",
         "Protector solar biodegradable y repelente de insectos",
+      ],
+    },
+    "coco-bongo-cancun": {
+      title: "Coco Bongo Cancún",
+      subtitle: "Show y Disco en la Zona Hotelera",
+      description: "La noche más famosa de Cancún: una mezcla sin pausa de show en vivo, acróbatas, tributos musicales, confeti y fiesta en Coco Bongo Zona Hotelera. Elige tu tipo de boleto, desde Drink Pack hasta Front Row junto al escenario. El precio cambia según el día de la semana; al elegir tu fecha verás el precio exacto.",
+      duration: "Unas 3 horas + fiesta",
+      transport: "no incluido",
+      languages: ["Inglés", "Español"],
+      includes: [
+        "Acceso desde las 8:30 pm; show estelar a las 9:30 pm (puede variar por temporada)",
+        "Drink Pack: acceso general, show, 5 bebidas nacionales",
+        "Regular: acceso general, show, barra libre nacional de 8:30 pm–2:15 am, 1 snack",
+        "Premium: acceso general, show, barra libre premium de 8:30 pm–2:15 am, 1 snack",
+        "Gold Member: acceso preferencial, show, barra libre premium, 1 snack, asiento reservado en zona Gold Member (2º y 3er nivel)",
+        "Gold Member y Front Row incluyen pre-show en Bongo Bar (7:30–8:30 pm)",
+        "Royal Service: asientos y servicio preferente (detalles los confirma tu concierge de Margea)",
+        "Front Row: acceso preferencial, show, barra libre premium, servicio personalizado, 1 snack, asiento reservado en primera fila con vista sin obstrucciones",
+      ],
+      notIncluded: [
+        "Transporte",
+        "Propinas",
+      ],
+      importantInfo: [
+        "Solo mayores de 18 años; se pide identificación oficial en la entrada",
+        "Vestimenta: tropical chic (evita ropa mojada y sandalias de playa)",
+        "El precio varía según el día de la semana",
+        "Drink Pack se vende de lunes a miércoles; Royal Service de domingo a miércoles; Regular no se vende los sábados",
+        "Tu concierge de Margea confirma la disponibilidad con Coco Bongo después de reservar",
+      ],
+    },
+    "coco-bongo-playa-del-carmen": {
+      title: "Coco Bongo Playa del Carmen",
+      subtitle: "Show y Disco en la Calle 12, Playa del Carmen",
+      description: "Coco Bongo Playa del Carmen trae la misma mezcla de show en vivo, acróbatas, tributos musicales y fiesta al corazón de Playa. Elige tu tipo de boleto, desde Drink Pack (Ladies Night los miércoles) hasta Front Row junto al escenario.",
+      duration: "Unas 3 horas + fiesta",
+      transport: "no incluido",
+      languages: ["Inglés", "Español"],
+      includes: [
+        "Acceso desde las 8:30 pm; show estelar a las 10:00 pm (puede variar por temporada)",
+        "Drink Pack: acceso general, show, 5 bebidas nacionales",
+        "Ladies Night (miércoles, solo mujeres): acceso general, shows, barra libre nacional, 1 snack",
+        "Regular: acceso general, show, barra libre nacional de 9:00 pm–2:30 am, 1 snack",
+        "Premium: acceso general, show, barra libre premium de 9:00 pm–2:30 am, 1 snack",
+        "Gold Member: acceso preferencial, show, barra libre premium, 1 snack, asiento reservado en zona Gold Member (2º y 3er nivel)",
+        "Royal Service: asientos y servicio preferente (detalles los confirma tu concierge de Margea)",
+        "Front Row: acceso preferencial, show, barra libre premium, servicio personalizado, 1 snack, asiento reservado en primera fila con vista sin obstrucciones",
+      ],
+      notIncluded: [
+        "Transporte",
+        "Propinas",
+      ],
+      importantInfo: [
+        "Cerrado los lunes; el lugar no tiene estacionamiento",
+        "Solo mayores de 18 años; se pide identificación oficial en la entrada",
+        "Vestimenta: tropical chic (evita ropa mojada y sandalias de playa)",
+        "Drink Pack se vende martes y domingo; el miércoles es Ladies Night ($80)",
+        "Tu concierge de Margea confirma la disponibilidad con Coco Bongo después de reservar",
       ],
     },
     "whale-shark-snorkeling": {
@@ -782,6 +899,32 @@ const getTours = (language: "en" | "es"): Array<{
     reviews: 742,
     minAge: "5+",
     schedules: ["07:00"],
+  },
+  {
+    id: "coco-bongo-cancun",
+    image: "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+    galleryImages: [
+      "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+      "/tour-images/coco-bongo/coco-bongo-front-row.webp",
+      "/tour-images/coco-bongo/coco-bongo-show-luces.webp",
+    ],
+    ...tourContent[language]["coco-bongo-cancun"],
+    ...getRatingData("tour-coco-bongo-cancun"),
+    minAge: "18+",
+    schedules: ["21:30"],
+  },
+  {
+    id: "coco-bongo-playa-del-carmen",
+    image: "/tour-images/coco-bongo/coco-bongo-playa-fachada.webp",
+    galleryImages: [
+      "/tour-images/coco-bongo/coco-bongo-playa-fachada.webp",
+      "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+      "/tour-images/coco-bongo/coco-bongo-front-row.webp",
+    ],
+    ...tourContent[language]["coco-bongo-playa-del-carmen"],
+    ...getRatingData("tour-coco-bongo-playa-del-carmen"),
+    minAge: "18+",
+    schedules: ["22:00"],
   },
   {
     id: "extreme-snorkeling-package",
@@ -1118,6 +1261,7 @@ export default function TourDetail() {
                   bokunExperienceId={tourPricing.bokunExperienceId}
                   seasonMonths={tourPricing.seasonMonths}
                   seasonNote={tourPricing.seasonNote}
+                  closedWeekdays={tourPricing.closedWeekdays}
                 />
               ) : (
                 <Card className="p-6">

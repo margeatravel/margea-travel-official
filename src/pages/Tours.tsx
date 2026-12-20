@@ -200,6 +200,32 @@ const whaleSharkCard = {
   pricing: { currentPrice: getFromPrice("whale-shark-snorkeling") },
 };
 
+// Coco Bongo show & disco (direct supplier, day-of-week pricing)
+const cocoBongoCards = [
+  {
+    id: "coco-bongo-cancun",
+    image: "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+    title: "Coco Bongo Cancún",
+    subtitle: "Show & Disco in the Hotel Zone",
+    duration: "Night show",
+    rating: 0,
+    reviews: 0,
+    highlights: ["Live show & acrobats", "Drinks by ticket type", "Gold Member & Front Row", "18+ only"],
+    pricing: { currentPrice: getFromPrice("coco-bongo-cancun") },
+  },
+  {
+    id: "coco-bongo-playa-del-carmen",
+    image: "/tour-images/coco-bongo/coco-bongo-playa-fachada.webp",
+    title: "Coco Bongo Playa del Carmen",
+    subtitle: "Show & Disco in Playa del Carmen (closed Mondays)",
+    duration: "Night show",
+    rating: 0,
+    reviews: 0,
+    highlights: ["Live show & acrobats", "Ladies Night Wednesdays", "Gold Member & Front Row", "18+ only"],
+    pricing: { currentPrice: getFromPrice("coco-bongo-playa-del-carmen") },
+  },
+];
+
 const packages = [
   {
     id: "extreme-snorkeling-package",
@@ -237,7 +263,7 @@ const packages = [
 ];
 
 // All tour cards in display order (also used by the home carousel)
-export const allTourCards = [chichenItzaCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard];
+export const allTourCards = [chichenItzaCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...cocoBongoCards];
 
 export default function Tours() {
   const { language, setLanguage } = useLanguage();

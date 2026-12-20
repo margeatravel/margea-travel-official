@@ -6,6 +6,12 @@ export interface TourVariantPricing {
   title: string;
   adultPrice: number;
   childPrice: number | null; // null if no child pricing available
+  /**
+   * Optional price per day of the week, indexed like Date.getDay()
+   * (0 = Sunday … 6 = Saturday). null = option not sold that day.
+   * When set, adultPrice must be the lowest of these (used for "From $X").
+   */
+  weekdayPrices?: (number | null)[];
 }
 
 export interface TourPricing {
@@ -19,6 +25,8 @@ export interface TourPricing {
   seasonMonths?: number[];
   /** Message shown when a date outside the season is picked */
   seasonNote?: string;
+  /** Days of the week (Date.getDay()) when the venue is closed. */
+  closedWeekdays?: number[];
 }
 
 // Standardized time slots for all tours
@@ -152,6 +160,37 @@ export const toursPricing: TourPricing[] = [
     seasonMonths: [5, 6, 7, 8, 9],
     seasonNote: "Seasonal tour — available May through September only.",
   },
+  // Coco Bongo (direct supplier rates, 20 Dec 2026). Prices change by day of the week.
+  {
+    id: "coco-bongo-cancun",
+    title: "Coco Bongo Cancún",
+    currency: "USD",
+    variants: [
+      { id: "drink-pack", title: "Drink Pack (Mon–Wed)", adultPrice: 70, childPrice: null, weekdayPrices: [null, 70, 70, 70, null, null, null] },
+      { id: "regular", title: "Regular", adultPrice: 90, childPrice: null, weekdayPrices: [100, 90, 90, 90, 100, 125, null] },
+      { id: "premium", title: "Premium", adultPrice: 125, childPrice: null, weekdayPrices: [125, 125, 125, 125, 140, 140, 140] },
+      { id: "gold-member", title: "Gold Member", adultPrice: 160, childPrice: null, weekdayPrices: [160, 160, 160, 160, 170, 170, 170] },
+      { id: "royal-service", title: "Royal Service (Sun–Wed)", adultPrice: 175, childPrice: null, weekdayPrices: [175, 175, 175, 175, null, null, null] },
+      { id: "front-row", title: "Front Row", adultPrice: 195, childPrice: null, weekdayPrices: [195, 195, 195, 195, 210, 210, 210] },
+    ],
+    timeSlots: ["9:30 PM"],
+  },
+  {
+    id: "coco-bongo-playa-del-carmen",
+    title: "Coco Bongo Playa del Carmen",
+    currency: "USD",
+    variants: [
+      { id: "drink-pack", title: "Drink Pack (Tue & Sun) / Ladies Night (Wed)", adultPrice: 70, childPrice: null, weekdayPrices: [70, null, 70, 80, null, null, null] },
+      { id: "regular", title: "Regular", adultPrice: 90, childPrice: null, weekdayPrices: [90, null, 90, 90, 90, 90, 90] },
+      { id: "premium", title: "Premium", adultPrice: 130, childPrice: null, weekdayPrices: [130, null, 130, 130, 130, 130, 130] },
+      { id: "gold-member", title: "Gold Member", adultPrice: 160, childPrice: null, weekdayPrices: [160, null, 160, 160, 160, 160, 160] },
+      { id: "royal-service", title: "Royal Service", adultPrice: 180, childPrice: null, weekdayPrices: [180, null, 180, 180, 180, 180, 180] },
+      { id: "front-row", title: "Front Row", adultPrice: 190, childPrice: null, weekdayPrices: [190, null, 190, 190, 190, 190, 190] },
+    ],
+    timeSlots: ["10:00 PM"],
+    closedWeekdays: [1],
+    seasonNote: "Closed on Mondays. Prices vary by day of the week.",
+  },
   // Packages
   {
     id: "extreme-snorkeling-package",
@@ -193,6 +232,17 @@ export function getTourPricing(tourId: string): TourPricing | undefined {
 export function getVariantPricing(tourId: string, variantId: string): TourVariantPricing | undefined {
   const tour = getTourPricing(tourId);
   return tour?.variants.find((v) => v.id === variantId);
+}
+
+// Adult price of a variant on a given date (day-of-week pricing aware).
+// Returns null when the variant is not sold that day.
+export function getVariantAdultPriceForDate(
+  variant: TourVariantPricing,
+  date: Date | undefined | null
+): number | null {
+  if (!variant.weekdayPrices || !date) return variant.adultPrice;
+  const price = variant.weekdayPrices[date.getDay()];
+  return price ?? null;
 }
 
 // Get the lowest adult price for a tour (used by listing cards "From $X")
