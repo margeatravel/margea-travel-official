@@ -16,8 +16,8 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 5
 coverImage:
-  src: "https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/lopez-portillo-fachada-convencional-v1.webp"
-  alt: "Pesos o dólares en Cancún: fachada de Divisas La Ranita, sucursal López Portillo, casa de cambio aliada de Margea Travel"
+  src: "/blog/atardecer-pareja-en-barco.webp"
+  alt: "Pesos o dólares en Cancún: pareja brindando en un barco al atardecer frente al mar"
   idea: "Foto real de una terminal de pago mostrando la elección entre MXN y USD."
 tldr:
   - "Conviene pagar en pesos: en Cancún cada negocio pone su propio tipo de cambio para los dólares, y pagar en dólares puede salir con mala conversión o redondeo."
@@ -53,8 +53,8 @@ sources:
   - url: "https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/"
     title: "Ruptura 360 — Tipo de cambio del 18 de diciembre de 2026 (FIX 19.9660; casas de cambio 18.96 compra / 19.93 venta)"
 reviewNotes:
+  - "Foto de portada genérica /blog/atardecer-pareja-en-barco.webp (de src/assets, vista con Read), elegida por Santiago el 20 dic 2026; no muestra un lugar exacto."
   - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
-  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "El ejemplo de 17 pesos por dólar es hipotético y está marcado como ejemplo en el texto."
   - "Tarifas de tours en USD tomadas de src/data/toursPricing.ts (dic. 2026)."
 ---
@@ -126,8 +126,6 @@ Para nuestros huéspedes recomendamos **Divisas La Ranita**, casa de cambio alia
 | López Portillo (Puerto Juárez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, C.P. 77526 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
 
 Horario: lunes a viernes de 9:30 a 18:00 y sábado de 9:30 a 14:00; domingo cerrado. Compran dólares y euros en efectivo, sin comisiones, y piden identificación oficial con foto (datos de [divisaslaranita.com](https://divisaslaranita.com), diciembre de 2026).
-
-![Fachada de Divisas La Ranita, sucursal Cobá en Cancún, casa de cambio aliada de Margea Travel](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
 
 <iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Divisas La Ranita, sucursal Cobá, Cancún"></iframe>
 

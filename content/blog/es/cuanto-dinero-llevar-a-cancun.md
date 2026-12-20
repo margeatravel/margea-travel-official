@@ -16,8 +16,8 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 6
 coverImage:
-  src: "/blog/tacos-en-la-playa-riviera-maya.webp"
-  alt: "Cuánto dinero llevar a Cancún: pareja comiendo tacos en una mesa sobre la arena frente al mar"
+  src: "/blog/playa-caribe-vista-aerea.webp"
+  alt: "Cuánto dinero llevar a Cancún: vista aérea de una playa caribeña de arena blanca con palmeras y mar turquesa"
   idea: "Foto de una cuenta de restaurante con pesos y propina sobre una mesa de playa."
 tldr:
   - "Un presupuesto modesto en Cancún ronda 1,500 a 2,000 pesos por persona al día, según Lonely Planet (consultado en diciembre de 2026), sin contar hospedaje de lujo ni tours."
@@ -57,12 +57,11 @@ sources:
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (sept. 2026) — En Cancún cada negocio fija su tipo de cambio para dólares"
 reviewNotes:
+  - "Foto de portada genérica /blog/playa-caribe-vista-aerea.webp (de src/assets, vista con Read), elegida por Santiago el 20 dic 2026; no muestra un lugar exacto."
   - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
-  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "Precios de tours tomados de src/data/toursPricing.ts (tarifas publicadas, USD, dic. 2026). Si cambian, actualizar."
   - "El artículo de Lonely Planet no muestra fecha; se cita como 'consultado en diciembre de 2026'."
   - "El rango de 300–500 pesos de efectivo al día es un cálculo propio a partir de los precios citados, no un dato oficial."
-  - "Foto: /blog/tacos-en-la-playa-riviera-maya.webp, vista con Read (pareja comiendo tacos en la playa)."
 ---
 
 Para saber **cuánto dinero llevar a Cancún**, calcula unos 1,500 a 2,000 pesos por persona al día con un presupuesto modesto, según Lonely Planet, más el hospedaje y los tours que elijas. Un tour de día cuesta de 36 a 133 USD en tarifas publicadas de Margea Travel, y basta con 300 a 500 pesos diarios en efectivo para lo chico.
@@ -133,8 +132,6 @@ Para nuestros huéspedes recomendamos **Divisas La Ranita**, casa de cambio alia
 | López Portillo (Puerto Juárez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, C.P. 77526 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
 
 Horario: lunes a viernes de 9:30 a 18:00 y sábado de 9:30 a 14:00; domingo cerrado. Compran dólares y euros en efectivo, sin comisiones, y piden identificación oficial con foto (datos de [divisaslaranita.com](https://divisaslaranita.com), diciembre de 2026).
-
-![Fachada de Divisas La Ranita, sucursal Cobá en Cancún, casa de cambio aliada de Margea Travel](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
 
 <iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Divisas La Ranita, sucursal Cobá, Cancún"></iframe>
 

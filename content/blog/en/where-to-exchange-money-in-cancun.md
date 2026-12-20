@@ -16,8 +16,8 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 6
 coverImage:
-  src: "https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp"
-  alt: "Where to exchange money in Cancun: storefront of Divisas La Ranita, Coba branch, a Margea Travel partner"
+  src: "/blog/alberca-infinita-vista-al-mar.webp"
+  alt: "Where to exchange money in Cancun: infinity pool overlooking the Caribbean Sea with a palm tree"
   idea: "Real photo of a downtown Cancun exchange booth with its rate board (no visible brands)."
 tldr:
   - "On December 18, 2026, Mexico's FIX rate was 19.97 pesos per dollar; exchange booths (casas de cambio) were buying dollars at 18.96 on average, and some bank counters at 17.95."
@@ -54,8 +54,8 @@ sources:
   - url: "https://wise.com/us/blog/atms-in-mexico"
     title: "Wise — ATMs in Mexico: fees, bank-branch ATMs and declining ATM conversion"
 reviewNotes:
+  - "Foto de portada genérica /blog/alberca-infinita-vista-al-mar.webp (de src/assets, vista con Read), elegida por Santiago el 20 dic 2026; no muestra un lugar exacto."
   - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
-  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "Rates from Dec 18, 2026; they change daily. Update or remove figures on review."
 ---
 
@@ -114,8 +114,6 @@ For our guests we recommend **Divisas La Ranita**, a Margea Travel partner excha
 | Lopez Portillo (Puerto Juarez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, ZIP 77526 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
 
 Hours: Monday to Friday 9:30 a.m.–6 p.m. and Saturday 9:30 a.m.–2 p.m.; closed Sunday. They buy US dollars and euros in cash with no commission and ask for a valid photo ID (per [divisaslaranita.com](https://divisaslaranita.com), December 2026).
-
-![Storefront of Divisas La Ranita, Coba branch in Cancun, a Margea Travel partner exchange house](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
 
 <iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Divisas La Ranita, Coba branch, Cancun"></iframe>
 
