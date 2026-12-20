@@ -32,6 +32,7 @@ interface Service {
   salePrice: number;
   currency: string;
   tourTitle?: string;
+  variantTitle?: string;
   adults?: number;
   children?: number;
   propertyTitle?: string;
@@ -77,7 +78,8 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
       date: m.date, time: m.time,
       people: `${Number(m.adults || 0) + Number(m.children || 0)} personas`,
       salePrice: total, currency,
-      tourTitle: m.tour_title, adults: Number(m.adults || 0), children: Number(m.children || 0),
+      tourTitle: m.tour_title, variantTitle: m.variant_title,
+      adults: Number(m.adults || 0), children: Number(m.children || 0),
     }];
   }
   if (m.kind === "transport" || m.route_type === "custom") {
@@ -115,7 +117,7 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
         people: `${(i.adults || 0) + (i.children || 0)} personas`,
         salePrice: (i.adults || 0) * (i.adultPrice || 0) + (i.children || 0) * (i.childPrice || 0),
         currency: i.currency || currency,
-        tourTitle: i.tourTitle, adults: i.adults || 0, children: i.children || 0,
+        tourTitle: i.tourTitle, variantTitle: i.variantTitle, adults: i.adults || 0, children: i.children || 0,
       }));
     } catch { /* fall through */ }
   }
@@ -125,18 +127,46 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
 const norm = (t: string) =>
   t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
+const catalogName = (t: any) => norm(t.tour || t.title || t.name || "");
+
+// Catalog rows can be one per ticket type (e.g. "Coco Bongo Cancún - Gold Member").
+// Prefer the longest catalog name whose words all appear in "tour + variant"
+// and that has net rates; otherwise fall back to the tour-title match.
+function findCatalogMatch(tours: any[], tourTitle: string, variantTitle: string): any {
+  const title = norm(tourTitle);
+  const words = new Set(norm(`${tourTitle} ${variantTitle}`).split(" ").filter(Boolean));
+  const byWords = tours
+    .filter((t) => {
+      const name = catalogName(t);
+      return name && (t.net_rates || []).length > 0 &&
+        name.split(" ").every((w: string) => words.has(w));
+    })
+    .sort((a, b) => catalogName(b).length - catalogName(a).length)[0];
+  if (byWords) return byWords;
+  return tours.find((t: any) =>
+    catalogName(t) === title || catalogName(t).includes(title) || title.includes(catalogName(t))
+  );
+}
+
+const WEEKDAYS_ES = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+
+// Net rates can be per day of the week (variant "Lunes", "Miércoles (Ladies Night)"…).
+function pickRate(rates: any[], date?: string): any {
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const day = WEEKDAYS_ES[new Date(`${date}T12:00:00Z`).getUTCDay()];
+    const byDay = rates.find((r) => norm(r.variant || "").startsWith(day));
+    if (byDay) return byDay;
+  }
+  return rates[0];
+}
+
 async function providerEmailFor(svc: Service, clientName: string, clientPhone: string, alerts: string[]) {
   const catalog = await crm("agent-catalog");
   const tours = catalog?.tours || catalog?.data || catalog || [];
-  const title = norm(svc.tourTitle || "");
-  const match = (Array.isArray(tours) ? tours : []).find((t: any) =>
-    norm(t.tour || t.title || t.name || "") === title ||
-    norm(t.tour || t.title || t.name || "").includes(title) ||
-    title.includes(norm(t.tour || t.title || t.name || ""))
-  );
+  const match = findCatalogMatch(Array.isArray(tours) ? tours : [], svc.tourTitle || "", svc.variantTitle || "");
   if (!match) { alerts.push(`Sin tarifa neta en catálogo para: ${svc.tourTitle}`); return; }
   const rates = match.net_rates || [];
-  const rate = rates[0];
+  const rate = pickRate(rates, svc.date);
   if (!rate) { alerts.push(`Catálogo sin tarifa neta para: ${svc.tourTitle}`); return; }
   const net = (svc.adults || 0) * Number(rate.adult || 0) +
     (svc.children || 0) * Number(rate.child || rate.adult || 0);
@@ -153,12 +183,13 @@ async function providerEmailFor(svc: Service, clientName: string, clientPhone: s
     `Les confirmamos una nueva reserva ya pagada:`,
     ``,
     `• Actividad: ${svc.tourTitle}`,
+    svc.variantTitle ? `• Tipo de boleto / opción: ${svc.variantTitle}` : ``,
     `• Fecha: ${svc.date || ""}`,
     `• Hora: ${svc.time || ""}`,
     `• Personas: ${svc.people || ""}`,
     `• Cliente: ${clientName}`,
     clientPhone ? `• Teléfono del cliente: ${clientPhone}` : ``,
-    `• Precio a reportar: ${money(net, match.moneda || "USD")}`,
+    `• Precio a reportar: ${money(net, rate.currency || rate.moneda || match.moneda || "USD")}`,
     ``,
     `Por favor confirmen la reserva respondiendo a este correo.`,
     ``,
