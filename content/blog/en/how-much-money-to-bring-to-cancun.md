@@ -16,8 +16,8 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 6
 coverImage:
-  src: "/blog/tacos-en-la-playa-riviera-maya.webp"
-  alt: "How much money to bring to Cancun: couple eating tacos at a table on the sand by the sea"
+  src: "/blog/playa-caribe-vista-aerea.webp"
+  alt: "How much money to bring to Cancun: aerial view of a white-sand Caribbean beach with palm trees and turquoise water"
   idea: "Photo of a restaurant check with pesos and a tip on a beach table."
 tldr:
   - "A modest Cancun budget runs about 1,500 to 2,000 pesos (roughly US$75–100) per person per day, per Lonely Planet (checked December 2026), not counting luxury lodging or tours."
@@ -59,12 +59,11 @@ sources:
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (Sept. 2026) — In Cancun each business sets its own dollar rate"
 reviewNotes:
+  - "Foto de portada genérica /blog/playa-caribe-vista-aerea.webp (de src/assets, vista con Read), elegida por Santiago el 20 dic 2026; no muestra un lugar exacto."
   - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
-  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "Tour prices from src/data/toursPricing.ts (published rates, USD, Dec 2026). Update if they change."
   - "USD conversions use the Dec 18, 2026 FIX (19.97) and are rounded."
   - "The 300–500 peso daily cash range is our own calculation from cited prices, not an official figure."
-  - "Photo: /blog/tacos-en-la-playa-riviera-maya.webp, viewed with Read (couple eating tacos on the beach)."
 ---
 
 To figure out **how much money to bring to Cancun**, plan on about 1,500 to 2,000 pesos (roughly US$75–100) per person per day on a modest budget, per Lonely Planet, plus lodging and tours. Day tours run US$36 to US$133 at Margea Travel's published rates, and 300 to 500 pesos a day in cash covers the small stuff.
@@ -133,8 +132,6 @@ For our guests we recommend **Divisas La Ranita**, a Margea Travel partner excha
 | Lopez Portillo (Puerto Juarez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, ZIP 77526 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
 
 Hours: Monday to Friday 9:30 a.m.–6 p.m. and Saturday 9:30 a.m.–2 p.m.; closed Sunday. They buy US dollars and euros in cash with no commission and ask for a valid photo ID (per [divisaslaranita.com](https://divisaslaranita.com), December 2026).
-
-![Storefront of Divisas La Ranita, Coba branch in Cancun, a Margea Travel partner exchange house](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
 
 <iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Divisas La Ranita, Coba branch, Cancun"></iframe>
 

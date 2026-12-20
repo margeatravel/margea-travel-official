@@ -16,8 +16,8 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 5
 coverImage:
-  src: "https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/lopez-portillo-fachada-convencional-v1.webp"
-  alt: "Pesos or dollars in Cancun: storefront of Divisas La Ranita, Lopez Portillo branch, a Margea Travel partner"
+  src: "/blog/atardecer-pareja-en-barco.webp"
+  alt: "Pesos or dollars in Cancun: couple toasting on a boat at sunset over the sea"
   idea: "Real photo of a card terminal showing the MXN vs USD choice."
 tldr:
   - "Pay in pesos: in Cancun each business sets its own rate for dollars, and paying in dollars can mean a poor conversion or rounding up."
@@ -53,8 +53,8 @@ sources:
   - url: "https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/"
     title: "Ruptura 360 — December 18, 2026 rates (FIX 19.9660; exchange booths 18.96 buy / 19.93 sell) (in Spanish)"
 reviewNotes:
+  - "Foto de portada genérica /blog/atardecer-pareja-en-barco.webp (de src/assets, vista con Read), elegida por Santiago el 20 dic 2026; no muestra un lugar exacto."
   - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
-  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "The 17-pesos-per-dollar example is hypothetical and labeled as such in the text."
   - "Tour rates in USD from src/data/toursPricing.ts (Dec 2026)."
 ---
@@ -126,8 +126,6 @@ For our guests we recommend **Divisas La Ranita**, a Margea Travel partner excha
 | Lopez Portillo (Puerto Juarez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, ZIP 77526 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
 
 Hours: Monday to Friday 9:30 a.m.–6 p.m. and Saturday 9:30 a.m.–2 p.m.; closed Sunday. They buy US dollars and euros in cash with no commission and ask for a valid photo ID (per [divisaslaranita.com](https://divisaslaranita.com), December 2026).
-
-![Storefront of Divisas La Ranita, Coba branch in Cancun, a Margea Travel partner exchange house](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
 
 <iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Divisas La Ranita, Coba branch, Cancun"></iframe>
 

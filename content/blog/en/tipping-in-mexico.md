@@ -16,8 +16,8 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 5
 coverImage:
-  src: "/blog/traslado-privado-vans-cancun.webp"
-  alt: "Tipping in Mexico: private transfer drivers standing by their vans under palm trees in the Riviera Maya"
+  src: "/blog/personal-hospitalidad-con-huespedes.webp"
+  alt: "Tipping in Mexico: hospitality staff chatting with guests under palm trees"
   idea: "Photo of a restaurant check with a peso tip on the table."
 tldr:
   - "At beach-destination restaurants like Cancun, 15–20% is the norm, per AFAR (July 2026)."
@@ -54,11 +54,10 @@ sources:
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (Sept. 2026) — Leaving leftover pesos as tips"
 reviewNotes:
+  - "Foto de portada genérica /blog/personal-hospitalidad-con-huespedes.webp (de src/assets, vista con Read), elegida por Santiago el 20 dic 2026; no muestra un lugar exacto."
   - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
-  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "[CONFIRMAR CON MARGEA] Whether Margea tours and transfers include gratuity; not claimed in the text."
   - "Tip amounts are AFAR references (July 2026), not official rules. USD conversions at ~20 pesos per dollar, rounded."
-  - "Photo: /blog/traslado-privado-vans-cancun.webp, viewed with Read (uniformed drivers by vans under palm trees). The text covers tipping drivers and taxis."
 ---
 
 **Tipping in Mexico** is voluntary but expected for tourist services. In the Riviera Maya, the norm is 15–20% at restaurants, 25–50 pesos a day for housekeeping and about 100 pesos per person for a group tour guide, according to AFAR (July 2026). Tip in pesos whenever you can.
@@ -127,8 +126,6 @@ For our guests we recommend **Divisas La Ranita**, a Margea Travel partner excha
 | Lopez Portillo (Puerto Juarez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, ZIP 77526 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
 
 Hours: Monday to Friday 9:30 a.m.–6 p.m. and Saturday 9:30 a.m.–2 p.m.; closed Sunday. They buy US dollars and euros in cash with no commission and ask for a valid photo ID (per [divisaslaranita.com](https://divisaslaranita.com), December 2026).
-
-![Storefront of Divisas La Ranita, Coba branch in Cancun, a Margea Travel partner exchange house](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
 
 <iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Divisas La Ranita, Coba branch, Cancun"></iframe>
 
