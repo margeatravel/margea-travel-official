@@ -37,13 +37,13 @@ faq:
     a: "Con un presupuesto modesto de 1,500 a 2,000 pesos por persona al día (según Lonely Planet), cinco días suman de 7,500 a 10,000 pesos sin hospedaje. Si agregas dos tours de día a tarifas de 80 a 102 USD cada uno, suma unos 3,200 a 4,100 pesos más por persona (tipo de cambio de diciembre de 2026)."
   - q: "¿Cuánto efectivo llevar a Cancún?"
     a: "Lleva efectivo solo para gastos chicos: tacos, camiones, propinas y puestos. Con los precios de referencia de diciembre de 2026, unos 300 a 500 pesos por persona al día cubren eso. Hoteles, restaurantes formales y tours se pagan bien con tarjeta, y siempre puedes sacar más en un cajero dentro de un banco."
-  - q: "¿Es caro Cancún?"
-    a: "Depende de la zona y del estilo de viaje. Un taco callejero cuesta de 15 a 30 pesos y el camión urbano unos 12 pesos, según Lonely Planet; en la Zona Hotelera los restaurantes y beach clubs cuestan bastante más. Comer en el centro y moverte en transporte público baja mucho el gasto diario."
   - q: "¿Conviene llevar dólares o pesos a Cancún?"
     a: "Lo más práctico es llevar algunos pesos para lo chico y usar tarjeta para lo demás, pagando siempre en pesos. Muchos negocios turísticos aceptan dólares, pero suelen aplicar un tipo de cambio menos favorable. Si traes dólares, cámbialos en una casa de cambio de la ciudad y no en el aeropuerto."
   - q: "¿Cuánto dejar de propina en Cancún?"
     a: "En restaurantes de destinos de playa lo común es 15 a 20 por ciento, a la camarista de 25 a 50 pesos por día y a guías de tours grupales unos 100 pesos por persona, según la guía de AFAR (julio de 2026). Revisa la cuenta: la propina no puede ser obligatoria."
 sources:
+  - url: "https://divisaslaranita.com"
+    title: "Divisas La Ranita (aliado de Margea Travel) — Sucursales en Cancún, horarios y requisitos (dic. 2026)"
   - url: "https://www.lonelyplanet.com/articles/cancun-on-a-budget"
     title: "Lonely Planet — Cancún con presupuesto: 1,500–2,000 MXN al día, tacos, camión urbano, cenotes y hospedaje (consultado dic. 2026)"
   - url: "https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/"
@@ -57,6 +57,8 @@ sources:
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (sept. 2026) — En Cancún cada negocio fija su tipo de cambio para dólares"
 reviewNotes:
+  - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
+  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "Precios de tours tomados de src/data/toursPricing.ts (tarifas publicadas, USD, dic. 2026). Si cambian, actualizar."
   - "El artículo de Lonely Planet no muestra fecha; se cita como 'consultado en diciembre de 2026'."
   - "El rango de 300–500 pesos de efectivo al día es un cálculo propio a partir de los precios citados, no un dato oficial."
@@ -100,7 +102,7 @@ Lleva efectivo solo para lo que no se paga con tarjeta: tacos, camiones, propina
 | Otras propinas y extras | guía, bolsero, bar | 100–250 MXN |
 | **Total** | | **≈ 300–500 MXN** |
 
-Ese rango es un cálculo propio con precios de referencia, no una regla fija. Para hoteles, restaurantes formales, tiendas y tours, la tarjeta es más segura y práctica.
+Es un cálculo propio, no una regla fija. Para hoteles, restaurantes formales, tiendas y tours, la tarjeta es más segura y práctica.
 
 ## ¿Qué conviene pagar con tarjeta y qué con efectivo?
 
@@ -118,7 +120,23 @@ Para sacar efectivo, usa cajeros dentro de sucursales bancarias: Wise recomienda
 
 ## ¿Qué hacer si pierdes la tarjeta o te quedas sin efectivo?
 
-Llama de inmediato al número de tu banco para bloquearla; tenlo anotado fuera de la cartera. Viaja con dos tarjetas guardadas en lugares distintos y un poco de efectivo de reserva. Si te quedas sin efectivo, cualquier cajero dentro de un banco te resuelve, y la mayoría de los comercios turísticos aceptan tarjeta.
+Llama de inmediato al número de tu banco para bloquearla; tenlo anotado fuera de la cartera. Viaja con dos tarjetas guardadas en lugares distintos. Si te quedas sin efectivo, cualquier cajero dentro de un banco te resuelve, y la mayoría de los comercios turísticos aceptan tarjeta.
+
+## ¿Dónde cambiar dinero en Cancún con el código MARGEADOLARS?
+
+Para nuestros huéspedes recomendamos **Divisas La Ranita**, casa de cambio aliada de Margea Travel en Cancún. Menciona el código **MARGEADOLARS** en ventanilla para recibir un tipo de cambio preferencial.
+
+| Sucursal | Dirección | Teléfono | Mapa |
+|---|---|---|---|
+| Cobá | Av. Cobá, Mza. 12, Lote 92, Local A, SM 25, C.P. 77509 | 998 240 5455 | [Ver en Google Maps](https://www.google.com/maps?cid=12651357665247050533) |
+| La Luna | Av. de la Luna, Mza. 13, Lote 17, SM 43, C.P. 77506 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/pvtS2ohtm1JrPEqz9) |
+| López Portillo (Puerto Juárez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, C.P. 77526 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
+
+Horario: lunes a viernes de 9:30 a 18:00 y sábado de 9:30 a 14:00; domingo cerrado. Compran dólares y euros en efectivo, sin comisiones, y piden identificación oficial con foto (datos de [divisaslaranita.com](https://divisaslaranita.com), diciembre de 2026).
+
+![Fachada de Divisas La Ranita, sucursal Cobá en Cancún, casa de cambio aliada de Margea Travel](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
+
+<iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Divisas La Ranita, sucursal Cobá, Cancún"></iframe>
 
 ## ¿Cómo te ayuda Margea Travel a cuidar tu presupuesto?
 

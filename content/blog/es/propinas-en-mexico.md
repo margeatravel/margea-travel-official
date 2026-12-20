@@ -45,6 +45,8 @@ faq:
   - q: "¿Puedo dejar la propina en dólares?"
     a: "Se puede, pero es mejor en pesos. Quien recibe dólares tiene que pagar por cambiarlos y las monedas de dólar no se pueden cambiar, según AFAR. Si solo tienes dólares, deja un poco más y en billetes en buen estado."
 sources:
+  - url: "https://divisaslaranita.com"
+    title: "Divisas La Ranita (aliado de Margea Travel) — Sucursales en Cancún, horarios y requisitos (dic. 2026)"
   - url: "https://www.afar.com/magazine/when-and-how-much-to-tip-in-mexico"
     title: "AFAR (julio 2026) — Cuánto y cuándo dejar propina en México: restaurantes, hoteles, tours, taxis, bares; aviso de Profeco"
   - url: "https://mexiconewsdaily.com/lifestyle/mexico-money-tipping-practices/"
@@ -52,6 +54,8 @@ sources:
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (sept. 2026) — Usar pesos sobrantes como propina"
 reviewNotes:
+  - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
+  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "[CONFIRMAR CON MARGEA] Si los tours y traslados de Margea incluyen propina o no; no se afirma en el texto."
   - "Montos de propina son referencias de AFAR (julio 2026), no reglas oficiales."
   - "Foto: /blog/traslado-privado-vans-cancun.webp, vista con Read (choferes uniformados junto a vans bajo palmeras). El texto cubre propinas a choferes y taxis."
@@ -111,6 +115,22 @@ Algunos hoteles agregan un cargo de servicio de alrededor de 10 %, sobre todo en
 2. **Dar monedas de dólar**: no se pueden cambiar.
 3. **Pagar doble** cuando la cuenta ya trae servicio.
 4. **No prever efectivo**: suma las propinas a tu presupuesto diario; revisa [cuánto dinero llevar a Cancún](/es/blog/cuanto-dinero-llevar-a-cancun).
+
+## ¿Dónde cambiar dinero en Cancún con el código MARGEADOLARS?
+
+Para nuestros huéspedes recomendamos **Divisas La Ranita**, casa de cambio aliada de Margea Travel en Cancún. Menciona el código **MARGEADOLARS** en ventanilla para recibir un tipo de cambio preferencial.
+
+| Sucursal | Dirección | Teléfono | Mapa |
+|---|---|---|---|
+| Cobá | Av. Cobá, Mza. 12, Lote 92, Local A, SM 25, C.P. 77509 | 998 240 5455 | [Ver en Google Maps](https://www.google.com/maps?cid=12651357665247050533) |
+| La Luna | Av. de la Luna, Mza. 13, Lote 17, SM 43, C.P. 77506 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/pvtS2ohtm1JrPEqz9) |
+| López Portillo (Puerto Juárez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, C.P. 77526 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
+
+Horario: lunes a viernes de 9:30 a 18:00 y sábado de 9:30 a 14:00; domingo cerrado. Compran dólares y euros en efectivo, sin comisiones, y piden identificación oficial con foto (datos de [divisaslaranita.com](https://divisaslaranita.com), diciembre de 2026).
+
+![Fachada de Divisas La Ranita, sucursal Cobá en Cancún, casa de cambio aliada de Margea Travel](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
+
+<iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Divisas La Ranita, sucursal Cobá, Cancún"></iframe>
 
 ## ¿Cómo te ayuda Margea Travel a planear sin sorpresas?
 

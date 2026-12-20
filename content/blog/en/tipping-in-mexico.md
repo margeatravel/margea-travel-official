@@ -45,6 +45,8 @@ faq:
   - q: "Should I tip in pesos or dollars in Mexico?"
     a: "Pesos are better. Staff who get dollars have to pay to exchange them, and US coins can't be exchanged at all, per AFAR. If you only have dollars, tip a little more and use bills in good condition."
 sources:
+  - url: "https://divisaslaranita.com"
+    title: "Divisas La Ranita (Margea Travel partner) — Cancun branches, hours and requirements (Dec 2026)"
   - url: "https://www.afar.com/magazine/when-and-how-much-to-tip-in-mexico"
     title: "AFAR (July 2026) — When and how much to tip in Mexico: restaurants, hotels, tours, taxis, bars; Profeco warning"
   - url: "https://mexiconewsdaily.com/lifestyle/mexico-money-tipping-practices/"
@@ -52,6 +54,8 @@ sources:
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (Sept. 2026) — Leaving leftover pesos as tips"
 reviewNotes:
+  - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
+  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "[CONFIRMAR CON MARGEA] Whether Margea tours and transfers include gratuity; not claimed in the text."
   - "Tip amounts are AFAR references (July 2026), not official rules. USD conversions at ~20 pesos per dollar, rounded."
   - "Photo: /blog/traslado-privado-vans-cancun.webp, viewed with Read (uniformed drivers by vans under palm trees). The text covers tipping drivers and taxis."
@@ -111,6 +115,22 @@ Some hotels add a service charge of around 10%, especially for room service; any
 2. **Tipping in US coins**: they can't be exchanged.
 3. **Paying twice** when service is already on the bill.
 4. **Not planning cash**: add tips to your daily budget; see [how much money to bring to Cancun](/en/blog/how-much-money-to-bring-to-cancun).
+
+## Where to exchange money in Cancun with the code MARGEADOLARS?
+
+For our guests we recommend **Divisas La Ranita**, a Margea Travel partner exchange house in Cancun. Mention the code **MARGEADOLARS** at the counter to get a preferential exchange rate.
+
+| Branch | Address | Phone | Map |
+|---|---|---|---|
+| Coba | Av. Cobá, Mza. 12, Lote 92, Local A, SM 25, ZIP 77509 | +52 998 240 5455 | [Open in Google Maps](https://www.google.com/maps?cid=12651357665247050533) |
+| La Luna | Av. de la Luna, Mza. 13, Lote 17, SM 43, ZIP 77506 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/pvtS2ohtm1JrPEqz9) |
+| Lopez Portillo (Puerto Juarez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, ZIP 77526 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
+
+Hours: Monday to Friday 9:30 a.m.–6 p.m. and Saturday 9:30 a.m.–2 p.m.; closed Sunday. They buy US dollars and euros in cash with no commission and ask for a valid photo ID (per [divisaslaranita.com](https://divisaslaranita.com), December 2026).
+
+![Storefront of Divisas La Ranita, Coba branch in Cancun, a Margea Travel partner exchange house](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
+
+<iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Divisas La Ranita, Coba branch, Cancun"></iframe>
 
 ## How can Margea Travel help you plan without surprises?
 
