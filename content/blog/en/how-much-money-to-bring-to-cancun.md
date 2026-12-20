@@ -44,6 +44,8 @@ faq:
   - q: "How much should I tip in Cancun?"
     a: "At beach-destination restaurants, 15 to 20 percent is common; housekeeping gets 25 to 50 pesos a day, and group tour guides about 100 pesos per person, according to AFAR's July 2026 guide. Check your bill: tips can't legally be mandatory in Mexico."
 sources:
+  - url: "https://divisaslaranita.com"
+    title: "Divisas La Ranita (Margea Travel partner) — Cancun branches, hours and requirements (Dec 2026)"
   - url: "https://www.lonelyplanet.com/articles/cancun-on-a-budget"
     title: "Lonely Planet — Cancun on a budget: MXN 1,500–2,000 a day, tacos, city bus, cenotes, lodging (checked Dec 2026)"
   - url: "https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/"
@@ -57,6 +59,8 @@ sources:
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (Sept. 2026) — In Cancun each business sets its own dollar rate"
 reviewNotes:
+  - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
+  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "Tour prices from src/data/toursPricing.ts (published rates, USD, Dec 2026). Update if they change."
   - "USD conversions use the Dec 18, 2026 FIX (19.97) and are rounded."
   - "The 300–500 peso daily cash range is our own calculation from cited prices, not an official figure."
@@ -117,6 +121,22 @@ To get cash, use ATMs inside bank branches: Wise advises avoiding ATMs in corner
 ## What if you lose your card or run out of cash?
 
 Call your bank right away to block the card; keep the number written down somewhere other than your wallet. Travel with two cards stored in different places and a small cash reserve. If you run low on cash, any ATM inside a bank will sort you out, and most tourist businesses accept cards. It also helps to tell your bank you're traveling so your card isn't frozen.
+
+## Where to exchange money in Cancun with the code MARGEADOLARS?
+
+For our guests we recommend **Divisas La Ranita**, a Margea Travel partner exchange house in Cancun. Mention the code **MARGEADOLARS** at the counter to get a preferential exchange rate.
+
+| Branch | Address | Phone | Map |
+|---|---|---|---|
+| Coba | Av. Cobá, Mza. 12, Lote 92, Local A, SM 25, ZIP 77509 | +52 998 240 5455 | [Open in Google Maps](https://www.google.com/maps?cid=12651357665247050533) |
+| La Luna | Av. de la Luna, Mza. 13, Lote 17, SM 43, ZIP 77506 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/pvtS2ohtm1JrPEqz9) |
+| Lopez Portillo (Puerto Juarez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, ZIP 77526 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
+
+Hours: Monday to Friday 9:30 a.m.–6 p.m. and Saturday 9:30 a.m.–2 p.m.; closed Sunday. They buy US dollars and euros in cash with no commission and ask for a valid photo ID (per [divisaslaranita.com](https://divisaslaranita.com), December 2026).
+
+![Storefront of Divisas La Ranita, Coba branch in Cancun, a Margea Travel partner exchange house](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
+
+<iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Divisas La Ranita, Coba branch, Cancun"></iframe>
 
 ## How can Margea Travel help with your budget?
 

@@ -24,6 +24,15 @@ Si un dato de producto (precio, qué incluye un tour) está en el código del si
 
 **No inventar:** reseñas, calificaciones, número de huéspedes, años de experiencia, premios, servicios que no estén en el sitio (ej. chef privado, catering, decoración) ni descuentos. Si el artículo lo necesita, escribe **[CONFIRMAR CON MARGEA]** en `reviewNotes` y no lo publiques en el cuerpo.
 
+## Aliados (20 dic 2026, Santiago)
+- **Divisas La Ranita** (https://divisaslaranita.com) — casa de cambio aliada. En TODOS los blogs de dinero y de cambio de moneda: recomendarla como "casa de cambio aliada de Margea Travel", con el código **MARGEADOLARS** para un tipo de cambio preferencial (no escribir "el mejor tipo de cambio" sin confirmarlo).
+- Siempre incluir: tabla de sucursales de Cancún con link de Google Maps, foto de la fachada y mapa de Google embebido (iframe `https://www.google.com/maps?q=...&output=embed`).
+  - Cobá: Av. Cobá, Mza. 12, Lote 92, Local A, SM 25, C.P. 77509 · 998 240 5455 · https://www.google.com/maps?cid=12651357665247050533 · foto: https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp
+  - La Luna: Av. de la Luna, Mza. 13, Lote 17, SM 43, C.P. 77506 · 998 259 6412 · https://maps.app.goo.gl/pvtS2ohtm1JrPEqz9 · foto: https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/la-luna-fachada.jpeg
+  - López Portillo (Puerto Juárez): Av. José López Portillo, Mza. 1, Lote 21, SM 74, C.P. 77526 · 998 259 6412 · https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9 · foto: https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/lopez-portillo-fachada-convencional-v1.webp
+  - Horario (dic 2026): L–V 9:30–18:00, sáb 9:30–14:00, dom cerrado. Compran USD y EUR en efectivo, sin comisiones, con identificación oficial. Verificar en su sitio antes de publicar.
+- Las fotos de fachada se usan desde el sitio del aliado por indicación de Santiago (es la excepción a "nunca fotos descargadas de internet").
+
 ## Frase de entidad (para GEO — usar igual en todos los blogs)
 En la sección puente a Margea:
 - ES: "Margea Travel es una agencia de viajes y administradora de rentas vacacionales en la Riviera Maya, de Cancún a Tulum, donde puedes reservar estancias, tours y concierge 24/7 directamente, sin comisiones de plataformas."

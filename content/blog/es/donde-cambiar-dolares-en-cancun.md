@@ -16,15 +16,15 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 6
 coverImage:
-  src: "/blog/cambio-dolares-pesos-ilustracion.webp"
-  alt: "Dónde cambiar dólares en Cancún: ilustración de una moneda USD y una MXN con flechas de intercambio frente al mar"
+  src: "https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp"
+  alt: "Dónde cambiar dólares en Cancún: fachada de Divisas La Ranita, sucursal Cobá, casa de cambio aliada de Margea Travel"
   idea: "Foto real de una casa de cambio en el centro de Cancún con su pizarra de tipos de cambio (sin marcas visibles)."
 tldr:
   - "El 18 de diciembre de 2026 el tipo de cambio FIX fue de 19.97 pesos por dólar; las casas de cambio compraban dólares en promedio a 18.96 y las ventanillas bancarias desde 17.95."
   - "Cambiar 300 USD a 18.96 da unos 5,690 pesos; a 17.95, unos 5,385: una diferencia de unos 300 pesos."
   - "Aeropuertos y hoteles suelen tener los peores tipos de cambio; úsalos solo como último recurso."
   - "Los cajeros dentro de bancos dan pesos con el tipo de cambio de tu banco; rechaza siempre la conversión que ofrece el cajero."
-  - "Según la Embajada de México, los extranjeros pueden cambiar hasta 1,500 USD en efectivo al mes en bancos y casas de cambio (regla vigente desde 2010)."
+  - "Nuestro aliado en Cancún es Divisas La Ranita: con el código MARGEADOLARS recibes un tipo de cambio preferencial en sus 3 sucursales."
 cta:
   type: transport
   text: "Llega del aeropuerto a tu estancia sin cambiar dinero a las prisas: reserva tu traslado en línea."
@@ -38,26 +38,25 @@ faq:
     a: "En general, en una casa de cambio establecida de la ciudad o retirando pesos de un cajero dentro de un banco. El 18 de diciembre de 2026 las casas de cambio compraban dólares en promedio a 18.96 pesos, más que las ventanillas bancarias, que pagaban desde 17.95. Compara siempre la cifra de compra con el tipo de cambio del día."
   - q: "¿Es buena idea cambiar dinero en el aeropuerto de Cancún?"
     a: "Solo para lo indispensable. Los aeropuertos y hoteles suelen tener tipos de cambio menos favorables y comisiones más altas, según Wise. Si necesitas pesos al aterrizar, cambia una cantidad pequeña o usa un cajero de banco, y cambia el resto en la ciudad."
-  - q: "¿Cuántos dólares puedo cambiar en efectivo en México?"
-    a: "La Embajada de México informa que, desde septiembre de 2010, los extranjeros pueden cambiar hasta 1,500 dólares en efectivo por persona al mes en bancos y casas de cambio. El límite no aplica a pagos con tarjeta ni a retiros en pesos de cajeros. Confirma en tu banco antes de viajar por si la regla cambió."
+  - q: "¿Qué necesito para cambiar dólares en una casa de cambio en Cancún?"
+    a: "Lleva los dólares en efectivo y una identificación oficial con foto, como tu pasaporte. En Divisas La Ranita, casa de cambio aliada de Margea Travel, piden identificación, compran dólares y euros sin comisiones y atienden de lunes a sábado; menciona el código MARGEADOLARS para recibir un tipo de cambio preferencial."
   - q: "¿Qué tipo de cambio debo ver en la pizarra?"
     a: "Si vas a entregar dólares para recibir pesos, fíjate en la columna de 'compra': es lo que la casa de cambio te paga por cada dólar. Compárala con el tipo de cambio FIX del día, que publica el Banco de México. Entre más cerca esté la compra del FIX, mejor es el trato."
   - q: "¿Me conviene más sacar pesos del cajero o cambiar dólares?"
     a: "Depende de las comisiones de tu banco. El cajero te da pesos al tipo de cambio de tu banco, pero puede cobrar una comisión del cajero y otra de tu banco. Para cantidades medianas suele convenir el cajero dentro de un banco; si traes dólares en efectivo, una casa de cambio establecida."
 sources:
+  - url: "https://divisaslaranita.com"
+    title: "Divisas La Ranita (aliado de Margea Travel) — Sucursales en Cancún, horarios y requisitos (dic. 2026)"
   - url: "https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/"
     title: "Ruptura 360 — Tipo de cambio del 18 de diciembre de 2026: FIX 19.9660, ventanilla bancaria y promedio de casas de cambio"
   - url: "https://wise.com/gb/currency-exchange/cancun"
     title: "Wise — Dónde cambiar dinero en Cancún: aeropuertos y hoteles como último recurso, evitar cambistas no oficiales"
   - url: "https://wise.com/us/blog/atms-in-mexico"
     title: "Wise — Cajeros en México: comisiones, cajeros dentro de sucursales y rechazar la conversión del cajero"
-  - url: "https://embamex.sre.gob.mx/canada/index.php/en/faqforeigners/2413-faqusdollarestrict"
-    title: "Embajada de México en Canadá (SRE) — Límite de 1,500 USD al mes para extranjeros"
 reviewNotes:
+  - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
+  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "Tipos de cambio del 18 de dic. 2026; cambian a diario. Actualizar o quitar cifras si el post se revisa."
-  - "El límite de 1,500 USD viene de un aviso de la Embajada de México (2010, página actualizada en 2016); se aclara en el texto que hay que confirmarlo."
-  - "No se recomienda ninguna casa de cambio ni banco por nombre."
-  - "Foto: ilustración original /blog/cambio-dolares-pesos-ilustracion.webp creada para este post y vista con Read (monedas USD y MXN con flechas). No hay fotos de dinero en el repo."
 ---
 
 Para saber **dónde cambiar dólares en Cancún**, lo que más rinde suele ser una casa de cambio establecida de la ciudad o un cajero dentro de un banco. El 18 de diciembre de 2026 las casas de cambio pagaban en promedio 18.96 pesos por dólar, frente a 17.95 en algunas ventanillas bancarias; aeropuertos y hoteles suelen ser lo peor.
@@ -94,10 +93,6 @@ Lo ideal es no cambiar todo al aterrizar. Wise recomienda usar aeropuertos y hot
 
 Mejor todavía: reserva el traslado antes de llegar para no depender del efectivo en el aeropuerto. Si vas más al sur, revisa cómo ir [del aeropuerto de Cancún a Tulum](/es/blog/aeropuerto-de-cancun-a-tulum).
 
-## ¿Hay límite para cambiar dólares en México?
-
-Sí. La Embajada de México informa que desde el 14 de septiembre de 2010 los extranjeros pueden cambiar hasta 1,500 dólares en efectivo por persona al mes en bancos y casas de cambio. El límite no aplica a euros ni dólares canadienses, ni a pagos con tarjeta ni a retiros de pesos en cajeros. El aviso es antiguo, así que confírmalo con tu banco.
-
 ## Consejos para cambiar dinero con seguridad
 
 1. **Usa cajeros dentro de sucursales**, no en tienditas ni lugares poco vigilados, por riesgo de clonación.
@@ -107,6 +102,22 @@ Sí. La Embajada de México informa que desde el 14 de septiembre de 2010 los ex
 5. **Avisa a tu banco** que vas a viajar para que no bloquee tu tarjeta.
 
 Para saber cuánto cambiar, revisa nuestra guía de [cuánto dinero llevar a Cancún](/es/blog/cuanto-dinero-llevar-a-cancun).
+
+## ¿Dónde cambiar dinero en Cancún con el código MARGEADOLARS?
+
+Para nuestros huéspedes recomendamos **Divisas La Ranita**, casa de cambio aliada de Margea Travel en Cancún. Menciona el código **MARGEADOLARS** en ventanilla para recibir un tipo de cambio preferencial.
+
+| Sucursal | Dirección | Teléfono | Mapa |
+|---|---|---|---|
+| Cobá | Av. Cobá, Mza. 12, Lote 92, Local A, SM 25, C.P. 77509 | 998 240 5455 | [Ver en Google Maps](https://www.google.com/maps?cid=12651357665247050533) |
+| La Luna | Av. de la Luna, Mza. 13, Lote 17, SM 43, C.P. 77506 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/pvtS2ohtm1JrPEqz9) |
+| López Portillo (Puerto Juárez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, C.P. 77526 | 998 259 6412 | [Ver en Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
+
+Horario: lunes a viernes de 9:30 a 18:00 y sábado de 9:30 a 14:00; domingo cerrado. Compran dólares y euros en efectivo, sin comisiones, y piden identificación oficial con foto (datos de [divisaslaranita.com](https://divisaslaranita.com), diciembre de 2026).
+
+![Fachada de Divisas La Ranita, sucursal Cobá en Cancún, casa de cambio aliada de Margea Travel](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
+
+<iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Divisas La Ranita, sucursal Cobá, Cancún"></iframe>
 
 ## ¿Cómo te ayuda Margea Travel a llegar sin estrés?
 

@@ -16,8 +16,8 @@ datePublished: 2026-12-20
 dateModified: 2026-12-20
 readingMinutes: 5
 coverImage:
-  src: "/blog/terminal-pago-pesos-ilustracion.webp"
-  alt: "Pesos or dollars in Cancun: illustration of a card terminal with the MXN option highlighted, a card and coins"
+  src: "https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/lopez-portillo-fachada-convencional-v1.webp"
+  alt: "Pesos or dollars in Cancun: storefront of Divisas La Ranita, Lopez Portillo branch, a Margea Travel partner"
   idea: "Real photo of a card terminal showing the MXN vs USD choice."
 tldr:
   - "Pay in pesos: in Cancun each business sets its own rate for dollars, and paying in dollars can mean a poor conversion or rounding up."
@@ -42,6 +42,8 @@ faq:
   - q: "What do I do with leftover pesos?"
     a: "Spend them on souvenirs, leave them as tips, or exchange them back at an exchange booth. Keep in mind that selling pesos back uses the higher sell rate, so it's best to exchange only what you'll actually use."
 sources:
+  - url: "https://divisaslaranita.com"
+    title: "Divisas La Ranita (Margea Travel partner) — Cancun branches, hours and requirements (Dec 2026)"
   - url: "https://www.cataloniahotels.com/en/blog/should-i-take-dollars-or-pesos-in-cancun/"
     title: "Catalonia Hotels (updated Sept. 2026) — Dollars or pesos in Cancun: each business sets its own rate; accepted cards"
   - url: "https://mexiconewsdaily.com/travel/a-sneaky-service-that-may-be-costing-you-a-bundle-when-shopping-in-mexico"
@@ -50,12 +52,11 @@ sources:
     title: "AFAR (July 2026) — Tip in pesos, not dollars"
   - url: "https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/"
     title: "Ruptura 360 — December 18, 2026 rates (FIX 19.9660; exchange booths 18.96 buy / 19.93 sell) (in Spanish)"
-  - url: "https://embamex.sre.gob.mx/canada/index.php/en/faqforeigners/2413-faqusdollarestrict"
-    title: "Embassy of Mexico in Canada — Cash dollar exchange limit for foreigners"
 reviewNotes:
+  - "[CONFIRMAR CON MARGEA] Que Divisas La Ranita ya reconozca el código MARGEADOLARS y qué tipo de cambio da con él. Su sitio publicaba compra de USD a 18.40 MXN (18 dic. 2026), por debajo del promedio de casas de cambio citado (18.96); por eso el texto dice 'preferencial' y no 'el mejor'."
+  - "Foto de fachada (sucursal Cobá) enlazada desde divisaslaranita.com por indicación de Santiago (20 dic 2026); no se pudo abrir con Read desde la sesión. Si el aliado cambia la URL, la imagen se rompe: mejor subir copia a public/blog."
   - "The 17-pesos-per-dollar example is hypothetical and labeled as such in the text."
   - "Tour rates in USD from src/data/toursPricing.ts (Dec 2026)."
-  - "Photo: original illustration /blog/terminal-pago-pesos-ilustracion.webp made for this post and viewed with Read. The repo has no money photos."
 ---
 
 When choosing between **pesos or dollars in Cancun**, pay in pesos. Many businesses accept dollars, but each sets its own exchange rate and some round up, so you almost always pay more. On a card terminal, always choose pesos: the dollar option is dynamic currency conversion and usually costs extra.
@@ -113,6 +114,22 @@ For tips, pesos are better: AFAR explains that dollars force the recipient to pa
 4. **Exchanging too much**: selling pesos back uses the higher sell rate (19.93 vs. an 18.96 buy rate at exchange booths on December 18, 2026).
 
 To figure out how much cash to carry, see [how much money to bring to Cancun](/en/blog/how-much-money-to-bring-to-cancun).
+
+## Where to exchange money in Cancun with the code MARGEADOLARS?
+
+For our guests we recommend **Divisas La Ranita**, a Margea Travel partner exchange house in Cancun. Mention the code **MARGEADOLARS** at the counter to get a preferential exchange rate.
+
+| Branch | Address | Phone | Map |
+|---|---|---|---|
+| Coba | Av. Cobá, Mza. 12, Lote 92, Local A, SM 25, ZIP 77509 | +52 998 240 5455 | [Open in Google Maps](https://www.google.com/maps?cid=12651357665247050533) |
+| La Luna | Av. de la Luna, Mza. 13, Lote 17, SM 43, ZIP 77506 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/pvtS2ohtm1JrPEqz9) |
+| Lopez Portillo (Puerto Juarez) | Av. José López Portillo, Mza. 1, Lote 21, SM 74, ZIP 77526 | +52 998 259 6412 | [Open in Google Maps](https://maps.app.goo.gl/dgLxVT8TKGtnF2Dn9) |
+
+Hours: Monday to Friday 9:30 a.m.–6 p.m. and Saturday 9:30 a.m.–2 p.m.; closed Sunday. They buy US dollars and euros in cash with no commission and ask for a valid photo ID (per [divisaslaranita.com](https://divisaslaranita.com), December 2026).
+
+![Storefront of Divisas La Ranita, Coba branch in Cancun, a Margea Travel partner exchange house](https://divisaslaranita.com/wp-content/themes/laranita/assets/photos/coba-fachada-convencional-v1.webp)
+
+<iframe src="https://www.google.com/maps?q=Divisas+La+Ranita,+Av.+Cob%C3%A1+Mza+12+Lote+92,+SM+25,+77509+Canc%C3%BAn,+Q.R.&output=embed" width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Divisas La Ranita, Coba branch, Cancun"></iframe>
 
 ## How can Margea Travel help you carry less cash?
 
