@@ -902,10 +902,14 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "coco-bongo-cancun",
-    image: "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+    image: "/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp",
     galleryImages: [
+      "/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp",
       "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+      "/tour-images/coco-bongo/coco-bongo-gold-member-fiesta.webp",
       "/tour-images/coco-bongo/coco-bongo-front-row.webp",
+      "/tour-images/coco-bongo/coco-bongo-barra.webp",
+      "/tour-images/coco-bongo/coco-bongo-laser.webp",
       "/tour-images/coco-bongo/coco-bongo-show-luces.webp",
     ],
     ...tourContent[language]["coco-bongo-cancun"],
@@ -918,8 +922,11 @@ const getTours = (language: "en" | "es"): Array<{
     image: "/tour-images/coco-bongo/coco-bongo-playa-fachada.webp",
     galleryImages: [
       "/tour-images/coco-bongo/coco-bongo-playa-fachada.webp",
+      "/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp",
+      "/tour-images/coco-bongo/coco-bongo-gold-member-fiesta.webp",
       "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
-      "/tour-images/coco-bongo/coco-bongo-front-row.webp",
+      "/tour-images/coco-bongo/coco-bongo-barra.webp",
+      "/tour-images/coco-bongo/coco-bongo-laser.webp",
     ],
     ...tourContent[language]["coco-bongo-playa-del-carmen"],
     ...getRatingData("tour-coco-bongo-playa-del-carmen"),
@@ -1262,6 +1269,7 @@ export default function TourDetail() {
                   seasonMonths={tourPricing.seasonMonths}
                   seasonNote={tourPricing.seasonNote}
                   closedWeekdays={tourPricing.closedWeekdays}
+                  adultAgeLabel={tourPricing.adultAgeLabel}
                 />
               ) : (
                 <Card className="p-6">
