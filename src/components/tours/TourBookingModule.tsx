@@ -30,6 +30,7 @@ interface TourBookingModuleProps {
   seasonMonths?: number[];
   seasonNote?: string;
   closedWeekdays?: number[];
+  adultAgeLabel?: string;
 }
 
 export function TourBookingModule({
@@ -44,6 +45,7 @@ export function TourBookingModule({
   seasonMonths,
   seasonNote,
   closedWeekdays,
+  adultAgeLabel,
 }: TourBookingModuleProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   
@@ -225,7 +227,7 @@ export function TourBookingModule({
         <div className="divide-y">
           <ParticipantCounter
             label="Adults"
-            sublabel="Age 13+"
+            sublabel={adultAgeLabel || "Age 13+"}
             count={adults}
             onIncrement={() => setAdults((p) => Math.min(p + 1, 20))}
             onDecrement={() => setAdults((p) => Math.max(p - 1, 0))}

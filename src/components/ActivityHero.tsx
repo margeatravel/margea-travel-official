@@ -1,10 +1,12 @@
 import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 interface ActivityHeroProps {
   title: string;
   subtitle: string;
   backgroundImage: string;
+  /** Optional: several images shown as a crossfading carousel (backgroundImage is ignored). */
+  backgroundImages?: string[];
   children?: ReactNode;
   className?: string;
 }
@@ -13,9 +15,18 @@ export function ActivityHero({
   title, 
   subtitle, 
   backgroundImage,
+  backgroundImages,
   children,
   className 
 }: ActivityHeroProps) {
+  const slides = backgroundImages && backgroundImages.length > 0 ? backgroundImages : [backgroundImage];
+  const [current, setCurrent] = useState(0);
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const id = window.setInterval(() => setCurrent((c) => (c + 1) % slides.length), 5000);
+    return () => window.clearInterval(id);
+  }, [slides.length, current]);
+
   return (
     <section 
       className={cn(
@@ -23,12 +34,16 @@ export function ActivityHero({
         className
       )}
     >
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('${backgroundImage}')` }}
-      />
-      
+      {/* Background Image(s) */}
+      {slides.map((src, i) => (
+        <div
+          key={src}
+          aria-hidden={i !== current}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out"
+          style={{ backgroundImage: `url('${src}')`, opacity: i === current ? 1 : 0 }}
+        />
+      ))}
+
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/40" />
       
@@ -59,6 +74,23 @@ export function ActivityHero({
           )}
         </div>
       </div>
+
+      {slides.length > 1 && (
+        <div className="absolute bottom-5 left-0 right-0 z-10 flex justify-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Foto ${i + 1}`}
+              onClick={() => setCurrent(i)}
+              className={cn(
+                "h-2 rounded-full transition-all",
+                i === current ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
+              )}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

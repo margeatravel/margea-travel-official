@@ -27,6 +27,8 @@ export interface TourPricing {
   seasonNote?: string;
   /** Days of the week (Date.getDay()) when the venue is closed. */
   closedWeekdays?: number[];
+  /** Sublabel under "Adults" in the booking module (default "Age 13+"). */
+  adultAgeLabel?: string;
 }
 
 // Standardized time slots for all tours
@@ -173,6 +175,7 @@ export const toursPricing: TourPricing[] = [
       { id: "royal-service", title: "Royal Service (Sun–Wed)", adultPrice: 175, childPrice: null, weekdayPrices: [175, 175, 175, 175, null, null, null] },
       { id: "front-row", title: "Front Row", adultPrice: 195, childPrice: null, weekdayPrices: [195, 195, 195, 195, 210, 210, 210] },
     ],
+    adultAgeLabel: "Age 18+ (ID required)",
     timeSlots: ["9:30 PM"],
   },
   {
@@ -189,6 +192,7 @@ export const toursPricing: TourPricing[] = [
     ],
     timeSlots: ["10:00 PM"],
     closedWeekdays: [1],
+    adultAgeLabel: "Age 18+ (ID required)",
     seasonNote: "Closed on Mondays. Prices vary by day of the week.",
   },
   // Packages

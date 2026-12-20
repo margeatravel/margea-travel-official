@@ -37,7 +37,14 @@ export default function Party() {
       <ActivityHero
         title={t.title}
         subtitle={t.subtitle}
-        backgroundImage="/tour-images/coco-bongo/coco-bongo-show-luces.webp"
+        backgroundImage="/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp"
+        backgroundImages={[
+          "/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp",
+          "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+          "/tour-images/coco-bongo/coco-bongo-playa-fachada.webp",
+          "/tour-images/coco-bongo/coco-bongo-gold-member-fiesta.webp",
+          "/tour-images/coco-bongo/coco-bongo-laser.webp",
+        ]}
       />
 
       <section className="py-16 bg-muted/50">

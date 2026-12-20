@@ -206,7 +206,7 @@ const whaleSharkCard = {
 export const partyCards = [
   {
     id: "coco-bongo-cancun",
-    image: "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
+    image: "/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp",
     title: "Coco Bongo Cancún",
     subtitle: "Show & Disco in the Hotel Zone",
     duration: "Night show",
