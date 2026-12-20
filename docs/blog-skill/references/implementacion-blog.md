@@ -37,6 +37,7 @@ No se publican: `secondaryKeywords, inlineImages, internalLinks, relatedPostsFut
 | Tipos de viaje | Travel Styles |
 | Gastronomía y cultura | Food & Culture |
 | Propietarios | Property Owners |
+| Dinero | Money |
 
 ## Pendiente fuera del código
 - Enviar `https://www.margeatravel.com/sitemap.xml` a Google Search Console y Bing Webmaster Tools.
