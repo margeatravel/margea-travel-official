@@ -39,11 +39,9 @@ export default function Party() {
         subtitle={t.subtitle}
         backgroundImage="/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp"
         backgroundImages={[
+          // Only full-resolution photos here (video frames look blurry at hero size)
           "/tour-images/coco-bongo/coco-bongo-fiesta-confeti.webp",
-          "/tour-images/coco-bongo/coco-bongo-show-escenario.webp",
           "/tour-images/coco-bongo/coco-bongo-playa-fachada.webp",
-          "/tour-images/coco-bongo/coco-bongo-gold-member-fiesta.webp",
-          "/tour-images/coco-bongo/coco-bongo-laser.webp",
         ]}
       />
 
