@@ -280,6 +280,7 @@ export function TourBookingModule({
         fromPrice={Math.min(...variants.map((v) => v.adultPrice))}
         currency={currency}
         bookingRef={moduleRef}
+        perVehicle={!!unit}
       />
       {/* Variant Selector - only show if multiple variants */}
       {variants.length > 1 && (
