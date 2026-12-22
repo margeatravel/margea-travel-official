@@ -3,6 +3,9 @@
 // tours or transport: only the net rate to report, and only when the catalog has one
 // clear rate for what was sold.
 
+// Same Stripe % the CRM applies to every sale, so this email and Ventas show the same profit
+const STRIPE_PERCENT = 5;
+
 export const norm = (t: string) =>
   t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const compact = (t: string) => norm(t).replace(/ /g, "");
@@ -201,8 +204,59 @@ export function tourNotice(o: {
   });
 }
 
-/** One email with both legs, with the flight the driver has to follow. */
-export function transportNotice(m: Record<string, string>, client: string, phone: string): Notice {
+// --- Jet Set zones -------------------------------------------------------------------
+// The net rates live in Operaciones (catalog row below, one rate per zone, key "jetset-<zone>").
+// They are only for trips with Cancún airport at one end. `km` = driving distance from that
+// airport: it keeps street names ("Carretera Chetumal - Puerto Juárez") from matching a far zone.
+// Order matters: the most specific places go first. No match = no rate, never a guess.
+const JETSET_ROW = "Transporte privado Jet Set (van, por zona)";
+const CUN_AIRPORT = /^(aeropuerto|airport|cun\b|cancun (international )?airport|terminal \d)|cancun international airport|aeropuerto internacional (de )?cancun/;
+const JETSET_ZONES: { zone: string; km: [number, number]; match: RegExp }[] = [
+  { zone: "tulum-aeropuerto", km: [115, 185], match: /tulum.*(airport|aeropuerto)|(airport|aeropuerto).*tulum|\btqo\b/ },
+  { zone: "chiquila", km: [100, 180], match: /chiquila|holbox/ },
+  { zone: "chichen-itza", km: [160, 230], match: /chichen/ },
+  { zone: "valladolid", km: [125, 185], match: /valladolid/ },
+  { zone: "merida", km: [260, 360], match: /merida/ },
+  { zone: "mahahual", km: [280, 420], match: /mahahual|majahual/ },
+  { zone: "chetumal", km: [330, 440], match: /chetumal/ },
+  { zone: "moon-palace", km: [3, 18], match: /moon palace|grand at moon/ },
+  { zone: "costa-mujeres", km: [26, 52], match: /costa mujeres|villas? del palmar|riu dunamar|riu latino|majestic elegance|planet hollywood/ },
+  { zone: "playa-mujeres", km: [24, 45], match: /playa mujeres/ },
+  { zone: "zona-hotelera", km: [6, 34], match: /zona hotelera|hotel zone|kukulcan|kukulkan|punta cancun|punta nizuc/ },
+  { zone: "petempich", km: [8, 34], match: /crococun|petempich|dreams jade|dreams riviera cancun|royalton (splash )?riviera/ },
+  { zone: "puerto-morelos", km: [12, 38], match: /puerto morelos|77580/ },
+  { zone: "maroma", km: [28, 54], match: /maroma|playa paraiso|iberostar|punta bete/ },
+  { zone: "xcaret", km: [50, 74], match: /xcaret|xplor|xenses/ },
+  { zone: "playa-del-carmen", km: [38, 70], match: /playa del carmen|playacar|mayakoba|corasol|777[12]\d/ },
+  { zone: "puerto-aventuras", km: [62, 92], match: /puerto aventuras|barcelo maya|xpu ha/ },
+  { zone: "akumal", km: [76, 114], match: /akumal|bahia principe|xel ha|chemuyil/ },
+  { zone: "tulum-zona-hotelera", km: [104, 150], match: /tulum.*(zona hotelera|hotel zone|beach)|boca paila|tulum beach/ },
+  { zone: "tulum-centro", km: [100, 140], match: /tulum/ },
+  { zone: "puerto-juarez", km: [16, 34], match: /^(?!.*chetumal).*puerto juarez/ },
+  { zone: "cancun-centro", km: [8, 32], match: /cancun|775\d\d/ },
+];
+
+/** Net rate per leg of a website transfer, read from the Operaciones catalog. */
+export function resolveTransport(catalog: any[], m: Record<string, string>): NetInfo | null {
+  const row = catalog.find((c) => catalogName(c) === norm(JETSET_ROW));
+  if (!row) return null;
+  const from = norm(m.pickup_address || m.from || "");
+  const to = norm(m.dropoff_address || m.to || "");
+  const isAirport = (t: string) => CUN_AIRPORT.test(t) && !/hotel|hilton|courtyard|tulum/.test(t);
+  const km = Number(m.distance_km);
+  let zone: string | undefined;
+  if (isAirport(from) && isAirport(to)) zone = km > 8 ? undefined : "terminales";
+  else if ((isAirport(from) || isAirport(to)) && km > 0) {
+    const place = isAirport(from) ? to : from;
+    zone = JETSET_ZONES.find((z) => km >= z.km[0] && km <= z.km[1] && z.match.test(place))?.zone;
+  }
+  const rate = zone ? catalogRates(row).find((r) => r.key === `jetset-${zone}`) : null;
+  const net = Number(rate?.adult);
+  return { catalogId: row.id, net: net > 0 ? net : 0, currency: "MXN" };
+}
+
+/** One email with both legs, with the flight the driver has to follow. `net` = rate per leg. */
+export function transportNotice(m: Record<string, string>, client: string, phone: string, net = 0): Notice {
   const round = m.is_round_trip === "true";
   const airport = (v?: string) => /\b(airport|aeropuerto|cun|tqo)\b/i.test(v || "");
   const usesAirport = airport(m.pickup_address) || airport(m.dropoff_address);
@@ -221,7 +275,9 @@ export function transportNotice(m: Record<string, string>, client: string, phone
       line("Pasajeros", m.passengers),
       Number(m.extra_stops) > 0 ? line("Paradas extra", m.extra_stops) : null,
       line("Notas del cliente", m.notes),
-      line("Tarifa", AGENCY_RATE),
+      net > 0
+        ? line("Tarifa neta a reportar", `${mxn(net * (round ? 2 : 1))}${round ? ` (${mxn(net)} por trayecto)` : ""}`)
+        : line("Tarifa", AGENCY_RATE),
       ``,
       ...(round ? [`IDA`] : []),
       ...leg(m.pickup_address, m.dropoff_address, m.date, m.time, [m.airline, m.flight_number].filter(Boolean).join(" ")),
@@ -231,7 +287,24 @@ export function transportNotice(m: Record<string, string>, client: string, phone
   });
 }
 
-export interface OtherSale { label: string; client: string; phone: string; email: string; notice: Notice }
+export interface OtherSale {
+  label: string; client: string; phone: string; email: string; notice: Notice;
+  /** Set when we know what we pay: goes to the CRM by itself and Margea's email shows the profit. */
+  crm?: { catalogName: string; tipo: string; description: string; date: string; pickup?: string; paid: number; cost: number };
+}
+
+/**
+ * Detour golf carts (Santiago, 22 Dec 2026): Margea keeps 10% of the rental after the 5% Stripe
+ * fee, so Detour gets the rest. `owed` = what Margea still has to pay Detour, once Detour has
+ * collected any balance on delivery.
+ */
+export function detourSplit(total: number, charged: number) {
+  const r = (v: number) => Math.round(v * 100) / 100;
+  const stripe = r(charged * STRIPE_PERCENT / 100);
+  const profit = r(total * 0.1);
+  const net = r(total - stripe - profit);
+  return { stripe, profit, net, owed: r(net - (total - charged)) };
+}
 
 /** Paid services that are not tours, transport or stays. Null when the session is none of them. */
 export function otherSale(m: Record<string, string>): OtherSale | null {
@@ -257,20 +330,31 @@ export function otherSale(m: Record<string, string>): OtherSale | null {
     });
   }
   if (m.kind === "detour-golf-cart") {
-    return make("Carrito de golf en Tulum", m.driverName, m.driverPhone, m.driverEmail, {
+    const total = Number(m.totalMxn) || 0;
+    const charged = Number(m.chargeMxn) || 0;
+    const { net, owed } = detourSplit(total, charged);
+    const duration = m.mode === "sixHours" ? "6 horas" : `${m.days || 1} día(s)`;
+    const sale = make("Carrito de golf en Tulum", m.driverName, m.driverPhone, m.driverEmail, {
       providerName: "Detour Golf Cart Hire", service: "Renta de carrito de golf en Tulum", date: m.date,
       intro: `Tenemos una nueva renta ya pagada en línea. Por favor confirmen disponibilidad:`,
       details: [
         line("Fecha", m.date),
-        line("Duración", m.mode === "sixHours" ? "6 horas" : `${m.days || 1} día(s)`),
+        line("Duración", duration),
         line("Hotel", m.hotel),
         line("Extras", m.extras),
-        line("Total de la renta", mxn(m.totalMxn)),
-        line("Pagado a Margea Travel", mxn(m.chargeMxn)),
-        line("Saldo a cobrar en la entrega", mxn(m.balanceDueMxn) || "ninguno"),
+        line("Tarifa neta para ustedes", mxn(net)),
+        Number(m.balanceDueMxn) > 0 ? line("De esa tarifa, cobran al cliente en la entrega", mxn(m.balanceDueMxn)) : null,
+        Number(m.balanceDueMxn) > 0 ? line("Margea Travel les paga", mxn(owed)) : null,
         line("Depósito en garantía a la entrega", mxn(m.securityDepositMxn)),
       ],
     });
+    return total > 0 && charged > 0 && owed >= 0
+      ? { ...sale, crm: {
+        catalogName: "Carrito de golf en Tulum (Detour Four)", tipo: "Renta de Auto",
+        description: `Carrito de golf en Tulum · ${duration}${m.extras ? ` · ${m.extras}` : ""}`,
+        date: m.date, pickup: m.hotel, paid: charged, cost: owed,
+      } }
+      : sale;
   }
   if (m.type === "golf_tee_time") {
     return make("Tee time de golf", m.player_name, m.player_phone, m.player_email, {
@@ -313,9 +397,6 @@ export function whatsappLink(phone: string | null | undefined, text: string): st
   return digits.length >= 10 ? `https://wa.me/${digits}?text=${encodeURIComponent(text.replace("respondiendo a este correo", "respondiendo a este mensaje"))}` : "";
 }
 
-// Same Stripe % the CRM applies to every sale, so this email and Ventas show the same profit
-const STRIPE_PERCENT = 5;
-
 /** What the client paid, our net cost and the profit. For Margea's own email only. */
 export function profitLines(o: { total: number; currency: string; cost: number; complete: boolean }): string[] {
   const m = (v: number) =>
@@ -332,3 +413,7 @@ export function profitLines(o: { total: number; currency: string; cost: number; 
     `Ganancia de Margea: ${m(Math.round((o.total - o.cost - stripe) * 100) / 100)}`,
   ];
 }
+
+/** Catalog id by exact name, to link a sale with its row in Operaciones. */
+export const catalogIdByName = (catalog: any[], name: string): string | null =>
+  catalog.find((c) => catalogName(c) === norm(name))?.id ?? null;

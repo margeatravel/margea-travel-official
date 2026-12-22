@@ -12,8 +12,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import {
-  arrivalTime, ccFor, findProvider, groupLabel, norm, otherSale, profitLines, resolveTour, tourNotice, tourUnit, transportNotice, whatsappLink,
-  type NetInfo, type Notice, type Provider,
+  arrivalTime, catalogIdByName, ccFor, findProvider, groupLabel, norm, otherSale, profitLines, resolveTour, resolveTransport, tourNotice, tourUnit, transportNotice, whatsappLink,
+  type NetInfo, type Notice, type OtherSale, type Provider,
 } from "../_shared/providers.ts";
 
 const FROM = Deno.env.get("EMAIL_FROM") || "Margea Travel <reservas@margeatravel.com>";
@@ -192,6 +192,39 @@ async function usdToMxn(): Promise<number> {
 // Sale date in Cancún (UTC-5), YYYY-MM-DD.
 const cancunDate = (unix: number) => new Date((unix - 5 * 3600) * 1000).toISOString().slice(0, 10);
 
+/** CRM sale of a service in MXN that is not a tour, transport or stay. True when it was saved. */
+async function registerOther(o: OtherSale, session: Stripe.Checkout.Session, total: number): Promise<boolean> {
+  const c = o.crm!;
+  try {
+    const catalog = await loadCatalog();
+    const sale = await crm("agent-create-sale", {
+      method: "POST",
+      body: JSON.stringify({
+        fecha: cancunDate(session.created),
+        cliente_nombre: o.client,
+        cliente_telefono: o.phone || null,
+        cliente_email: o.email || null,
+        moneda: "MXN",
+        ingreso: total,
+        costo: c.cost,
+        vendedor: "Santiago Castilla",
+        notas: `Venta web margeatravel.com · Stripe ${session.id}\n• ${c.description} — ${c.date}`,
+        stripe_payment_id: session.id,
+        servicios: [{
+          tipo: c.tipo, descripcion: c.description, catalogo_id: catalogIdByName(catalog, c.catalogName),
+          fecha_servicio: /^\d{4}-\d{2}-\d{2}$/.test(c.date || "") ? c.date : null,
+          proveedor: o.notice.providerName, punto_recogida: c.pickup || null,
+          costo_neto: c.cost, precio_venta: total,
+        }],
+      }),
+    });
+    return !!sale;
+  } catch (e) {
+    console.error("[webhook] other sale", e);
+    return false;
+  }
+}
+
 serve(async (req: Request) => {
   const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", { apiVersion: "2023-10-16" });
   const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET_WEB") || "";
@@ -235,11 +268,16 @@ serve(async (req: Request) => {
   const other = services.length === 0 ? otherSale(m) : null;
   if (other) {
     // Cars, golf, flights: their own pages email the client. The CRM sale is entered by hand
-    // because only part of the price may have been charged online.
+    // unless we know what we pay the provider (golf carts).
+    const c = other.crm;
+    const registered = c && currency === "MXN" ? await registerOther(other, session, total) : false;
     await sendEmail(INTERNAL_TO, `💰 Venta pagada web — ${other.label} — ${other.client} — ${money(total, currency)}`,
       [`Pago recibido en margeatravel.com: ${money(total, currency)}`, ``,
        `Cliente: ${other.client}`, `Teléfono: ${other.phone || "no lo dejó"}`, `Email: ${other.email || "no lo dejó"}`, ``,
-       `Falta registrar la venta en el CRM. Sesión de Stripe: ${session.id}`, ``,
+       ...(c ? [...profitLines({ total, currency, cost: c.cost, complete: true }), ``] : []),
+       registered
+         ? `La venta ya quedó en el CRM. Sesión de Stripe: ${session.id}`
+         : `Falta registrar la venta en el CRM. Sesión de Stripe: ${session.id}`, ``,
        `Mensaje para el proveedor:`, `----------`, other.notice.text].join("\n"));
     await notifyProviders([other.notice]);
     return new Response(JSON.stringify({ ok: true, other: other.label }), { status: 200 });
@@ -261,8 +299,9 @@ serve(async (req: Request) => {
   // Provider notices and net cost of each service
   const nets: (NetInfo | null)[] = [];
   const notices: Notice[] = [];
-  const catalog = services.some((s) => s.kind === "Tour") ? await loadCatalog().catch(() => []) : [];
+  const catalog = services.some((s) => s.kind !== "Otro") ? await loadCatalog().catch(() => []) : [];
   for (const svc of services) {
+    if (svc.kind === "Transporte") { nets.push(resolveTransport(catalog, m as Record<string, string>)); continue; }
     if (svc.kind !== "Tour") { nets.push(null); continue; }
     const tour = {
       title: svc.tourTitle || "", variant: svc.variantTitle || "", date: svc.date,
@@ -278,8 +317,10 @@ serve(async (req: Request) => {
     }));
   }
   if (services.some((s) => s.kind === "Transporte")) {
-    notices.push(transportNotice(m as Record<string, string>, clientName, clientPhone));
-    alerts.push("Falta el costo de Jet Set");
+    const legNet = nets.find((n, i) => services[i].kind === "Transporte" && n)?.net || 0;
+    notices.push(transportNotice(m as Record<string, string>, clientName, clientPhone, legNet));
+    if (!legNet) alerts.push("Falta el costo de Jet Set: la ruta no está en su tabla de tarifas");
+    else if (Number(m.extra_stops) > 0) alerts.push("El costo de Jet Set no incluye las paradas extra: confirmarlo");
   }
   // A failed notice must not stop the sale from reaching the CRM
   await notifyProviders(notices).catch((e) => console.error("[webhook] notices", e));
@@ -316,6 +357,7 @@ serve(async (req: Request) => {
      ...profitLines({ total, currency: saleCurrency, cost: costo, complete: costOf.every((v) => v !== null) && !(missingFx && !(fx > 0)) }),
      ...(services.some((s) => s.kind === "Transporte" && !s.flight)
        ? [``, `Falta número de vuelo en un traslado: si va o viene del aeropuerto, pedírselo al cliente.`] : []),
+     ...(alerts.length ? [``, `Revisar: ${alerts.join(" | ")}`] : []),
     ].join("\n"));
 
   if (missingFx && !(fx > 0)) {
@@ -360,7 +402,7 @@ serve(async (req: Request) => {
       } : {}),
       // Totals of this service (group included), so Ventas, Tours programados and
       // Cuentas por pagar show what was charged and what is owed to the provider
-      ...(s.kind === "Tour" && nets[i] && nets[i]!.net > 0 && nets[i]!.currency === s.currency.toUpperCase()
+      ...(s.kind !== "Otro" && nets[i] && nets[i]!.net > 0 && nets[i]!.currency === s.currency.toUpperCase()
         ? { costo_neto: nets[i]!.net, precio_venta: Math.round(s.salePrice * 100) / 100 } : {}),
       ...(s.kind === "Tour" ? { hora_recogida: arrivalTime(s.tourTitle || "", s.variantTitle || "", s.time) } : {}),
       fecha_servicio: validDate(s.date),

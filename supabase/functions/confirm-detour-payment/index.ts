@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
+import { detourSplit } from "../_shared/providers.ts";
 
 /**
  * Detour Golf Cart Hire (Tulum) — post-payment confirmation (Santiago,
@@ -11,8 +12,8 @@ import { Resend } from "https://esm.sh/resend@4.0.0";
  * the page never duplicates nor re-sends emails) and emails Margea + the
  * client. Status stays "pending" until availability is confirmed with
  * Detour. Provider phone goes ONLY in the internal admin email.
- * Commission: Detour net = 90% of public total, minus the Stripe fee on
- * the amount charged online (Santiago, 18 Dec 2026).
+ * Margea keeps 10% of the rental after the 5% Stripe fee; Detour gets the
+ * rest (Santiago, 22 Dec 2026). See detourSplit.
  */
 
 const corsHeaders = {
@@ -158,8 +159,7 @@ serve(async (req) => {
     // Emails: failures must not fail the confirmation.
     try {
       const resend = new Resend(Deno.env.get("RESEND_API_KEY") as string);
-      const stripeFeeMxn = Math.round((paidMxn * 0.036 + 3) * 1.16 * 100) / 100;
-      const providerNetMxn = Math.round((totalMxn * 0.9 - stripeFeeMxn) * 100) / 100;
+      const split = detourSplit(totalMxn, paidMxn);
       const duration = mode === "day" ? `${days} día(s)` : "6 horas";
       const rows = `
         <tr><td style="padding:8px;color:#666">Fecha</td><td style="padding:8px">${esc(md.date)} · ${duration} · temporada ${esc(md.season)}</td></tr>
@@ -176,12 +176,13 @@ serve(async (req) => {
         html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
           <h1 style="color:#333">🔴 Nueva reserva Detour (carrito Tulum)</h1>
           <p style="padding:12px;background:#fff3cd;border-left:4px solid #ffc107"><strong>Acción pendiente:</strong>
-          confirma disponibilidad con Detour Golf Cart Hire (WhatsApp ${PROVIDER_PHONE_INTERNAL}) y avísale la reserva.
+          confirma disponibilidad con Detour Golf Cart Hire (WhatsApp ${PROVIDER_PHONE_INTERNAL}). La reserva ya se le avisó por correo.
           Si no hay carrito, reembolsa por Stripe y marca la reserva cancelada.</p>
           <p><strong>Conductor:</strong> ${esc(md.driverName)} · ${esc(md.driverEmail)}${md.driverPhone ? ` · ${esc(md.driverPhone)}` : ""}${md.hotel ? ` · Hotel: ${esc(md.hotel)}` : ""}</p>
           <table style="width:100%;border-collapse:collapse;background:#f8f9fa">${rows}
-            <tr><td style="padding:8px;color:#666">Neto a Detour (90% − Stripe aprox.)</td><td style="padding:8px"><strong>${money(providerNetMxn)}</strong></td></tr>
-            <tr><td style="padding:8px;color:#666">Comisión Margea (10%)</td><td style="padding:8px">${money(totalMxn * 0.1)}</td></tr>
+            <tr><td style="padding:8px;color:#666">Neto a Detour</td><td style="padding:8px"><strong>${money(split.net)}</strong></td></tr>
+            <tr><td style="padding:8px;color:#666">Comisión de Stripe (5%)</td><td style="padding:8px">${money(split.stripe)}</td></tr>
+            <tr><td style="padding:8px;color:#666">Ganancia de Margea (10%)</td><td style="padding:8px">${money(split.profit)}</td></tr>
           </table>
           <p><strong>Referencia:</strong> ${confirmationNumber} · Estado: pendiente de confirmación con Detour</p>
         </div>`,
