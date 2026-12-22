@@ -12,6 +12,8 @@ export interface TourVariantPricing {
    * When set, adultPrice must be the lowest of these (used for "From $X").
    */
   weekdayPrices?: (number | null)[];
+  /** Bokun experience ID of this option, when each option is a separate Bokun product. */
+  bokunExperienceId?: string;
 }
 
 export interface TourPricing {
@@ -41,9 +43,9 @@ export const toursPricing: TourPricing[] = [
     title: "Chichen Itza Tour",
     currency: "USD",
     variants: [
-      { id: "classic", title: "Classic", adultPrice: 102, childPrice: 62.93 },
-      { id: "mexico-plus", title: "Mexico Plus", adultPrice: 117, childPrice: 80.19 },
-      { id: "deluxe", title: "Deluxe with Cenote & Valladolid", adultPrice: 133, childPrice: 91.35 },
+      { id: "classic", title: "Classic", adultPrice: 102, childPrice: 62.93, bokunExperienceId: "670332" },
+      { id: "mexico-plus", title: "Mexico Plus", adultPrice: 117, childPrice: 80.19, bokunExperienceId: "796134" },
+      { id: "deluxe", title: "Deluxe with Cenote & Valladolid", adultPrice: 133, childPrice: 91.35, bokunExperienceId: "796133" },
     ],
     timeSlots: STANDARD_TIME_SLOTS,
   },
@@ -54,6 +56,7 @@ export const toursPricing: TourPricing[] = [
     variants: [
       { id: "standard", title: "Standard", adultPrice: 99, childPrice: 79 },
     ],
+    bokunExperienceId: "870550",
     timeSlots: STANDARD_TIME_SLOTS,
   },
   {
@@ -61,8 +64,8 @@ export const toursPricing: TourPricing[] = [
     title: "Dolphin Swim Experience",
     currency: "USD",
     variants: [
-      { id: "tulum-akumal", title: "Tulum – Akumal", adultPrice: 100, childPrice: 80 },
-      { id: "playa-del-carmen-maroma", title: "Playa del Carmen – Maroma", adultPrice: 100, childPrice: 80 },
+      { id: "tulum-akumal", title: "Tulum – Akumal", adultPrice: 100, childPrice: 80, bokunExperienceId: "1028486" },
+      { id: "playa-del-carmen-maroma", title: "Playa del Carmen – Maroma", adultPrice: 100, childPrice: 80, bokunExperienceId: "1028829" },
     ],
     timeSlots: STANDARD_TIME_SLOTS,
   },
@@ -85,6 +88,7 @@ export const toursPricing: TourPricing[] = [
       { id: "shared", title: "Shared ATV", adultPrice: 90, childPrice: 70 },
       { id: "individual", title: "Individual ATV", adultPrice: 110, childPrice: null },
     ],
+    bokunExperienceId: "670333",
     timeSlots: STANDARD_TIME_SLOTS,
   },
   {
@@ -95,6 +99,7 @@ export const toursPricing: TourPricing[] = [
       { id: "shared", title: "Shared ATV", adultPrice: 130, childPrice: 100 },
       { id: "individual", title: "Individual ATV", adultPrice: 151, childPrice: null },
     ],
+    bokunExperienceId: "670328",
     timeSlots: STANDARD_TIME_SLOTS,
   },
   {
@@ -104,6 +109,7 @@ export const toursPricing: TourPricing[] = [
     variants: [
       { id: "standard", title: "Standard", adultPrice: 80, childPrice: 60 },
     ],
+    bokunExperienceId: "705158",
     timeSlots: STANDARD_TIME_SLOTS,
   },
   {
@@ -113,6 +119,7 @@ export const toursPricing: TourPricing[] = [
     variants: [
       { id: "standard", title: "Standard", adultPrice: 70, childPrice: 55 },
     ],
+    bokunExperienceId: "670327",
     timeSlots: STANDARD_TIME_SLOTS,
   },
   {
@@ -122,6 +129,7 @@ export const toursPricing: TourPricing[] = [
     variants: [
       { id: "standard", title: "Standard (Min 6 people)", adultPrice: 116, childPrice: 90 },
     ],
+    bokunExperienceId: "1128683",
     timeSlots: STANDARD_TIME_SLOTS,
   },
   {
@@ -131,6 +139,7 @@ export const toursPricing: TourPricing[] = [
     variants: [
       { id: "standard", title: "Standard", adultPrice: 36, childPrice: 28 },
     ],
+    bokunExperienceId: "725897",
     timeSlots: STANDARD_TIME_SLOTS,
   },
   {

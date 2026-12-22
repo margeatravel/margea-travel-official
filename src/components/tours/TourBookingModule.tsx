@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -74,13 +74,27 @@ export function TourBookingModule({
   const { addItem } = useCart();
 
   // Bokun real-time availability
-  const useBokun = !!bokunExperienceId;
+  const experienceId =
+    variants.find((v) => v.id === selectedVariantId)?.bokunExperienceId ?? bokunExperienceId;
+  const useBokun = !!experienceId;
   const { slots: bokunSlots, isLoading: bokunLoading, error: bokunError } = useBokunAvailability({
-    experienceId: bokunExperienceId,
+    experienceId,
     date: selectedDate,
     currency,
     enabled: useBokun,
   });
+
+  // A time picked for another date or Bokun product may not exist here: clear it
+  const slotKey = `${experienceId ?? ""}|${selectedDate ? format(selectedDate, "yyyy-MM-dd") : ""}`;
+  const lastSlotKey = useRef(slotKey);
+  useEffect(() => {
+    if (lastSlotKey.current === slotKey) return;
+    lastSlotKey.current = slotKey;
+    if (useBokun) {
+      setSelectedTime(null);
+      setBokunTimeId(null);
+    }
+  }, [slotKey, useBokun]);
 
   const baseVariant = variants.find((v) => v.id === selectedVariantId) || variants[0];
   // Day-of-week pricing: the price follows the selected date when the variant defines weekdayPrices
