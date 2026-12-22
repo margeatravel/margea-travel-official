@@ -10,6 +10,21 @@ interface BokunAvailabilityDisplayProps {
   onSelectTime: (timeId: number, startTime: string) => void;
 }
 
+// Bokun usa 00:00 cuando la hora de recogida se confirma después de reservar
+export const slotLabel = (startTime: string) => {
+  if (startTime === "00:00") return "Pickup time to be confirmed";
+  const match = /^(\d{1,2}):(\d{2})/.exec(startTime);
+  if (!match) return startTime;
+  const hour = parseInt(match[1], 10);
+  return `${hour % 12 || 12}:${match[2]} ${hour < 12 ? "AM" : "PM"}`;
+};
+
+export const isSlotAvailable = (slot: BokunSlot) =>
+  !slot.soldOut && (slot.unlimited || slot.availabilityCount > 0);
+
+// Cupos muy altos (p. ej. 999) son "sin límite", no lugares reales
+const LARGE_CAPACITY = 50;
+
 export function BokunAvailabilityDisplay({
   slots,
   isLoading,
@@ -36,20 +51,24 @@ export function BokunAvailabilityDisplay({
   }
 
   if (slots.length === 0) {
-    return null;
+    return (
+      <p className="text-sm text-muted-foreground py-3">
+        No departures on this date. Please try another day.
+      </p>
+    );
   }
 
   return (
     <div className="space-y-2">
       {slots.map((slot) => {
-        const available = !slot.soldOut && (slot.unlimited || slot.availabilityCount > 0);
+        const available = isSlotAvailable(slot);
         const isSelected = selectedTimeId === slot.startTimeId;
 
         return (
           <button
             key={slot.id}
             disabled={!available}
-            onClick={() => available && onSelectTime(slot.startTimeId, slot.startTime)}
+            onClick={() => available && onSelectTime(slot.startTimeId, slotLabel(slot.startTime))}
             className={cn(
               "w-full flex items-center justify-between p-3 rounded-lg border text-sm transition-colors text-left",
               available && !isSelected && "border-border hover:border-primary/50 cursor-pointer",
@@ -63,12 +82,12 @@ export function BokunAvailabilityDisplay({
               ) : (
                 <XCircle className="w-4 h-4 text-destructive flex-shrink-0" />
               )}
-              <span className="font-medium">{slot.startTime}</span>
+              <span className="font-medium">{slotLabel(slot.startTime)}</span>
             </div>
             <div className="text-right">
               {slot.soldOut ? (
                 <span className="text-destructive font-medium">Sold Out</span>
-              ) : slot.unlimited ? (
+              ) : slot.unlimited || slot.availabilityCount > LARGE_CAPACITY ? (
                 <span className="text-green-600">Available</span>
               ) : (
                 <span className={cn(

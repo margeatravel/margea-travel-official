@@ -976,7 +976,7 @@ const getTours = (language: "en" | "es"): Array<{
     rating: 0, // sin reseñas propias: no se muestra calificación
     reviews: 0,
     minAge: language === "es" ? "8+ para snorkel" : "8+ to snorkel",
-    schedules: ["10:00"],
+    schedules: ["10:00", "13:00"],
   },
   {
     id: "whale-shark-snorkeling",
