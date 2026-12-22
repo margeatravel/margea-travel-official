@@ -17,6 +17,7 @@ import { AIRLINES } from "@/data/airlines";
 import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
 import { AddressAutocomplete, SelectedPlace } from "@/components/AddressAutocomplete";
 import { useSearchParams } from "react-router-dom";
+import { longTransferMinimum } from "../../supabase/functions/_shared/longTransfers";
 
 // ============================================
 // CONFIGURABLE PRICING CONSTANTS (EDIT HERE)
@@ -223,7 +224,13 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
     const distanceFee = distanceKm * KM_RATE;
     const stopsFee = extraStops * STOP_FEE;
 
-    const perLeg = Math.max(Math.round(BASE_FEE + distanceFee), MIN_FARE);
+    // The WhatsApp bot reads this formula from the published page: keep its shape
+    const formulaPerLeg = Math.max(Math.round(BASE_FEE + distanceFee), MIN_FARE);
+    // Long trips have their own minimum (Jet Set public price), same as the server
+    const perLeg = Math.max(
+      formulaPerLeg,
+      longTransferMinimum(pickupPlace?.formattedAddress || "", dropoffPlace?.formattedAddress || "", distanceKm),
+    );
     const minApplied = perLeg > Math.round(BASE_FEE + distanceFee);
 
     // Apply round trip multiplier to the per-leg price

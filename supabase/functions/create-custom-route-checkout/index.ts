@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
+import { longTransferMinimum } from "../_shared/longTransfers.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -36,6 +37,7 @@ interface CustomRouteCheckoutRequest {
 // The server recomputes the price and never charges below it, so the
 // $899 minimum holds for every route no matter what the browser sends.
 // per leg = max(round(799 + 13.5/km), 899); round trip x2; +200 per extra stop.
+// Long trips never go below longTransferMinimum (Jet Set public price).
 const BASE_FEE = 799;
 const KM_RATE = 13.5;
 const MIN_FARE = 899;
@@ -46,13 +48,17 @@ function calculateTotal(
   distanceKm: number,
   isRoundTrip: boolean,
   extraStops: number,
+  pickup: string,
+  dropoff: string,
 ) {
   if (!Number.isFinite(distanceKm) || distanceKm <= 0) {
     throw new Error("Invalid distance_km");
   }
   const stops = Math.max(0, Math.min(5, Math.floor(extraStops ?? 0)));
   const distanceFee = Math.round(distanceKm * KM_RATE);
-  const perLeg = Math.max(Math.round(BASE_FEE + distanceFee), MIN_FARE);
+  const perLeg = Math.max(
+    Math.round(BASE_FEE + distanceFee), MIN_FARE, longTransferMinimum(pickup, dropoff, distanceKm),
+  );
   let total = perLeg * (isRoundTrip ? ROUND_TRIP_MULTIPLIER : 1);
   const stopsFee = stops * STOP_FEE;
   total += stopsFee;
@@ -74,6 +80,8 @@ serve(async (req) => {
       data.distance_km,
       data.is_round_trip,
       data.extra_stops,
+      data.pickup_address,
+      data.dropoff_address,
     );
     const totalPriceMxn = serverPricing.total;
     if (data.total_price_mxn !== totalPriceMxn) {
