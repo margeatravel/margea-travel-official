@@ -1092,7 +1092,7 @@ const getTours = (language: "en" | "es"): Array<{
     rating: 0, // sin reseñas propias: no se muestra calificación
     reviews: 0,
     minAge: language === "es" ? "8+ para snorkel" : "8+ to snorkel",
-    schedules: ["10:00"],
+    schedules: ["10:00", "13:00"],
   },
   {
     id: "holbox-plus-cenote",
@@ -1122,7 +1122,7 @@ const getTours = (language: "en" | "es"): Array<{
     rating: 0,
     reviews: 0,
     minAge: language === "es" ? "Por confirmar" : "To be confirmed",
-    schedules: [language === "es" ? "Por confirmar" : "To be confirmed"],
+    schedules: ["07:00"],
   },
   {
     id: "kaan-luum-cenotes",
@@ -1132,7 +1132,7 @@ const getTours = (language: "en" | "es"): Array<{
     rating: 0,
     reviews: 0,
     minAge: language === "es" ? "Por confirmar" : "To be confirmed",
-    schedules: [language === "es" ? "Por confirmar" : "To be confirmed"],
+    schedules: ["07:00"],
   },
   {
     id: "cirque-du-soleil-joya",
@@ -1142,7 +1142,7 @@ const getTours = (language: "en" | "es"): Array<{
     rating: 0,
     reviews: 0,
     minAge: language === "es" ? "Por confirmar" : "To be confirmed",
-    schedules: [language === "es" ? "Por confirmar" : "To be confirmed"],
+    schedules: ["17:00", "19:00", "20:15"],
   },
   {
     id: "whale-shark-snorkeling",

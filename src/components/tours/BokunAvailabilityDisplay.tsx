@@ -10,6 +10,13 @@ interface BokunAvailabilityDisplayProps {
   onSelectTime: (timeId: number, startTime: string) => void;
 }
 
+// Bokun usa 00:00 cuando la hora de recogida se confirma después de reservar
+const slotLabel = (startTime: string) =>
+  startTime === "00:00" ? "Pickup time to be confirmed" : startTime;
+
+// Cupos muy altos (p. ej. 999) son "sin límite", no lugares reales
+const LARGE_CAPACITY = 50;
+
 export function BokunAvailabilityDisplay({
   slots,
   isLoading,
@@ -53,7 +60,7 @@ export function BokunAvailabilityDisplay({
           <button
             key={slot.id}
             disabled={!available}
-            onClick={() => available && onSelectTime(slot.startTimeId, slot.startTime)}
+            onClick={() => available && onSelectTime(slot.startTimeId, slotLabel(slot.startTime))}
             className={cn(
               "w-full flex items-center justify-between p-3 rounded-lg border text-sm transition-colors text-left",
               available && !isSelected && "border-border hover:border-primary/50 cursor-pointer",
@@ -67,12 +74,12 @@ export function BokunAvailabilityDisplay({
               ) : (
                 <XCircle className="w-4 h-4 text-destructive flex-shrink-0" />
               )}
-              <span className="font-medium">{slot.startTime}</span>
+              <span className="font-medium">{slotLabel(slot.startTime)}</span>
             </div>
             <div className="text-right">
               {slot.soldOut ? (
                 <span className="text-destructive font-medium">Sold Out</span>
-              ) : slot.unlimited ? (
+              ) : slot.unlimited || slot.availabilityCount > LARGE_CAPACITY ? (
                 <span className="text-green-600">Available</span>
               ) : (
                 <span className={cn(
