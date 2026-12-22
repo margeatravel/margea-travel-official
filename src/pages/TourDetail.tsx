@@ -997,7 +997,7 @@ export default function TourDetail() {
   if (!tour) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar language={language} onLanguageChange={setLanguage} />
+        <Navbar language={language} onLanguageChange={setLanguage} forceOpaque />
         <div className="container mx-auto px-4 py-24 text-center">
           <h1 className="text-2xl font-bold mb-4">{t.tourNotFound}</h1>
           <Button onClick={() => navigate("/tours")}>{t.backToTours}</Button>
@@ -1038,7 +1038,7 @@ export default function TourDetail() {
           }),
         }}
       />
-      <Navbar language={language} onLanguageChange={setLanguage} />
+      <Navbar language={language} onLanguageChange={setLanguage} forceOpaque />
       
       <div className="pt-20 pb-12">
         <div className="container mx-auto px-4">

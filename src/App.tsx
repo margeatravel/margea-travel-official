@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { FloatingContactButtons } from "@/components/FloatingContactButtons";
 import { CartProvider } from "@/contexts/CartContext";
@@ -211,6 +211,7 @@ const App = () => {
               <Route path="/seasonal-pricing" element={<SeasonalPricing />} />
               <Route path="/property-management" element={<PropertyManagement />} />
               <Route path="/property-management/calculator" element={<PropertyManagementCalculator />} />
+              <Route path="/activities" element={<Navigate to="/tours" replace />} />
               <Route path="/activities/transportation" element={<Transportation />} />
               <Route path="/activities/transportation/success" element={<TransportationSuccess />} />
               <Route path="/activities/transportation/cancel" element={<TransportationCancel />} />

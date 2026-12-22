@@ -81,6 +81,11 @@
  ],
  "redirects": [
   {
+   "source": "/activities",
+   "destination": "/tours",
+   "permanent": false
+  },
+  {
    "source": "/blog",
    "destination": "/en/blog",
    "permanent": true

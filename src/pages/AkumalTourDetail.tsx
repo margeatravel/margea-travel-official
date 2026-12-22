@@ -59,7 +59,7 @@ export default function AkumalTourDetail() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar language={language} onLanguageChange={setLanguage} />
+      <Navbar language={language} onLanguageChange={setLanguage} forceOpaque />
       
       <div className="pt-20 pb-12">
         <div className="container mx-auto px-4">

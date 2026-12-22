@@ -37,6 +37,15 @@ export function TourBookingSummary({
   const total = adultTotal + childTotal;
   
   const isComplete = selectedDate && selectedTime && (adults > 0 || children > 0);
+  const missing = [
+    !selectedDate && "date",
+    !selectedTime && "time",
+    adults === 0 && children === 0 && "participants",
+  ].filter(Boolean) as string[];
+  const missingLabel =
+    missing.length > 1
+      ? `${missing.slice(0, -1).join(", ")} and ${missing[missing.length - 1]}`
+      : missing[0];
   const currencySymbol = currency === "USD" ? "$" : "$";
   const currencyLabel = currency === "USD" ? "USD" : "MXN";
 
@@ -160,7 +169,7 @@ export function TourBookingSummary({
         ) : (
           <>
             <Lock className="w-4 h-4" />
-            Complete selections to pay
+            Select {missingLabel} to pay
           </>
         )}
       </Button>
