@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { CartItem } from "@/contexts/CartContext";
+import { useBokunAvailability } from "@/hooks/useBokunAvailability";
+import { isSlotAvailable, slotLabel } from "@/components/tours/BokunAvailabilityDisplay";
 import { getTourPricing, getVariantAdultPriceForDate } from "@/data/toursPricing";
 
 interface CartItemEditModalProps {
@@ -29,6 +31,18 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
     () => tourPricing?.variants.find((v) => v.id === variantId),
     [tourPricing, variantId]
   );
+
+  // Tours connected to Bokun only offer the departures that exist on the chosen date
+  const experienceId = selectedVariant?.bokunExperienceId ?? tourPricing?.bokunExperienceId;
+  const bokunDate = useMemo(() => (date ? new Date(`${date}T00:00:00`) : undefined), [date]);
+  const { slots, isLoading: slotsLoading, error: slotsError } = useBokunAvailability({
+    experienceId,
+    date: bokunDate,
+    enabled: open && !!experienceId,
+  });
+  const timeOptions = experienceId
+    ? slots.filter(isSlotAvailable).map((s) => slotLabel(s.startTime))
+    : tourPricing?.timeSlots ?? [];
 
   // Day-of-week pricing (e.g. Coco Bongo): price follows the chosen date
   const dateObj = useMemo(() => (date ? new Date(`${date}T12:00:00`) : null), [date]);
@@ -63,6 +77,20 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
     }
     if (!time) {
       setError("Please select a time.");
+      return;
+    }
+    if (slotsLoading) {
+      setError("Checking availability, please wait a moment.");
+      return;
+    }
+    if (!timeOptions.includes(time)) {
+      setError(
+        slotsError
+          ? "Could not check availability. Please try again."
+          : timeOptions.length === 0
+            ? "No departures on this date. Please try another day."
+            : "Please select one of the available times."
+      );
       return;
     }
     setError("");
@@ -187,7 +215,7 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {tourPricing.timeSlots.map((t) => (
+                {timeOptions.map((t) => (
                   <SelectItem key={t} value={t}>{t}</SelectItem>
                 ))}
               </SelectContent>
