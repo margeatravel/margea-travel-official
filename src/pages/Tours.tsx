@@ -216,6 +216,70 @@ const islaMujeresCard = {
   pricing: { currentPrice: getFromPrice("isla-mujeres") },
 };
 
+// BORRADOR: faltan fotos, horarios y precio de niño
+const draftTourCards = [
+  {
+    id: "holbox-plus-cenote",
+    image: "/tour-images/foto-pendiente.svg",
+    title: "Holbox Plus with Cenote Yalahau",
+    subtitle: "Boat day to Holbox, Isla Pasión and Punta Mosquito",
+    duration: "12 hours (approx.)",
+    rating: 0,
+    reviews: 0,
+    hideRating: true,
+    highlights: ["Isla Pasión & Punta Mosquito", "Cenote Yalahau", "Lunch included"],
+    pricing: { currentPrice: getFromPrice("holbox-plus-cenote") },
+  },
+  {
+    id: "holbox-essentials",
+    image: "/tour-images/foto-pendiente.svg",
+    title: "Holbox Essentials Day Trip",
+    subtitle: "Ferry and free time on the island",
+    duration: "12 hours (approx.)",
+    rating: 0,
+    reviews: 0,
+    hideRating: true,
+    highlights: ["Round-trip ferry", "Bilingual guide", "Free time on the island"],
+    pricing: { currentPrice: getFromPrice("holbox-essentials") },
+  },
+  {
+    id: "tulum-casa-tortuga",
+    image: "/tour-images/foto-pendiente.svg",
+    title: "Tulum Ruins & Casa Tortuga Cenotes",
+    subtitle: "Archaeology, four cenotes and lunch",
+    duration: "8 hours (approx.)",
+    rating: 0,
+    reviews: 0,
+    hideRating: true,
+    highlights: ["Tulum archaeological zone", "4 cenotes with guide", "Lunch included"],
+    pricing: { currentPrice: getFromPrice("tulum-casa-tortuga") },
+  },
+  {
+    id: "kaan-luum-cenotes",
+    image: "/tour-images/foto-pendiente.svg",
+    title: "Kaan Luum Lagoon & Cenotes",
+    subtitle: "Lagoon swim, two cenotes and a shaman ceremony",
+    duration: "10 hours (approx.)",
+    rating: 0,
+    reviews: 0,
+    hideRating: true,
+    highlights: ["Kaan Luum lagoon", "Two cenotes", "Buffet lunch"],
+    pricing: { currentPrice: getFromPrice("kaan-luum-cenotes") },
+  },
+  {
+    id: "cirque-du-soleil-joya",
+    image: "/tour-images/foto-pendiente.svg",
+    title: "Cirque du Soleil JOYÀ – Show Only",
+    subtitle: "An evening at the JOYÀ theater in Riviera Maya",
+    duration: "80-minute show",
+    rating: 0,
+    reviews: 0,
+    hideRating: true,
+    highlights: ["Reserved seat", "80-minute show", "Waiter service"],
+    pricing: { currentPrice: getFromPrice("cirque-du-soleil-joya") },
+  },
+];
+
 // Party: Coco Bongo show & disco (direct supplier, day-of-week pricing)
 export const partyCards = [
   {
@@ -279,7 +343,7 @@ const packages = [
 ];
 
 // All tour cards in display order (also used by the home carousel)
-export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...partyCards];
+export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...draftTourCards, ...partyCards];
 
 export default function Tours() {
   const { language, setLanguage } = useLanguage();

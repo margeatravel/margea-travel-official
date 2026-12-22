@@ -195,6 +195,42 @@ export const toursPricing: TourPricing[] = [
     adultAgeLabel: "Age 18+ (ID required)",
     seasonNote: "Closed on Mondays. Prices vary by day of the week.",
   },
+  // BORRADOR: sin horarios a propósito, así no se pueden pagar hasta confirmarlos
+  {
+    id: "holbox-plus-cenote",
+    title: "Holbox Plus with Cenote Yalahau",
+    currency: "USD",
+    variants: [{ id: "standard", title: "Standard", adultPrice: 147, childPrice: null }],
+    timeSlots: [],
+  },
+  {
+    id: "holbox-essentials",
+    title: "Holbox Essentials Day Trip",
+    currency: "USD",
+    variants: [{ id: "standard", title: "Standard", adultPrice: 110, childPrice: null }],
+    timeSlots: [],
+  },
+  {
+    id: "tulum-casa-tortuga",
+    title: "Tulum Ruins & Casa Tortuga Cenotes",
+    currency: "USD",
+    variants: [{ id: "standard", title: "Standard", adultPrice: 126, childPrice: null }],
+    timeSlots: [],
+  },
+  {
+    id: "kaan-luum-cenotes",
+    title: "Kaan Luum Lagoon & Cenotes",
+    currency: "USD",
+    variants: [{ id: "standard", title: "Standard", adultPrice: 130, childPrice: null }],
+    timeSlots: [],
+  },
+  {
+    id: "cirque-du-soleil-joya",
+    title: "Cirque du Soleil JOYÀ – Show Only",
+    currency: "USD",
+    variants: [{ id: "standard", title: "Standard", adultPrice: 119, childPrice: null }],
+    timeSlots: [],
+  },
   // Packages
   {
     id: "extreme-snorkeling-package",
