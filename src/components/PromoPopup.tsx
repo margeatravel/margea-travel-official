@@ -25,7 +25,7 @@ const translations = {
     nameError: "Please enter your name",
     emailError: "Please enter a valid email",
     thanks: "Thank you!",
-    thanksDesc: "We will contact you shortly to arrange your airport transfer.",
+    thanksDesc: "Check your email: your 20% code is on its way.",
   },
   es: {
     title: "20% de descuento en tu traslado al aeropuerto",
@@ -37,7 +37,7 @@ const translations = {
     nameError: "Escribe tu nombre",
     emailError: "Escribe un correo válido",
     thanks: "¡Gracias!",
-    thanksDesc: "Te contactaremos pronto para coordinar tu traslado.",
+    thanksDesc: "Revisa tu correo: ahí va tu código del 20%.",
   },
 };
 
