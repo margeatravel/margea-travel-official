@@ -92,7 +92,7 @@ serve(async (req) => {
     const lineName = `Custom Private Transfer (${tripType}): ${data.pickup_address.substring(0, 50)} → ${data.dropoff_address.substring(0, 50)}`;
 
     // Build description with breakdown
-    const description = `${data.distance_km} km | ${data.passengers} passengers | ${data.date} ${data.time}${data.extra_stops > 0 ? ` | +${data.extra_stops} stop(s)` : ""}`;
+    const description = `${data.distance_km} km | ${data.passengers} passengers | ${data.date} ${data.time}${data.flight_number ? ` | Flight ${[data.airline, data.flight_number].filter(Boolean).join(" ")}` : ""}${data.extra_stops > 0 ? ` | +${data.extra_stops} stop(s)` : ""}`;
 
     // Build metadata
     const metadata: Record<string, string> = {

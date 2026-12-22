@@ -18,6 +18,7 @@ interface BookingDetails {
   trip_type: string;
   return_date?: string;
   return_time?: string;
+  return_flight_number?: string;
   total_price_mxn: string;
 }
 
@@ -162,6 +163,7 @@ const TransportationSuccess = () => {
                     <p className="text-sm text-muted-foreground">{text.returnTrip}</p>
                     <p className="font-medium text-foreground">
                       {booking.return_date} at {booking.return_time}
+                      {booking.return_flight_number && ` · ${booking.return_flight_number}`}
                     </p>
                   </div>
                 </div>
@@ -175,7 +177,7 @@ const TransportationSuccess = () => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
+              {booking.flight_number && <div className="flex items-start gap-3">
                 <Plane className="w-5 h-5 text-primary mt-0.5" />
                 <div>
                   <p className="text-sm text-muted-foreground">{text.flight}</p>
@@ -183,7 +185,7 @@ const TransportationSuccess = () => {
                     {booking.airline} - {booking.flight_number}
                   </p>
                 </div>
-              </div>
+              </div>}
 
               <div className="border-t pt-4 mt-4">
                 <div className="flex justify-between items-center">

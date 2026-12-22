@@ -84,7 +84,7 @@ const translations = {
     ctaPay: "Pay with Stripe",
     processing: "Processing...",
     orWhatsApp: "or ask us on WhatsApp",
-    fillError: "Please fill in date, name and email",
+    fillError: "Please fill in date, name, email and phone",
     checkoutError: "Failed to initiate payment",
     confirming: "Confirming your payment...",
     paidTitle: "Payment received!",
@@ -128,7 +128,7 @@ const translations = {
     ctaPay: "Pagar con Stripe",
     processing: "Procesando...",
     orWhatsApp: "o pregúntanos por WhatsApp",
-    fillError: "Completa fecha, nombre y correo electrónico",
+    fillError: "Completa fecha, nombre, correo electrónico y teléfono",
     checkoutError: "No se pudo iniciar el pago",
     confirming: "Confirmando tu pago...",
     paidTitle: "¡Pago recibido!",
@@ -202,7 +202,7 @@ export function DetourGolfCartSection({ language }: { language: Language }) {
   }, [p, mode, rentalDays, defense, additionalDriver, hotelDropoff, under21]);
 
   const handlePay = async () => {
-    if (!date || !name.trim() || !email.trim()) {
+    if (!date || !name.trim() || !email.trim() || phone.replace(/\D/g, "").length < 7) {
       toast.error(t.fillError);
       return;
     }

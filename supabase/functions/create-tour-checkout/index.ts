@@ -21,6 +21,9 @@ interface TourCheckoutRequest {
   adultPrice: number;
   childPrice: number | null;
   returnUrl: string;
+  guestName?: string;
+  guestEmail?: string;
+  guestPhone?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -100,6 +103,13 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
+    // Contact asked on the page before paying (pages opened earlier may not send it)
+    const clean = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+    const guestName = clean(data.guestName, 200);
+    const guestPhone = clean(data.guestPhone, 40);
+    const emailInput = clean(data.guestEmail, 254);
+    const guestEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput) ? emailInput : "";
+
     // Get origin for redirect URLs
     const origin = req.headers.get("origin") || "https://margea-direct-book.lovable.app";
 
@@ -109,9 +119,14 @@ const handler = async (req: Request): Promise<Response> => {
       mode: "payment",
       success_url: `${origin}/tours/booking-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: data.returnUrl,
+      customer_email: guestEmail || undefined,
+      phone_number_collection: { enabled: !guestPhone },
       metadata: {
         source: "web",
         kind: "tour",
+        guestName,
+        guestEmail,
+        guestPhone,
         tour_id: data.tourId,
         tour_title: data.tourTitle,
         variant_id: data.variantId,

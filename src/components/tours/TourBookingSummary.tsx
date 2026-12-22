@@ -19,6 +19,7 @@ interface TourBookingSummaryProps {
   onPayNow: () => void;
   onAddToCart?: () => void;
   isLoading?: boolean;
+  contactMissing?: boolean;
 }
 
 export function TourBookingSummary({
@@ -34,6 +35,7 @@ export function TourBookingSummary({
   onPayNow,
   onAddToCart,
   isLoading = false,
+  contactMissing = false,
 }: TourBookingSummaryProps) {
   const { language } = useLanguage();
   const adultTotal = adults * adultPrice;
@@ -165,6 +167,11 @@ export function TourBookingSummary({
       >
         {isLoading ? (
           <>Processing...</>
+        ) : isComplete && contactMissing ? (
+          <>
+            <Lock className="w-4 h-4" />
+            {language === "es" ? "Completa tus datos para pagar" : "Add your details to pay"}
+          </>
         ) : isComplete ? (
           <>
             <CreditCard className="w-5 h-5" />

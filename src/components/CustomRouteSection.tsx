@@ -49,12 +49,19 @@ const translations = {
     time: "Pickup Time",
     fullName: "Full Name",
     whatsapp: "WhatsApp",
-    email: "Email (optional)",
+    email: "Email",
+    missingTitle: "Missing information",
+    missingText: "Please complete your name, WhatsApp, email, date and time, and pick both addresses from the list.",
+    invalidEmail: "Please enter a valid email.",
+    flightText: "Please enter your airline and flight number so the driver can track your flight.",
+    airlineText: "Please write the name of your airline.",
+    returnText: "Please enter the date and time of your return trip.",
+    flightDetails: "Flight Details",
     airline: "Airline",
     flightNumber: "Flight Number",
     returnDate: "Return Date",
     returnTime: "Return Time",
-    returnFlightNumber: "Return Flight Number (optional)",
+    returnFlightNumber: "Return Flight Number (if you have it)",
     notes: "Notes",
     bookNow: "Book Now",
     calculating: "Calculating...",
@@ -87,12 +94,19 @@ const translations = {
     time: "Hora de Recogida",
     fullName: "Nombre Completo",
     whatsapp: "WhatsApp",
-    email: "Email (opcional)",
+    email: "Email",
+    missingTitle: "Faltan datos",
+    missingText: "Completa tu nombre, WhatsApp, email, fecha y hora, y elige las dos direcciones de la lista.",
+    invalidEmail: "Escribe un email válido.",
+    flightText: "Escribe tu aerolínea y número de vuelo para que el chofer pueda seguir tu vuelo.",
+    airlineText: "Escribe el nombre de tu aerolínea.",
+    returnText: "Escribe la fecha y hora de tu regreso.",
+    flightDetails: "Datos del vuelo",
     airline: "Aerolínea",
     flightNumber: "Número de Vuelo",
     returnDate: "Fecha de Regreso",
     returnTime: "Hora de Regreso",
-    returnFlightNumber: "Número de Vuelo de Regreso (opcional)",
+    returnFlightNumber: "Número de Vuelo de Regreso (si ya lo tienes)",
     notes: "Notas",
     bookNow: "Reservar Ahora",
     calculating: "Calculando...",
@@ -113,7 +127,14 @@ const translations = {
   },
 };
 
-const AIRPORT_KEYWORDS = ["airport", "aeropuerto", "cun", "tqo", "terminal"];
+// Whole words only: "cun" alone would match every address in "Cancun"
+const AIRPORT_PATTERN = /\b(airport|aeropuerto|cun|tqo)\b|\bterminal\s*[1-4]\b/i;
+
+// Hotels and the airport are easier to find by name than by street address
+const placeText = (place: SelectedPlace | null) =>
+  !place ? "" : place.name && !place.formattedAddress.toLowerCase().includes(place.name.toLowerCase())
+    ? `${place.name}, ${place.formattedAddress}`
+    : place.formattedAddress;
 
 export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const t = translations[language];
@@ -150,10 +171,10 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const isAirportRide = useCallback(() => {
-    const pickupText = pickupPlace?.formattedAddress || pickupPlace?.name || "";
-    const dropoffText = dropoffPlace?.formattedAddress || dropoffPlace?.name || "";
-    const combined = `${pickupText} ${dropoffText}`.toLowerCase();
-    return AIRPORT_KEYWORDS.some((keyword) => combined.includes(keyword));
+    // The airport's street address doesn't always say "airport": check the place name too
+    return [pickupPlace, dropoffPlace].some(
+      (place) => !!place && AIRPORT_PATTERN.test(`${place.name} ${place.formattedAddress}`),
+    );
   }, [pickupPlace, dropoffPlace]);
 
   // Calculate distance when both places are selected
@@ -234,12 +255,17 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
     e.preventDefault();
 
     // Validate required fields
-    if (!fullName || !isPhoneValid || !passengers || !pickupPlace || !dropoffPlace || !date || !time) {
+    if (!fullName.trim() || !email.trim() || !isPhoneValid || !passengers || !pickupPlace || !dropoffPlace || !date || !time) {
       toast({
-        title: "Missing Fields",
-        description: "Please fill in all required fields and select addresses from the dropdown.",
+        title: t.missingTitle,
+        description: t.missingText,
         variant: "destructive",
       });
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      toast({ title: t.missingTitle, description: t.invalidEmail, variant: "destructive" });
       return;
     }
 
@@ -253,10 +279,10 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
     }
 
     // Validate airline/flight if airport ride
-    if (isAirportRide() && (!airline || !flightNumber)) {
+    if (isAirportRide() && (!airline || !flightNumber.trim())) {
       toast({
-        title: "Flight Details Required",
-        description: "Please enter your airline and flight number for airport transfers.",
+        title: t.missingTitle,
+        description: t.flightText,
         variant: "destructive",
       });
       return;
@@ -265,8 +291,8 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
     // Validate airline Other
     if (airline === "Other" && !airlineOther) {
       toast({
-        title: "Missing Airline",
-        description: "Please specify your airline.",
+        title: t.missingTitle,
+        description: t.airlineText,
         variant: "destructive",
       });
       return;
@@ -275,8 +301,8 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
     // Validate round trip fields
     if (isRoundTrip && (!returnDate || !returnTime)) {
       toast({
-        title: "Missing Return Details",
-        description: "Please fill in return date and time for round trip.",
+        title: t.missingTitle,
+        description: t.returnText,
         variant: "destructive",
       });
       return;
@@ -289,26 +315,33 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
 
       registerClient("transport", {
         nombre: fullName, email, telefono: whatsappE164, personas: parseInt(passengers),
-        detalle: `${pickupPlace?.formattedAddress || ""} → ${dropoffPlace?.formattedAddress || ""}${date ? `, ${format(date, "yyyy-MM-dd")}` : ""}`,
+        detalle: [
+          isAirportRide() && `vuelo ${finalAirline} ${flightNumber.trim()}`,
+          `${format(date, "yyyy-MM-dd")} ${time}`,
+          isRoundTrip && returnDate &&
+            `regreso ${format(returnDate, "yyyy-MM-dd")} ${returnTime}${returnFlightNumber.trim() ? ` vuelo ${returnFlightNumber.trim()}` : ""}`,
+          `${placeText(pickupPlace)} → ${placeText(dropoffPlace)}`,
+        ].filter(Boolean).join(", "),
       });
 
       const { data, error } = await supabase.functions.invoke("create-custom-route-checkout", {
         body: {
           full_name: fullName,
           whatsapp_e164: whatsappE164,
-          email: email || undefined,
+          email: email.trim(),
           passengers: parseInt(passengers),
-          pickup_address: pickupPlace?.formattedAddress || "",
+          pickup_address: placeText(pickupPlace),
           pickup_place_id: pickupPlace?.placeId,
-          dropoff_address: dropoffPlace?.formattedAddress || "",
+          dropoff_address: placeText(dropoffPlace),
           dropoff_place_id: dropoffPlace?.placeId,
           distance_km: distanceKm,
           date: date ? format(date, "yyyy-MM-dd") : "",
           time: time,
           is_round_trip: isRoundTrip,
           extra_stops: extraStops,
-          airline: finalAirline || undefined,
-          flight_number: flightNumber || undefined,
+          // Hidden fields could hold a flight typed before changing the addresses
+          airline: isAirportRide() ? finalAirline : undefined,
+          flight_number: isAirportRide() ? flightNumber.trim() : undefined,
           return_date: isRoundTrip && returnDate ? format(returnDate, "yyyy-MM-dd") : undefined,
           return_time: isRoundTrip ? returnTime : undefined,
           return_flight_number: isRoundTrip ? returnFlightNumber : undefined,
@@ -450,8 +483,8 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               />
             </div>
             <div>
-              <Label htmlFor="customEmail">{t.email}</Label>
-              <Input id="customEmail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Label htmlFor="customEmail">{t.email} *</Label>
+              <Input id="customEmail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
             </div>
             <div>
               <Label htmlFor="customPassengers">{t.passengers} *</Label>
@@ -506,7 +539,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
             <div className="mt-4 p-4 border border-primary/20 rounded-lg bg-primary/5">
               <div className="flex items-center gap-2 mb-4">
                 <Plane className="w-5 h-5 text-primary" />
-                <span className="font-medium text-foreground">Flight Details</span>
+                <span className="font-medium text-foreground">{t.flightDetails}</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>

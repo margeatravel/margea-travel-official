@@ -267,8 +267,8 @@ export function BookingCalendar({
       return;
     }
 
-    if (!guestName || !guestEmail) {
-      toast.error("Please fill in your contact information");
+    if (!guestName.trim() || !guestEmail.trim() || guestPhone.replace(/\D/g, "").length < 7) {
+      toast.error("Please fill in your name, email and phone");
       return;
     }
 
@@ -527,7 +527,7 @@ export function BookingCalendar({
           </div>
 
           <div>
-            <Label htmlFor="phone">Phone (optional)</Label>
+            <Label htmlFor="phone">Phone / WhatsApp</Label>
             <Input
               id="phone"
               type="tel"

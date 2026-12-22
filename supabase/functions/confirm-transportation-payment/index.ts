@@ -38,7 +38,14 @@ serve(async (req) => {
       throw new Error("Payment not completed");
     }
 
-    const metadata = session.metadata || {};
+    // The custom-route form names some fields differently
+    const raw = session.metadata || {};
+    const metadata: Record<string, string> = {
+      ...raw,
+      from: raw.from || raw.pickup_address || "",
+      to: raw.to || raw.dropoff_address || "",
+      trip_type: raw.trip_type || (raw.is_round_trip === "true" ? "round_trip" : "one_way"),
+    };
 
     // Create Supabase client
     const supabaseClient = createClient(
@@ -72,6 +79,7 @@ serve(async (req) => {
             trip_type: metadata.trip_type,
             return_date: metadata.return_date,
             return_time: metadata.return_time,
+            return_flight_number: metadata.return_flight_number,
             total_price_mxn: metadata.total_price_mxn,
           },
         }),
@@ -131,6 +139,7 @@ serve(async (req) => {
           trip_type: metadata.trip_type,
           return_date: metadata.return_date,
           return_time: metadata.return_time,
+          return_flight_number: metadata.return_flight_number,
           total_price_mxn: metadata.total_price_mxn,
         },
       }),

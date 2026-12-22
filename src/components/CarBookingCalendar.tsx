@@ -43,7 +43,7 @@ const translations = {
     returnLocation: "Return location",
     driverName: "Driver full name",
     driverEmail: "Email",
-    driverPhone: "Phone (optional)",
+    driverPhone: "Phone / WhatsApp",
     additionalDriver: "Additional driver (extra cost per YAAB)",
     notes: "Notes (optional)",
     notesPlaceholder: "Flight number, hotel, special requests...",
@@ -60,7 +60,7 @@ const translations = {
     confirmNote: "Availability is confirmed with YAAB within 24 hours. If no car is available, your deposit is refunded in full.",
     minDaysError: "Minimum rental is",
     selectDatesError: "Please select pickup and return dates",
-    contactError: "Please fill in your name and email",
+    contactError: "Please fill in your name, email and phone",
     invalidEmail: "Please enter a valid email",
     checkoutError: "Failed to initiate payment",
     pickupDateLabel: "Pickup date",
@@ -86,7 +86,7 @@ const translations = {
     returnLocation: "Lugar de devolución",
     driverName: "Nombre completo del conductor",
     driverEmail: "Correo electrónico",
-    driverPhone: "Teléfono (opcional)",
+    driverPhone: "Teléfono / WhatsApp",
     additionalDriver: "Conductor adicional (costo extra según YAAB)",
     notes: "Notas (opcional)",
     notesPlaceholder: "Número de vuelo, hotel, peticiones especiales...",
@@ -103,7 +103,7 @@ const translations = {
     confirmNote: "La disponibilidad se confirma con YAAB en menos de 24 horas. Si no hay auto disponible, se te reembolsa el anticipo completo.",
     minDaysError: "La renta mínima es de",
     selectDatesError: "Elige las fechas de entrega y devolución",
-    contactError: "Completa tu nombre y correo electrónico",
+    contactError: "Completa tu nombre, correo electrónico y teléfono",
     invalidEmail: "Ingresa un correo electrónico válido",
     checkoutError: "No se pudo iniciar el pago",
     pickupDateLabel: "Fecha de entrega",
@@ -220,7 +220,7 @@ export function CarBookingCalendar({ car, language }: CarBookingCalendarProps) {
       toast.error(`${t.minDaysError} ${minDays} ${t.days}`);
       return;
     }
-    if (!driverName.trim() || !driverEmail.trim()) {
+    if (!driverName.trim() || !driverEmail.trim() || driverPhone.replace(/\D/g, "").length < 7) {
       toast.error(t.contactError);
       return;
     }

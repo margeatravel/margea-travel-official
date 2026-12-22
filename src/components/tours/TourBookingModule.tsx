@@ -9,6 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Calendar as CalendarIcon, Clock, ShoppingCart } from "lucide-react";
 import { format, addDays } from "date-fns";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
+import { useLanguage } from "@/components/LanguageToggle";
+import { registerClient } from "@/lib/register-client";
 import { ParticipantCounter } from "./ParticipantCounter";
 import { MobileBookingBar } from "./MobileBookingBar";
 import { TourBookingSummary } from "./TourBookingSummary";
@@ -74,6 +78,13 @@ export function TourBookingModule({
     return childrenParam ? parseInt(childrenParam, 10) : 0;
   });
   const [isLoading, setIsLoading] = useState(false);
+  const { language } = useLanguage();
+  const es = language === "es";
+  const [guestName, setGuestName] = useState("");
+  const [guestEmail, setGuestEmail] = useState("");
+  const [guestPhone, setGuestPhone] = useState("");
+  const contactReady =
+    !!guestName.trim() && !!guestPhone && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail.trim());
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [bokunTimeId, setBokunTimeId] = useState<number | null>(null);
   const { addItem } = useCart();
@@ -81,12 +92,19 @@ export function TourBookingModule({
   const participantsRef = useRef<HTMLDivElement>(null);
   const dateRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef<HTMLDivElement>(null);
-  const [highlight, setHighlight] = useState<"date" | "time" | "participants" | null>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
+  const [highlight, setHighlight] = useState<"date" | "time" | "participants" | "contact" | null>(null);
 
   // Take the guest to the first missing step instead of leaving a dead button
   const goToMissingStep = () => {
-    const step = !selectedDate ? "date" : !selectedTime ? "time" : "participants";
-    const target = { date: dateRef, time: timeRef, participants: participantsRef }[step].current;
+    const step = !selectedDate
+      ? "date"
+      : !selectedTime
+        ? "time"
+        : adults === 0 && children === 0
+          ? "participants"
+          : "contact";
+    const target = { date: dateRef, time: timeRef, participants: participantsRef, contact: contactRef }[step].current;
     target?.scrollIntoView({ behavior: "smooth", block: "center" });
     setHighlight(step);
     window.setTimeout(() => setHighlight(null), 2500);
@@ -166,10 +184,22 @@ export function TourBookingModule({
       goToMissingStep();
       return;
     }
+    if (!contactReady) {
+      goToMissingStep();
+      toast.error(
+        es ? "Completa tu nombre, email y teléfono para pagar." : "Please add your name, email and phone to pay."
+      );
+      return;
+    }
 
     setIsLoading(true);
 
     try {
+      registerClient("tour", {
+        nombre: guestName, email: guestEmail, telefono: guestPhone, personas: adults + children,
+        detalle: `${tourTitle} (${selectedVariant.title}), ${format(selectedDate, "yyyy-MM-dd")} ${selectedTime}`,
+      });
+
       const { data, error } = await supabase.functions.invoke("create-tour-checkout", {
         body: {
           tourId,
@@ -183,6 +213,9 @@ export function TourBookingModule({
           adultPrice: selectedVariant.adultPrice,
           childPrice: selectedVariant.childPrice,
           returnUrl: window.location.href,
+          guestName: guestName.trim(),
+          guestEmail: guestEmail.trim(),
+          guestPhone,
         },
       });
 
@@ -380,6 +413,29 @@ export function TourBookingModule({
         )}
       </Card>
 
+      {/* Contact: asked before paying so the booking never arrives without a phone or email */}
+      <Card ref={contactRef} className={cn("p-4 transition-shadow", ring("contact"))}>
+        <h3 className="font-semibold mb-3 text-sm">{es ? "Tus datos" : "Your details"}</h3>
+        <div className="space-y-3">
+          <div>
+            <Label htmlFor="tour-name">{es ? "Nombre completo" : "Full name"} *</Label>
+            <Input id="tour-name" autoComplete="name" value={guestName} onChange={(e) => setGuestName(e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="tour-email">Email *</Label>
+            <Input id="tour-email" type="email" autoComplete="email" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="tour-phone">{es ? "Teléfono / WhatsApp" : "Phone / WhatsApp"} *</Label>
+            <PhoneInputWithCountry
+              id="tour-phone"
+              value={guestPhone}
+              onChange={(e164, isValid) => setGuestPhone(isValid ? e164 : "")}
+            />
+          </div>
+        </div>
+      </Card>
+
       {/* Booking Summary Ticket */}
       <TourBookingSummary
         tourTitle={tourTitle}
@@ -394,6 +450,7 @@ export function TourBookingModule({
         onPayNow={handlePayNow}
         onAddToCart={handleAddToCart}
         isLoading={isLoading}
+        contactMissing={!contactReady}
       />
     </div>
   );

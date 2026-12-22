@@ -12,6 +12,7 @@ const corsHeaders = {
 
 const FORMS: Record<string, { origen: string; nota: string }> = {
   "stay": { origen: "Web - Hospedaje", nota: "Llenó una reserva de hospedaje" },
+  "tour": { origen: "Web - Tour", nota: "Llenó una reserva de tour" },
   "transport": { origen: "Web - Transporte", nota: "Llenó una reserva de transporte" },
   "flight": { origen: "Web - Vuelos", nota: "Llenó una reserva de vuelo" },
   "car": { origen: "Web - Renta de auto", nota: "Llenó una renta de auto" },
@@ -46,7 +47,10 @@ async function fromPayment(sessionId: string) {
   const m = session.metadata || {};
   const email = text(m.guestEmail || m.email || session.customer_details?.email, 254);
   if (!isEmail(email)) return false;
-  const what = m.tour_title || m.propertyTitle || "";
+  const flights = [[m.airline, m.flight_number].filter(Boolean).join(" "), m.return_flight_number].filter(Boolean);
+  const what = m.pickup_address
+    ? `Transporte${flights.length ? `, vuelo ${flights.join(" / regreso ")}` : ""}, ${m.time || ""}, ${m.pickup_address} → ${m.dropoff_address || ""}`
+    : m.tour_title || m.propertyTitle || "";
   return await saveClient({
     nombre: text(m.guestName || m.full_name || session.customer_details?.name || "Cliente web"),
     email,
@@ -72,7 +76,7 @@ Deno.serve(async (req: Request) => {
 
     if (isGibberish(nombre)) return json({ success: false, skipped: true });
 
-    const detalle = text(data.detalle);
+    const detalle = text(data.detalle, 440);
     const saved = await saveClient({
       nombre,
       email,

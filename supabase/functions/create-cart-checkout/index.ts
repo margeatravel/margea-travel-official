@@ -238,6 +238,14 @@ serve(async (req: Request) => {
       items_count: items.length.toString(),
       items_summary: itemsSummary,
     };
+    // One compact, untruncated entry per item for the stripe-webhook (items_json
+    // above is cut at 490 chars and breaks with 2+ items).
+    items.slice(0, 20).forEach((i, n) => {
+      sessionMetadata[`item_${n}`] = JSON.stringify({
+        t: i.tourTitle, v: i.variantTitle, d: i.date, h: i.time,
+        a: i.adults || 0, c: i.children || 0, ap: i.adultPrice, cp: i.childPrice || 0, cu: i.currency,
+      }).slice(0, 500);
+    });
 
     if (extraMeta) {
       for (const [key, value] of Object.entries(extraMeta)) {
@@ -294,3 +302,4 @@ serve(async (req: Request) => {
     );
   }
 });
+

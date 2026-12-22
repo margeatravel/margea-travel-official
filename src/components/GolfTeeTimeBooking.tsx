@@ -41,7 +41,7 @@ export function GolfTeeTimeBooking({ course }: GolfTeeTimeBookingProps) {
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!date || !time || !name || !email) {
+    if (!date || !time || !name || !email || phone.replace(/\D/g, "").length < 7) {
       toast({ title: "Please fill in all required fields", variant: "destructive" });
       return;
     }
@@ -193,7 +193,7 @@ export function GolfTeeTimeBooking({ course }: GolfTeeTimeBookingProps) {
         </div>
 
         <div>
-          <Label htmlFor="golf-phone" className="text-sm font-medium mb-2 block">Phone</Label>
+          <Label htmlFor="golf-phone" className="text-sm font-medium mb-2 block">Phone *</Label>
           <Input id="golf-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 555 123 4567" />
         </div>
 

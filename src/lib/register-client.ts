@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
 export type ClientForm =
-  | "stay" | "transport" | "flight" | "car" | "golf-cart" | "golf" | "cart" | "member";
+  | "stay" | "tour" | "transport" | "flight" | "car" | "golf-cart" | "golf" | "cart" | "member";
 
 interface ClientData {
   nombre: string;
