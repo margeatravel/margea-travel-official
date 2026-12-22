@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Star, Shield, Clock, Award, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { allTourCards } from "@/pages/Tours";
+import { getCardPricing, getFromPrice } from "@/data/toursPricing";
 import { media, mediaImg } from "@/lib/media";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState, useMemo, useRef } from "react";
@@ -82,14 +83,7 @@ const popularTours = [
       "Visita a un cenote abierto 100% natural",
       "Espectáculo maya"
     ],
-    pricing: {
-      shared: {
-        currentPrice: 70
-      },
-      individual: {
-        currentPrice: 90
-      }
-    },
+    pricing: getCardPricing("extreme-adventuring"),
     featured: true,
   },
   {
@@ -107,10 +101,7 @@ const popularTours = [
       "Snack en un Restaurante Frente a la Playa",
       "Tiempo libre para visitar Puerto Morelos"
     ],
-    pricing: {
-      regularPrice: 69,
-      currentPrice: 59
-    },
+    pricing: { currentPrice: getFromPrice("snorkeling-adventure") },
     featured: true,
   },
   {
@@ -129,10 +120,7 @@ const popularTours = [
       "Cenote con Tirolesa",
       "Espectáculo Maya"
     ],
-    pricing: {
-      regularPrice: 79,
-      currentPrice: 70
-    },
+    pricing: { currentPrice: getFromPrice("cenote-adventuring") },
     featured: true,
   },
 ];

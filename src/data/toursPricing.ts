@@ -47,9 +47,9 @@ export const toursPricing: TourPricing[] = [
     title: "Chichen Itza Tour",
     currency: "USD",
     variants: [
-      { id: "classic", title: "Classic", adultPrice: 102, childPrice: 62.93, bokunExperienceId: "670332" },
-      { id: "mexico-plus", title: "Mexico Plus", adultPrice: 117, childPrice: 80.19, bokunExperienceId: "796134" },
-      { id: "deluxe", title: "Deluxe with Cenote & Valladolid", adultPrice: 123, childPrice: 83, bokunExperienceId: "796133" },
+      { id: "classic", title: "Classic", adultPrice: 80, childPrice: 62.93, bokunExperienceId: "670332" },
+      { id: "mexico-plus", title: "Mexico Plus", adultPrice: 107, childPrice: 74, bokunExperienceId: "796134" },
+      { id: "deluxe", title: "Deluxe with Cenote & Valladolid", adultPrice: 123, childPrice: 84, bokunExperienceId: "796133" },
     ],
     timeSlots: ["7:00 AM"],
   },
@@ -58,7 +58,7 @@ export const toursPricing: TourPricing[] = [
     title: "Akumal Reef, Sea Turtle Sanctuary Swim",
     currency: "USD",
     variants: [
-      { id: "standard", title: "Standard", adultPrice: 99, childPrice: 79 },
+      { id: "standard", title: "Standard", adultPrice: 100, childPrice: 79 },
     ],
     bokunExperienceId: "870550",
     timeSlots: ["7:00 AM"],
@@ -68,8 +68,8 @@ export const toursPricing: TourPricing[] = [
     title: "Dolphin Swim Experience",
     currency: "USD",
     variants: [
-      { id: "tulum-akumal", title: "Tulum – Akumal", adultPrice: 100, childPrice: 80, bokunExperienceId: "1028486" },
-      { id: "playa-del-carmen-maroma", title: "Playa del Carmen – Maroma", adultPrice: 100, childPrice: 80, bokunExperienceId: "1028829" },
+      { id: "tulum-akumal", title: "Tulum – Akumal", adultPrice: 100, childPrice: 100, bokunExperienceId: "1028486" },
+      { id: "playa-del-carmen-maroma", title: "Playa del Carmen – Maroma", adultPrice: 100, childPrice: 100, bokunExperienceId: "1028829" },
     ],
     timeSlots: ["10:00 AM", "12:00 PM", "2:00 PM"],
   },
@@ -78,7 +78,7 @@ export const toursPricing: TourPricing[] = [
     title: "Isla Mujeres Day Tour, Catamaran, Snorkeling & Beach Club",
     currency: "USD",
     variants: [
-      { id: "standard", title: "Standard", adultPrice: 89, childPrice: 69 },
+      { id: "standard", title: "Standard", adultPrice: 90, childPrice: 69 },
       { id: "premium", title: "Premium Ride (Dock fee included)", adultPrice: 109, childPrice: 85 },
     ],
     bokunExperienceId: "1076735",
@@ -89,8 +89,8 @@ export const toursPricing: TourPricing[] = [
     title: "Extreme Adventuring",
     currency: "USD",
     variants: [
-      { id: "shared", title: "Shared ATV", adultPrice: 90, childPrice: 70 },
-      { id: "individual", title: "Individual ATV", adultPrice: 110, childPrice: null },
+      { id: "shared", title: "Shared ATV", adultPrice: 114, childPrice: 90 },
+      { id: "individual", title: "Individual ATV", adultPrice: 137, childPrice: null },
     ],
     bokunExperienceId: "670333",
     timeSlots: ["9:30 AM", "1:30 PM"],
@@ -100,8 +100,8 @@ export const toursPricing: TourPricing[] = [
     title: "Extreme Horseback Riding",
     currency: "USD",
     variants: [
-      { id: "shared", title: "Shared ATV", adultPrice: 130, childPrice: 100 },
-      { id: "individual", title: "Individual ATV", adultPrice: 151, childPrice: null },
+      { id: "shared", title: "Shared ATV", adultPrice: 149, childPrice: 100 },
+      { id: "individual", title: "Individual ATV", adultPrice: 172, childPrice: null },
     ],
     bokunExperienceId: "670328",
     timeSlots: ["9:30 AM", "1:30 PM"],
@@ -111,7 +111,7 @@ export const toursPricing: TourPricing[] = [
     title: "Cenote Adventuring",
     currency: "USD",
     variants: [
-      { id: "standard", title: "Standard", adultPrice: 80, childPrice: 60 },
+      { id: "standard", title: "Standard", adultPrice: 91, childPrice: 60 },
     ],
     bokunExperienceId: "705158",
     timeSlots: ["9:30 AM", "1:30 PM"],
@@ -121,7 +121,7 @@ export const toursPricing: TourPricing[] = [
     title: "Snorkeling Adventure",
     currency: "USD",
     variants: [
-      { id: "standard", title: "Standard", adultPrice: 70, childPrice: 55 },
+      { id: "standard", title: "Standard", adultPrice: 68, childPrice: 55 },
     ],
     bokunExperienceId: "670327",
     timeSlots: ["10:00 AM", "2:00 PM"],
@@ -141,7 +141,7 @@ export const toursPricing: TourPricing[] = [
     title: "Beach Taco Tour",
     currency: "USD",
     variants: [
-      { id: "standard", title: "Standard", adultPrice: 36, childPrice: 28 },
+      { id: "standard", title: "Standard", adultPrice: 56, childPrice: 28 },
     ],
     bokunExperienceId: "725897",
     timeSlots: ["10:00 AM", "2:00 PM"],
@@ -219,8 +219,8 @@ export const toursPricing: TourPricing[] = [
     title: "Extreme Adventuring + Snorkeling Adventure Package",
     currency: "USD",
     variants: [
-      { id: "shared", title: "Shared ATV", adultPrice: 136, childPrice: 100 },
-      { id: "individual", title: "Individual ATV", adultPrice: 156, childPrice: null },
+      { id: "shared", title: "Shared ATV", adultPrice: 163, childPrice: 100 },
+      { id: "individual", title: "Individual ATV", adultPrice: 183, childPrice: null },
     ],
     timeSlots: ["9:30 AM"],
   },
@@ -229,8 +229,8 @@ export const toursPricing: TourPricing[] = [
     title: "Full Experience Adventure Two Days ATV Package",
     currency: "USD",
     variants: [
-      { id: "shared", title: "Shared ATV", adultPrice: 196, childPrice: 150 },
-      { id: "individual", title: "Individual ATV", adultPrice: 226, childPrice: null },
+      { id: "shared", title: "Shared ATV", adultPrice: 223, childPrice: 150 },
+      { id: "individual", title: "Individual ATV", adultPrice: 239, childPrice: null },
     ],
     timeSlots: ["9:30 AM"],
   },
@@ -239,7 +239,7 @@ export const toursPricing: TourPricing[] = [
     title: "Snorkeling Adventure with Cenote Adventure Package",
     currency: "USD",
     variants: [
-      { id: "standard", title: "Standard", adultPrice: 120, childPrice: 90 },
+      { id: "standard", title: "Standard", adultPrice: 137, childPrice: 90 },
     ],
     timeSlots: ["9:30 AM", "1:30 PM"],
   },
