@@ -37,7 +37,7 @@ interface CustomRouteCheckoutRequest {
 // The server recomputes the price and never charges below it, so the
 // $899 minimum holds for every route no matter what the browser sends.
 // per leg = max(round(799 + 13.5/km), 899); round trip x2; +200 per extra stop.
-// Long trips never go below longTransferMinimum.
+// Long trips never go below longTransferMinimum (Jet Set public price).
 const BASE_FEE = 799;
 const KM_RATE = 13.5;
 const MIN_FARE = 899;
