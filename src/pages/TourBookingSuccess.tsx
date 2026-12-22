@@ -79,7 +79,7 @@ export default function TourBookingSuccess() {
 
   const groupLabel = (i: BookedTour) => {
     const unit = pricingFor(i.title)?.unit;
-    if (unit) return `${i.adults} ${es ? (i.adults === 1 ? unit.oneEs : unit.manyEs) : i.adults === 1 ? unit.one : unit.many}`;
+    if (unit) return `${i.adults} ${es ? (i.adults === 1 ? "moto" : "motos") : i.adults === 1 ? unit.one : unit.many}`;
     const adults = es ? `${i.adults} adulto${i.adults === 1 ? "" : "s"}` : `${i.adults} adult${i.adults === 1 ? "" : "s"}`;
     const kids = es ? `${i.children} menor${i.children === 1 ? "" : "es"}` : `${i.children} child${i.children === 1 ? "" : "ren"}`;
     return [i.adults > 0 && adults, i.children > 0 && kids].filter(Boolean).join(", ");

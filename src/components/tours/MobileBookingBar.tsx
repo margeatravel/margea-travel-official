@@ -9,12 +9,12 @@ interface MobileBookingBarProps {
   fromPrice: number;
   currency: string;
   bookingRef: RefObject<HTMLDivElement>;
-  /** Set when the price is per vehicle (wave runner, private boat), not per person */
-  unit?: { per: string; perEs: string };
+  /** Price is per vehicle (wave runner), not per person */
+  perVehicle?: boolean;
 }
 
 /** Phone/tablet only: keeps price, Reserve and WhatsApp visible until the booking form is on screen. */
-export function MobileBookingBar({ tourTitle, fromPrice, currency, bookingRef, unit }: MobileBookingBarProps) {
+export function MobileBookingBar({ tourTitle, fromPrice, currency, bookingRef, perVehicle }: MobileBookingBarProps) {
   const { language } = useLanguage();
   const [formVisible, setFormVisible] = useState(false);
 
@@ -38,8 +38,8 @@ export function MobileBookingBar({ tourTitle, fromPrice, currency, bookingRef, u
       style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
     >
       <div className="flex-1 min-w-0 font-inter leading-tight">
-        <div className="text-[12px] text-[#6b7280]">{unit
-            ? language === "es" ? `Desde, por ${unit.perEs}` : `From, per ${unit.per}`
+        <div className="text-[12px] text-[#6b7280]">{perVehicle
+            ? language === "es" ? "Desde, por moto (2 personas)" : "From, per wave runner (2 people)"
             : language === "es" ? "Desde, por persona" : "From, per person"}</div>
         <div className="text-[19px] font-bold text-[#1d2839] whitespace-nowrap">
           ${fromPrice} <span className="text-[13px] font-medium">{currency}</span>

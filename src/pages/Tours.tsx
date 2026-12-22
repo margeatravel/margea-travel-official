@@ -60,7 +60,7 @@ const tours = [
     duration: "4 hours",
     rating: 4.8,
     reviews: 892,
-    minPeople: "per boat, up to 6 people",
+    minPeople: "Min. 6 people",
     highlights: ["Unlimited drinks onboard", "Private boat for group", "Fresh ceviche served", "Priority check-in"],
     pricing: { currentPrice: getFromPrice("private-snorkeling") },
   },
