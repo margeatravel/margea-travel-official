@@ -34,7 +34,11 @@ export interface TourPricing {
   /** Sublabel under "Children" in the booking module (default "Age 4-12"). */
   childAgeLabel?: string;
   /** Set when the price is per vehicle, not per person: "adults" then counts vehicles. */
-  unit?: { one: string; many: string; note: string };
+  unit?: {
+    one: string; many: string; note: string; oneEs: string; manyEs: string;
+    /** "From, per …" line of the mobile bar and short capacity for the cart. */
+    per: string; perEs: string; capacity: string;
+  };
   /** Set when there is no pick-up and guests go straight to the provider. */
   meetingPoint?: string;
 }
@@ -131,9 +135,13 @@ export const toursPricing: TourPricing[] = [
     title: "Private Snorkeling",
     currency: "USD",
     variants: [
-      { id: "standard", title: "Standard (Min 6 people)", adultPrice: 116, childPrice: 90 },
+      { id: "standard", title: "Private boat (up to 6 people)", adultPrice: 700, childPrice: null },
     ],
     bokunExperienceId: "1128683",
+    unit: {
+      one: "Private boat", many: "Private boats", note: "Price per boat, up to 6 people. Ages 6 to 65",
+      oneEs: "lancha privada", manyEs: "lanchas privadas", per: "boat (up to 6 people)", perEs: "lancha (hasta 6 personas)", capacity: "up to 6 people each",
+    },
     timeSlots: ["10:00 AM", "2:00 PM"],
   },
   {
@@ -155,7 +163,10 @@ export const toursPricing: TourPricing[] = [
       { id: "double-1hour", title: "Double – 1 hour", adultPrice: 130, childPrice: null },
     ],
     timeSlots: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"],
-    unit: { one: "Wave runner", many: "Wave runners", note: "Up to 2 people each. Driver 18+, passenger 13+" },
+    unit: {
+      one: "Wave runner", many: "Wave runners", note: "Up to 2 people each. Driver 18+, passenger 13+",
+      oneEs: "moto", manyEs: "motos", per: "wave runner (2 people)", perEs: "moto (2 personas)", capacity: "up to 2 people each",
+    },
     meetingPoint: "Puerto Maya, Blvd. Kukulcán Km 16.296, Zona Hotelera, Cancún",
   },
   {
