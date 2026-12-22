@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Tag, Star, Key, Lock, LogOut, User, ShieldCheck, CalendarDays, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import margeaLogoWhite from "@/assets/margea-logo-white.png";
@@ -25,6 +26,7 @@ interface Member {
   first_name: string;
   last_name: string;
   email: string;
+  phone: string | null;
   country: string;
   status: string;
   credits_balance: number;
@@ -46,7 +48,7 @@ export default function MembersDashboard() {
     const loadMember = async (email: string) => {
       const { data, error } = await supabase
         .from("members")
-        .select("id, first_name, last_name, email, country, status, credits_balance, created_at")
+        .select("id, first_name, last_name, email, phone, country, status, credits_balance, created_at")
         .eq("email", email)
         .maybeSingle();
       if (!isMounted) return;
@@ -55,6 +57,20 @@ export default function MembersDashboard() {
       }
       setMember(data as Member | null);
       setLoading(false);
+      // Only confirmed members who sign in reach the CRM: the sign-up form gets many bots.
+      if (data) {
+        const key = `margea-crm-member-${data.id}`;
+        try {
+          if (localStorage.getItem(key)) return;
+          localStorage.setItem(key, "1");
+        } catch {
+          // Storage unavailable: registering again is harmless (matched by email)
+        }
+        registerClient("member", {
+          nombre: `${data.first_name} ${data.last_name}`, email: data.email, telefono: data.phone,
+          detalle: data.country,
+        });
+      }
     };
 
     // A submitted points claim unlocks member benefits
