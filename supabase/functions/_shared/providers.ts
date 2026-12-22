@@ -36,7 +36,7 @@ const TOUR_LINKS: TourLink[] = [
   { title: "Puerto Maya Wave Runner", variant: "Double 30 min", catalog: "Puerto Maya Wave Runner - Double 30 min", unit: "wave runner", meetThere: true },
   { title: "Puerto Maya Wave Runner", variant: "Double 1 hour", catalog: "Puerto Maya Wave Runner - Double 1 hour", unit: "wave runner", meetThere: true },
   { title: "Mayan Jungle Tour", catalog: "Mayan Jungle Tour: lancha rápida, snorkel y ceremonia maya", meetThere: true },
-  { title: "Whale Shark Snorkeling Adventure", catalog: "Whale Shark Tour con Snorkel y Transporte", noRate: true },
+  { title: "Whale Shark Snorkeling Adventure", catalog: "Whale Shark Tour con Snorkel y Transporte" },
   { title: "Extreme Adventuring + Snorkeling Adventure Package", catalog: "Super Combo: Extreme Adventuring + Snorkeling Adventure" },
   { title: "Full Experience Adventure Two Days ATV Package", catalog: "Full Experience 2 días: Snorkel + Caballo + ATV + Cenotes (Combo 3)" },
   { title: "Snorkeling Adventure with Cenote Adventure Package", catalog: "Snorkeling Adventure + Cenote Adventure (Combo 2)" },
