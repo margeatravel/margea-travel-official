@@ -312,3 +312,23 @@ export function whatsappLink(phone: string | null | undefined, text: string): st
   const digits = (phone || "").replace(/\D/g, "");
   return digits.length >= 10 ? `https://wa.me/${digits}?text=${encodeURIComponent(text.replace("respondiendo a este correo", "respondiendo a este mensaje"))}` : "";
 }
+
+// Same Stripe % the CRM applies to every sale, so this email and Ventas show the same profit
+const STRIPE_PERCENT = 5;
+
+/** What the client paid, our net cost and the profit. For Margea's own email only. */
+export function profitLines(o: { total: number; currency: string; cost: number; complete: boolean }): string[] {
+  const m = (v: number) =>
+    `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${o.currency}`;
+  const paid = `Pagó el cliente: ${m(o.total)}`;
+  if (!o.complete) {
+    return [paid, `Precio neto: falta capturarlo${o.cost > 0 && Number.isFinite(o.cost) ? ` (conocido hasta ahora: ${m(o.cost)})` : ""}`, `Ganancia: pendiente hasta tener el neto`];
+  }
+  const stripe = Math.round(o.total * STRIPE_PERCENT) / 100;
+  return [
+    paid,
+    `Precio neto (proveedor): ${m(o.cost)}`,
+    `Comisión de Stripe (${STRIPE_PERCENT}%): ${m(stripe)}`,
+    `Ganancia de Margea: ${m(Math.round((o.total - o.cost - stripe) * 100) / 100)}`,
+  ];
+}

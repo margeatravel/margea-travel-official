@@ -12,7 +12,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import {
-  arrivalTime, ccFor, findProvider, groupLabel, norm, otherSale, resolveTour, tourNotice, tourUnit, transportNotice, whatsappLink,
+  arrivalTime, ccFor, findProvider, groupLabel, norm, otherSale, profitLines, resolveTour, tourNotice, tourUnit, transportNotice, whatsappLink,
   type NetInfo, type Notice, type Provider,
 } from "../_shared/providers.ts";
 
@@ -258,21 +258,10 @@ serve(async (req: Request) => {
        `Total pagado: ${money(total, currency)}`, ``,
        `Gracias por reservar con Margea Travel.`, `reservas@margeatravel.com`].join("\n"));
   }
-  await sendEmail(INTERNAL_TO, `💰 Venta pagada web — ${clientName} — ${money(total, currency)}`,
-    [`Venta pagada en margeatravel.com`, ``,
-     `Cliente: ${clientName}`,
-     `Teléfono: ${clientPhone || "no lo dejó"}`,
-     `Email: ${clientEmail || "no lo dejó"}`,
-     ...(m.notes ? [`Notas del cliente: ${m.notes}`] : []),
-     ``, ...lines, ``, `Total: ${money(total, currency)}`,
-     ...(services.some((s) => s.kind === "Transporte" && !s.flight)
-       ? [``, `Falta número de vuelo en un traslado: si va o viene del aeropuerto, pedírselo al cliente.`] : []),
-    ].join("\n"));
-
   // Provider notices and net cost of each service
   const nets: (NetInfo | null)[] = [];
   const notices: Notice[] = [];
-  const catalog = services.some((s) => s.kind === "Tour") ? await loadCatalog() : [];
+  const catalog = services.some((s) => s.kind === "Tour") ? await loadCatalog().catch(() => []) : [];
   for (const svc of services) {
     if (svc.kind !== "Tour") { nets.push(null); continue; }
     const tour = {
@@ -301,24 +290,39 @@ serve(async (req: Request) => {
   const saleCurrency = currency === "USD" ? "USD" : "MXN";
   const fx = await usdToMxn();
   let costMxn = 0;
+  const costOf: (number | null)[] = services.map(() => null); // MXN per service, null = unknown
   services.forEach((s, i) => {
     const n = nets[i];
-    if (n && n.net > 0) costMxn += n.currency === "USD" ? n.net * (n.providerFx || fx) : n.net;
+    if (n && n.net > 0) costOf[i] = n.currency === "USD" ? n.net * (n.providerFx || fx) : n.net;
     if (s.kind === "Otro") {
       const key = Object.keys(STAY_RATES).find((k) => norm(s.propertyTitle || "").includes(k));
       if (key) {
         const netSale = s.salePrice * (1 - STAY_RATES[key].commission / 100);
-        costMxn += s.currency === "USD" ? netSale * fx : netSale;
+        costOf[i] = s.currency === "USD" ? netSale * fx : netSale;
       }
     }
+    costMxn += costOf[i] || 0;
   });
   const missingFx = saleCurrency === "USD" || services.some((s, i) => nets[i]?.currency === "USD");
+  const costo = Math.round((saleCurrency === "USD" ? costMxn / fx : costMxn) * 100) / 100;
+  // Only Margea sees what we pay and what we earn: never the client or the provider
+  await sendEmail(INTERNAL_TO, `💰 Venta pagada web — ${clientName} — ${money(total, currency)}`,
+    [`Venta pagada en margeatravel.com`, ``,
+     `Cliente: ${clientName}`,
+     `Teléfono: ${clientPhone || "no lo dejó"}`,
+     `Email: ${clientEmail || "no lo dejó"}`,
+     ...(m.notes ? [`Notas del cliente: ${m.notes}`] : []),
+     ``, ...lines, ``,
+     ...profitLines({ total, currency: saleCurrency, cost: costo, complete: costOf.every((v) => v !== null) && !(missingFx && !(fx > 0)) }),
+     ...(services.some((s) => s.kind === "Transporte" && !s.flight)
+       ? [``, `Falta número de vuelo en un traslado: si va o viene del aeropuerto, pedírselo al cliente.`] : []),
+    ].join("\n"));
+
   if (missingFx && !(fx > 0)) {
     await sendEmail(INTERNAL_TO, `⚠️ Venta web no entró al CRM — ${clientName}`,
       `Pago ${money(total, currency)}, sesión ${session.id}. No se pudo obtener el tipo de cambio USD/MXN; captúrala a mano.`);
     return new Response(JSON.stringify({ ok: true, crm: false }), { status: 200 });
   }
-  const costo = Math.round((saleCurrency === "USD" ? costMxn / fx : costMxn) * 100) / 100;
   const personas = (s: Service) => {
     // Sold per vehicle: how many people ride is unknown, the description says how many vehicles
     if (s.kind === "Tour" && tourUnit(s.tourTitle || "", s.variantTitle || "")) return null;
