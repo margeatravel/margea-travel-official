@@ -915,7 +915,7 @@ const getTours = (language: "en" | "es"): Array<{
     rating: 4.8,
     reviews: 892,
     minAge: "6+",
-    minPeople: "Min. 6 people",
+    minPeople: "Up to 6 people per boat",
     schedules: ["10:00", "14:00"],
   },
   {

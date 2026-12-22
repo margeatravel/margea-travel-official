@@ -34,7 +34,7 @@ const TOUR_LINKS: TourLink[] = [
   { title: "Extreme Horseback Riding", variant: "Individual", catalog: "Extreme Horseback Riding: Caballo + ATV, Zipline, Cenote y Show", rate: "ATV individual" },
   { title: "Cenote Adventuring", catalog: "Cenote Adventuring: 3 cenotes boutique, Show Regional y Snack" },
   { title: "Snorkeling Adventure", catalog: "Snorkeling Adventure: arrecife de Puerto Morelos" },
-  { title: "Private Snorkeling", catalog: "Private Snorkeling: lancha privada en Puerto Morelos" },
+  { title: "Private Snorkeling", catalog: "Private Snorkeling: lancha privada en Puerto Morelos", unit: "lancha privada" },
   { title: "Beach Taco Tour", catalog: "Beach Taco Tour: tacos frente al mar y Puerto Morelos" },
   { title: "Puerto Maya Wave Runner", variant: "Double 30 min", catalog: "Puerto Maya Wave Runner - Double 30 min", unit: "wave runner", meetThere: true },
   { title: "Puerto Maya Wave Runner", variant: "Double 1 hour", catalog: "Puerto Maya Wave Runner - Double 1 hour", unit: "wave runner", meetThere: true },
@@ -54,7 +54,7 @@ export const tourUnit = (title: string, variant: string) => findLink(title, vari
 /** "2 adultos, 1 niños" or "2 wave runners". */
 export function groupLabel(title: string, variant: string, adults: number, children: number): string {
   const unit = tourUnit(title, variant);
-  if (unit) return `${adults} ${unit}${adults === 1 ? "" : "s"}`;
+  if (unit) return `${adults} ${adults === 1 ? unit : unit.split(" ").map((w, i, a) => (a[0] === "wave" && i === 0 ? w : `${w}s`)).join(" ")}`;
   return `${adults} adultos${children ? `, ${children} niños` : ""}`;
 }
 
@@ -194,7 +194,9 @@ export function tourNotice(o: {
       line("Fecha", o.date),
       line("Hora", o.time),
       tourUnit(o.title, o.variant)
-        ? line("Motos", `${o.adults} doble(s), hasta 2 personas cada una`)
+        ? tourUnit(o.title, o.variant) === "lancha privada"
+          ? line("Lanchas privadas", `${o.adults}, hasta 6 personas cada una (Margea confirma cuántas van)`)
+          : line("Motos", `${o.adults} doble(s), hasta 2 personas cada una`)
         : line("Personas", `${o.adults} adulto(s)${o.children ? `, ${o.children} niño(s)` : ""}`),
       line("Notas del cliente", o.notes),
       o.net && o.net.net > 0

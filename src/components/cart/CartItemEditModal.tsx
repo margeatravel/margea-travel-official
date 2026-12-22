@@ -224,7 +224,7 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
 
           {/* Adults */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-medium">{tourPricing.unit ? `${tourPricing.unit.many} (up to 2 people each)` : "Adults"}</Label>
+            <Label className="text-xs font-medium">{tourPricing.unit ? `${tourPricing.unit.many} (${tourPricing.unit.capacity})` : "Adults"}</Label>
             <Input
               type="number"
               min={1}
