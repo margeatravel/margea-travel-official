@@ -47,7 +47,7 @@ export const toursPricing: TourPricing[] = [
     variants: [
       { id: "classic", title: "Classic", adultPrice: 102, childPrice: 62.93, bokunExperienceId: "670332" },
       { id: "mexico-plus", title: "Mexico Plus", adultPrice: 117, childPrice: 80.19, bokunExperienceId: "796134" },
-      { id: "deluxe", title: "Deluxe with Cenote & Valladolid", adultPrice: 133, childPrice: 91.35, bokunExperienceId: "796133" },
+      { id: "deluxe", title: "Deluxe with Cenote & Valladolid", adultPrice: 123, childPrice: 83, bokunExperienceId: "796133" },
     ],
     timeSlots: ["7:00 AM"],
   },
