@@ -20,8 +20,10 @@ export function FloatingContactButtons() {
     ? getTransportWhatsAppMessage(language)
     : getGenericWhatsAppMessage(language);
   const WHATSAPP_URL = getWhatsAppUrl(language, message ?? fallback);
+  // Tour pages have their own price/WhatsApp bar on phones
+  const isTourDetail = /^\/tours\/(?!booking-success)[^/]+/.test(pathname);
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col-reverse gap-3">
+    <div className={`fixed bottom-6 right-6 z-40 flex-col-reverse gap-3 ${isTourDetail ? "hidden lg:flex" : "flex"}`}>
       {/* WhatsApp Button */}
       <Tooltip>
         <TooltipTrigger asChild>

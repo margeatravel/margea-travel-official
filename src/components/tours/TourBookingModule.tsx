@@ -10,6 +10,7 @@ import { Calendar as CalendarIcon, Clock, ShoppingCart } from "lucide-react";
 import { format, addDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { ParticipantCounter } from "./ParticipantCounter";
+import { MobileBookingBar } from "./MobileBookingBar";
 import { TourBookingSummary } from "./TourBookingSummary";
 import { TourVariantPricing, getVariantAdultPriceForDate } from "@/data/toursPricing";
 import { supabase } from "@/integrations/supabase/client";
@@ -76,6 +77,7 @@ export function TourBookingModule({
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [bokunTimeId, setBokunTimeId] = useState<number | null>(null);
   const { addItem } = useCart();
+  const moduleRef = useRef<HTMLDivElement>(null);
   const participantsRef = useRef<HTMLDivElement>(null);
   const dateRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef<HTMLDivElement>(null);
@@ -207,7 +209,13 @@ export function TourBookingModule({
   };
 
   return (
-    <div className="space-y-6">
+    <div ref={moduleRef} className="space-y-6 scroll-mt-24">
+      <MobileBookingBar
+        tourTitle={tourTitle}
+        fromPrice={Math.min(...variants.map((v) => v.adultPrice))}
+        currency={currency}
+        bookingRef={moduleRef}
+      />
       {/* Variant Selector - only show if multiple variants */}
       {variants.length > 1 && (
         <Card className="p-4">

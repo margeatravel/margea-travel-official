@@ -257,7 +257,7 @@ const Index = () => {
         description="Book luxury vacation rentals and tours in Cancun, Playa del Carmen & Tulum. Save on platform fees. 24/7 concierge. Instant confirmation."
         path="/"
       />
-      <PromoPopup showDelay={3000} />
+      <PromoPopup showDelay={25000} />
       <Navbar language={language} onLanguageChange={setLanguage} />
       
       {/* Hero Section */}
