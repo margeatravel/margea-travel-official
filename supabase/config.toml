@@ -68,3 +68,6 @@ verify_jwt = false
 
 [functions.web-client-register]
 verify_jwt = false
+
+[functions.get-tour-booking]
+verify_jwt = false

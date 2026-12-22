@@ -35,6 +35,8 @@ export interface TourPricing {
   childAgeLabel?: string;
   /** Set when the price is per vehicle, not per person: "adults" then counts vehicles. */
   unit?: { one: string; many: string; note: string };
+  /** Set when there is no pick-up and guests go straight to the provider. */
+  meetingPoint?: string;
 }
 
 // timeSlots = supplier departure times. Tours with a bokunExperienceId show live departures instead.
@@ -154,6 +156,7 @@ export const toursPricing: TourPricing[] = [
     ],
     timeSlots: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"],
     unit: { one: "Wave runner", many: "Wave runners", note: "Up to 2 people each. Driver 18+, passenger 13+" },
+    meetingPoint: "Puerto Maya, Blvd. Kukulcán Km 16.296, Zona Hotelera, Cancún",
   },
   {
     id: "mayan-jungle-tour",
@@ -164,6 +167,7 @@ export const toursPricing: TourPricing[] = [
     ],
     timeSlots: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"],
     childAgeLabel: "Age 6-12",
+    meetingPoint: "Puerto Maya, Blvd. Kukulcán Km 16.296, Zona Hotelera, Cancún",
   },
   {
     id: "whale-shark-snorkeling",
