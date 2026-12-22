@@ -31,6 +31,10 @@ export interface TourPricing {
   closedWeekdays?: number[];
   /** Sublabel under "Adults" in the booking module (default "Age 13+"). */
   adultAgeLabel?: string;
+  /** Sublabel under "Children" in the booking module (default "Age 4-12"). */
+  childAgeLabel?: string;
+  /** Set when the price is per vehicle, not per person: "adults" then counts vehicles. */
+  unit?: { one: string; many: string; note: string };
 }
 
 // timeSlots = supplier departure times. Tours with a bokunExperienceId show live departures instead.
@@ -149,6 +153,7 @@ export const toursPricing: TourPricing[] = [
       { id: "double-1hour", title: "Double – 1 hour", adultPrice: 130, childPrice: null },
     ],
     timeSlots: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"],
+    unit: { one: "Wave runner", many: "Wave runners", note: "Up to 2 people each. Driver 18+, passenger 13+" },
   },
   {
     id: "mayan-jungle-tour",
@@ -158,6 +163,7 @@ export const toursPricing: TourPricing[] = [
       { id: "standard", title: "Standard", adultPrice: 69, childPrice: 49 },
     ],
     timeSlots: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"],
+    childAgeLabel: "Age 6-12",
   },
   {
     id: "whale-shark-snorkeling",
@@ -238,6 +244,13 @@ export const toursPricing: TourPricing[] = [
 // Helper to find tour pricing by ID
 export function getTourPricing(tourId: string): TourPricing | undefined {
   return toursPricing.find((t) => t.id === tourId);
+}
+
+// "2 Adults", or "2 Wave runners" when the tour is priced per vehicle
+export function adultCountLabel(tourId: string, count: number): string {
+  const unit = getTourPricing(tourId)?.unit;
+  const label = unit ? (count === 1 ? unit.one : unit.many) : count === 1 ? "Adult" : "Adults";
+  return `${count} ${label}`;
 }
 
 // Helper to find variant pricing

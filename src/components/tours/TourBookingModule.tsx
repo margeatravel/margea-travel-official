@@ -16,7 +16,7 @@ import { registerClient } from "@/lib/register-client";
 import { ParticipantCounter } from "./ParticipantCounter";
 import { MobileBookingBar } from "./MobileBookingBar";
 import { TourBookingSummary } from "./TourBookingSummary";
-import { TourVariantPricing, getVariantAdultPriceForDate } from "@/data/toursPricing";
+import { TourPricing, TourVariantPricing, getVariantAdultPriceForDate } from "@/data/toursPricing";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useBokunAvailability } from "@/hooks/useBokunAvailability";
@@ -36,6 +36,8 @@ interface TourBookingModuleProps {
   seasonNote?: string;
   closedWeekdays?: number[];
   adultAgeLabel?: string;
+  childAgeLabel?: string;
+  unit?: TourPricing["unit"];
 }
 
 export function TourBookingModule({
@@ -51,6 +53,8 @@ export function TourBookingModule({
   seasonNote,
   closedWeekdays,
   adultAgeLabel,
+  childAgeLabel,
+  unit,
 }: TourBookingModuleProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   
@@ -310,11 +314,11 @@ export function TourBookingModule({
 
       {/* Participants */}
       <Card ref={participantsRef} className={cn("p-4 transition-shadow", ring("participants"))}>
-        <h3 className="font-semibold mb-3 text-sm">Participants</h3>
+        <h3 className="font-semibold mb-3 text-sm">{unit ? unit.many : "Participants"}</h3>
         <div className="divide-y">
           <ParticipantCounter
-            label="Adults"
-            sublabel={adultAgeLabel || "Age 13+"}
+            label={unit ? unit.many : "Adults"}
+            sublabel={unit?.note || adultAgeLabel || "Age 13+"}
             count={adults}
             onIncrement={() => setAdults((p) => Math.min(p + 1, 20))}
             onDecrement={() => setAdults((p) => Math.max(p - 1, 0))}
@@ -324,7 +328,7 @@ export function TourBookingModule({
           {hasChildPricing && (
             <ParticipantCounter
               label="Children"
-              sublabel="Age 4-12"
+              sublabel={childAgeLabel || "Age 4-12"}
               count={children}
               onIncrement={() => setChildren((p) => Math.min(p + 1, 10))}
               onDecrement={() => setChildren((p) => Math.max(p - 1, 0))}
@@ -439,6 +443,7 @@ export function TourBookingModule({
       {/* Booking Summary Ticket */}
       <TourBookingSummary
         tourTitle={tourTitle}
+        unit={unit}
         variantTitle={selectedVariant?.title || ""}
         selectedDate={selectedDate || null}
         selectedTime={selectedTime}

@@ -6,6 +6,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// What each ticket line says on the Stripe page
+const adultTicket = (tourId: string) =>
+  tourId === "wave-runner" ? "Wave runner, up to 2 people" : "Adult ticket";
+const childTicket = (tourId: string) =>
+  `Child ticket (Age ${tourId === "mayan-jungle-tour" ? "6-12" : "4-12"})`;
+
 interface TourCheckoutRequest {
   tourId: string;
   tourTitle: string;
@@ -81,7 +87,7 @@ const handler = async (req: Request): Promise<Response> => {
           currency: data.currency.toLowerCase(),
           product_data: {
             name: `${data.tourTitle} - ${data.variantTitle}`,
-            description: `Adult ticket • ${data.date} at ${data.time}`,
+            description: `${adultTicket(data.tourId)} • ${data.date} at ${data.time}`,
           },
           unit_amount: Math.round(data.adultPrice * 100), // Convert to cents
         },
@@ -95,7 +101,7 @@ const handler = async (req: Request): Promise<Response> => {
           currency: data.currency.toLowerCase(),
           product_data: {
             name: `${data.tourTitle} - ${data.variantTitle}`,
-            description: `Child ticket (Age 4-12) • ${data.date} at ${data.time}`,
+            description: `${childTicket(data.tourId)} • ${data.date} at ${data.time}`,
           },
           unit_amount: Math.round(data.childPrice * 100), // Convert to cents
         },

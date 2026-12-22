@@ -6,6 +6,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// What each ticket line says on the Stripe page
+const adultTicket = (tourId: string) =>
+  tourId === "wave-runner" ? "Wave runner, up to 2 people" : "Adult ticket";
+const childTicket = (tourId: string) =>
+  `Child ticket (Age ${tourId === "mayan-jungle-tour" ? "6-12" : "4-12"})`;
+
 interface CartItem {
   tourId: string;
   tourTitle: string;
@@ -202,7 +208,7 @@ serve(async (req: Request) => {
             currency: (item.currency || "USD").toLowerCase(),
             product_data: {
               name: `${item.tourTitle} - ${item.variantTitle}`,
-              description: `Adult ticket • ${item.date} at ${item.time}`,
+              description: `${adultTicket(item.tourId)} • ${item.date} at ${item.time}`,
             },
             unit_amount: Math.round(item.adultPrice * 100),
           },
@@ -216,7 +222,7 @@ serve(async (req: Request) => {
             currency: (item.currency || "USD").toLowerCase(),
             product_data: {
               name: `${item.tourTitle} - ${item.variantTitle}`,
-              description: `Child ticket (Age 4-12) • ${item.date} at ${item.time}`,
+              description: `${childTicket(item.tourId)} • ${item.date} at ${item.time}`,
             },
             unit_amount: Math.round(item.childPrice * 100),
           },

@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
 import { CartItemEditModal } from "./CartItemEditModal";
 import { getTourImage } from "@/data/tourImages";
+import { adultCountLabel } from "@/data/toursPricing";
 import { supabase } from "@/integrations/supabase/client";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ShareCartControl } from "./ShareCartControl";
@@ -43,7 +44,7 @@ function CartItemCard({
           <span>{item.time}</span>
         </div>
         <div className="flex flex-wrap gap-x-2 mt-0 text-[11px] leading-tight">
-          {item.adults > 0 && <span>{item.adults} Adult{item.adults !== 1 ? "s" : ""}</span>}
+          {item.adults > 0 && <span>{adultCountLabel(item.tourId, item.adults)}</span>}
           {item.children > 0 && <span>{item.children} Child{item.children !== 1 ? "ren" : ""}</span>}
         </div>
       </div>

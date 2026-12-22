@@ -12,6 +12,8 @@ interface TourBookingSummaryProps {
   selectedDate: Date | null;
   selectedTime: string | null;
   adults: number;
+  /** Set when the price is per vehicle: "adults" counts vehicles */
+  unit?: { one: string; many: string };
   children: number;
   adultPrice: number;
   childPrice: number | null;
@@ -28,6 +30,7 @@ export function TourBookingSummary({
   selectedDate,
   selectedTime,
   adults,
+  unit,
   children,
   adultPrice,
   childPrice,
@@ -105,7 +108,7 @@ export function TourBookingSummary({
                   <div className="flex flex-wrap gap-2">
                     {adults > 0 && (
                       <span className="font-medium">
-                        {adults} Adult{adults !== 1 ? "s" : ""}
+                        {adults} {unit ? (adults === 1 ? unit.one : unit.many) : adults === 1 ? "Adult" : "Adults"}
                       </span>
                     )}
                     {children > 0 && childPrice && (
@@ -127,7 +130,7 @@ export function TourBookingSummary({
           {adults > 0 && (
             <div className="flex justify-between text-sm mb-1">
               <span className="text-muted-foreground">
-                {adults} × Adult ({currencySymbol}{adultPrice})
+                {adults} × {unit ? unit.one : "Adult"} ({currencySymbol}{adultPrice})
               </span>
               <span className="font-medium">
                 {currencySymbol}{adultTotal.toLocaleString()} {currencyLabel}

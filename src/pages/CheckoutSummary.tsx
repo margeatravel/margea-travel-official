@@ -12,6 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, CreditCard, ShoppingBag, Tag, Check, X, Sparkles } from "lucide-react";
 import { getTourImage } from "@/data/tourImages";
+import { adultCountLabel } from "@/data/toursPricing";
 import { validateCartPromo, type CartPromoCode } from "@/config/cart-promo-codes";
 import { ShareCartControl } from "@/components/cart/ShareCartControl";
 
@@ -246,7 +247,7 @@ export default function CheckoutSummary() {
                       <span>{item.time}</span>
                     </div>
                     <div className="flex flex-wrap gap-x-3 mt-0.5 text-xs">
-                      {item.adults > 0 && <span>{item.adults} Adult{item.adults !== 1 ? "s" : ""}</span>}
+                      {item.adults > 0 && <span>{adultCountLabel(item.tourId, item.adults)}</span>}
                       {item.children > 0 && <span>{item.children} Child{item.children !== 1 ? "ren" : ""}</span>}
                     </div>
                   </div>

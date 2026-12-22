@@ -185,6 +185,8 @@ const tourContent = {
         "Minimum age to participate: 13 years",
         "Minimum age to drive: 18 years",
         "Maximum weight: 120 kg",
+        "Price is per wave runner, up to 2 people",
+        "Runs in all weather except thunderstorms or harbor master closures",
         "Arrive 15 minutes before departure",
         "Minors must be accompanied by an adult",
         "Not recommended for pregnant women, people with heart conditions, severe physical limitations, or under the influence of alcohol/drugs",
@@ -219,6 +221,7 @@ const tourContent = {
       importantInfo: [
         "Minimum age: 6 years",
         "Maximum weight: 120 kg",
+        "Runs in all weather except thunderstorms or harbor master closures",
         "Arrive 20 minutes before departure",
         "Minors must be accompanied by an adult",
         "Not recommended for pregnant women, people with heart conditions, severe physical limitations, or under the influence of alcohol/drugs",
@@ -556,6 +559,8 @@ const tourContent = {
         "Edad mínima para participar: 13 años",
         "Edad mínima para conducir: 18 años",
         "Peso máximo: 120 kg",
+        "El precio es por moto, hasta 2 personas",
+        "Opera con cualquier clima, salvo tormenta eléctrica o aviso de capitanía de puerto",
         "Llegar 15 minutos antes de la salida",
         "Menores deben ir acompañados de un adulto",
         "No recomendado para mujeres embarazadas, personas con problemas cardíacos, limitaciones físicas severas o bajo influencia de alcohol/drogas",
@@ -590,6 +595,7 @@ const tourContent = {
       importantInfo: [
         "Edad mínima: 6 años",
         "Peso máximo: 120 kg",
+        "Opera con cualquier clima, salvo tormenta eléctrica o aviso de capitanía de puerto",
         "Llegar 20 minutos antes de la salida",
         "Menores deben ir acompañados de un adulto",
         "No recomendado para mujeres embarazadas, personas con problemas cardíacos, limitaciones físicas severas o bajo influencia de alcohol/drogas",
@@ -1362,6 +1368,8 @@ export default function TourDetail() {
                   seasonNote={tourPricing.seasonNote}
                   closedWeekdays={tourPricing.closedWeekdays}
                   adultAgeLabel={tourPricing.adultAgeLabel}
+                  childAgeLabel={tourPricing.childAgeLabel}
+                  unit={tourPricing.unit}
                 />
               ) : (
                 <Card className="p-6">

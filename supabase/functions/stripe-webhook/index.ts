@@ -12,7 +12,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import {
-  ccFor, findProvider, norm, otherSale, resolveTour, tourNotice, transportNotice, whatsappLink,
+  arrivalTime, ccFor, findProvider, groupLabel, norm, otherSale, resolveTour, tourNotice, tourUnit, transportNotice, whatsappLink,
   type NetInfo, type Notice, type Provider,
 } from "../_shared/providers.ts";
 
@@ -84,7 +84,7 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
   if (m.kind === "tour" || m.tour_id) {
     return [{
       kind: "Tour",
-      description: `${m.tour_title || "Tour"}${m.variant_title ? ` (${m.variant_title})` : ""} · hora ${m.time || ""} · ${m.adults || 0} adultos${Number(m.children) ? `, ${m.children} niños` : ""}`,
+      description: `${m.tour_title || "Tour"}${m.variant_title ? ` (${m.variant_title})` : ""} · hora ${m.time || ""} · ${groupLabel(m.tour_title || "", m.variant_title || "", Number(m.adults || 0), Number(m.children || 0))}`,
       date: m.date, time: m.time,
       people: `${Number(m.adults || 0) + Number(m.children || 0)} personas`,
       salePrice: total, currency,
@@ -133,7 +133,7 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
       const items = compact.length ? compact : JSON.parse(m.items_json || "[]");
       return items.map((i: any) => ({
         kind: "Tour" as const,
-        description: `${i.tourTitle} (${i.variantTitle || ""}) · hora ${i.time || ""} · ${i.adults || 0} adultos${i.children ? `, ${i.children} niños` : ""}`,
+        description: `${i.tourTitle} (${i.variantTitle || ""}) · hora ${i.time || ""} · ${groupLabel(i.tourTitle || "", i.variantTitle || "", i.adults || 0, i.children || 0)}`,
         date: i.date, time: i.time,
         people: `${(i.adults || 0) + (i.children || 0)} personas`,
         salePrice: (i.adults || 0) * (i.adultPrice || 0) + (i.children || 0) * (i.childPrice || 0),
@@ -320,6 +320,8 @@ serve(async (req: Request) => {
   }
   const costo = Math.round((saleCurrency === "USD" ? costMxn / fx : costMxn) * 100) / 100;
   const personas = (s: Service) => {
+    // Sold per vehicle: how many people ride is unknown, the description says how many vehicles
+    if (s.kind === "Tour" && tourUnit(s.tourTitle || "", s.variantTitle || "")) return null;
     const n = (s.adults || 0) + (s.children || 0) || parseInt(s.people || "", 10);
     return Number.isFinite(n) && n > 0 ? n : null;
   };
@@ -352,6 +354,11 @@ serve(async (req: Request) => {
         hora_recogida: s.time || null,
         punto_recogida: s.pickup?.slice(0, 500) || null,
       } : {}),
+      // Totals of this service (group included), so Ventas, Tours programados and
+      // Cuentas por pagar show what was charged and what is owed to the provider
+      ...(s.kind === "Tour" && nets[i] && nets[i]!.net > 0 && nets[i]!.currency === s.currency.toUpperCase()
+        ? { costo_neto: nets[i]!.net, precio_venta: Math.round(s.salePrice * 100) / 100 } : {}),
+      ...(s.kind === "Tour" ? { hora_recogida: arrivalTime(s.tourTitle || "", s.variantTitle || "", s.time) } : {}),
       fecha_servicio: validDate(s.date),
       personas: personas(s),
     })),

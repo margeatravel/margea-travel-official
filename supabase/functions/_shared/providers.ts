@@ -11,7 +11,12 @@ const compact = (t: string) => norm(t).replace(/ /g, "");
 // `variant` = start of the website option it applies to. `rate` = which net rate of the
 // catalog row applies ("" = the one without a name). `noRate` = the catalog rate depends
 // on something the website doesn't ask (pick-up zone, swim program): don't state a price.
-interface TourLink { title: string; variant?: string; catalog: string; rate?: string; noRate?: boolean }
+// `unit` = sold per vehicle: the website's "adults" counts vehicles, not people.
+// `meetThere` = no pick-up: guests go to the provider, so the tour time is their arrival time.
+interface TourLink {
+  title: string; variant?: string; catalog: string; rate?: string; noRate?: boolean;
+  unit?: string; meetThere?: boolean;
+}
 const TOUR_LINKS: TourLink[] = [
   { title: "Chichen Itza Tour", variant: "Classic", catalog: "Chichén Itzá Tour Classic" },
   { title: "Chichen Itza Tour", variant: "Mexico Plus", catalog: "Chichén Itzá Mexico Plus" },
@@ -28,13 +33,36 @@ const TOUR_LINKS: TourLink[] = [
   { title: "Snorkeling Adventure", catalog: "Snorkeling Adventure: arrecife de Puerto Morelos" },
   { title: "Private Snorkeling", catalog: "Private Snorkeling: lancha privada en Puerto Morelos" },
   { title: "Beach Taco Tour", catalog: "Beach Taco Tour: tacos frente al mar y Puerto Morelos" },
-  { title: "Puerto Maya Wave Runner", catalog: "Puerto Maya Wave Runner (Laguna Nichupté)", noRate: true },
-  { title: "Mayan Jungle Tour", catalog: "Mayan Jungle Tour: lancha rápida, snorkel y ceremonia maya" },
+  { title: "Puerto Maya Wave Runner", variant: "Double 30 min", catalog: "Puerto Maya Wave Runner - Double 30 min", unit: "wave runner", meetThere: true },
+  { title: "Puerto Maya Wave Runner", variant: "Double 1 hour", catalog: "Puerto Maya Wave Runner - Double 1 hour", unit: "wave runner", meetThere: true },
+  { title: "Mayan Jungle Tour", catalog: "Mayan Jungle Tour: lancha rápida, snorkel y ceremonia maya", meetThere: true },
   { title: "Whale Shark Snorkeling Adventure", catalog: "Whale Shark Tour con Snorkel y Transporte", noRate: true },
   { title: "Extreme Adventuring + Snorkeling Adventure Package", catalog: "Super Combo: Extreme Adventuring + Snorkeling Adventure" },
   { title: "Full Experience Adventure Two Days ATV Package", catalog: "Full Experience 2 días: Snorkel + Caballo + ATV + Cenotes (Combo 3)" },
   { title: "Snorkeling Adventure with Cenote Adventure Package", catalog: "Snorkeling Adventure + Cenote Adventure (Combo 2)" },
 ];
+
+const findLink = (title: string, variant: string) =>
+  TOUR_LINKS.find((l) => norm(l.title) === norm(title) && (!l.variant || norm(variant).startsWith(norm(l.variant))));
+
+/** Vehicle name when the tour is sold per vehicle ("wave runner"), else undefined. */
+export const tourUnit = (title: string, variant: string) => findLink(title, variant)?.unit;
+
+/** "2 adultos, 1 niños" or "2 wave runners". */
+export function groupLabel(title: string, variant: string, adults: number, children: number): string {
+  const unit = tourUnit(title, variant);
+  if (unit) return `${adults} ${unit}${adults === 1 ? "" : "s"}`;
+  return `${adults} adultos${children ? `, ${children} niños` : ""}`;
+}
+
+/** Arrival time as HH:MM for tours without pick-up ("1:00 PM" -> "13:00"); null for the rest. */
+export function arrivalTime(title: string, variant: string, time?: string): string | null {
+  if (!findLink(title, variant)?.meetThere) return null;
+  const m = (time || "").trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  if (!m) return null;
+  const h = m[3] ? (Number(m[1]) % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0) : Number(m[1]);
+  return `${String(h).padStart(2, "0")}:${m[2]}`;
+}
 
 const catalogName = (t: any) => norm(t?.nombre || t?.tour || t?.title || t?.name || "");
 const catalogRates = (t: any): any[] => {
@@ -66,8 +94,7 @@ export function resolveTour(
 ): { providerName: string; net: NetInfo | null } | null {
   const title = norm(t.title);
   const variant = norm(t.variant);
-  const link = TOUR_LINKS.find((l) =>
-    norm(l.title) === title && (!l.variant || variant.startsWith(norm(l.variant))));
+  const link = findLink(t.title, t.variant);
   let match = link ? catalog.find((c) => catalogName(c) === norm(link.catalog)) : undefined;
   if (!match) {
     // Rows per ticket type ("Coco Bongo Cancún - Gold Member"): every word of the row is in "tour + option"
@@ -163,7 +190,9 @@ export function tourNotice(o: {
       line("Opción", o.variant),
       line("Fecha", o.date),
       line("Hora", o.time),
-      line("Personas", `${o.adults} adulto(s)${o.children ? `, ${o.children} niño(s)` : ""}`),
+      tourUnit(o.title, o.variant)
+        ? line("Motos", `${o.adults} doble(s), hasta 2 personas cada una`)
+        : line("Personas", `${o.adults} adulto(s)${o.children ? `, ${o.children} niño(s)` : ""}`),
       line("Notas del cliente", o.notes),
       o.net && o.net.net > 0
         ? line("Tarifa neta a reportar", `$${o.net.net.toFixed(2)} ${o.net.currency}`)

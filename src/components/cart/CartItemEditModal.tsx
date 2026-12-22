@@ -64,7 +64,7 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
   const handleSave = () => {
     if (!selectedVariant) return;
     if (adults < 1) {
-      setError("At least 1 adult is required.");
+      setError(tourPricing?.unit ? `At least 1 ${tourPricing.unit.one.toLowerCase()} is required.` : "At least 1 adult is required.");
       return;
     }
     if (!date) {
@@ -187,7 +187,7 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
                 <SelectContent>
                   {tourPricing.variants.map((v) => (
                     <SelectItem key={v.id} value={v.id}>
-                      {v.title} — ${v.adultPrice}/adult
+                      {v.title} — ${v.adultPrice}/{tourPricing.unit ? tourPricing.unit.one.toLowerCase() : "adult"}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -224,7 +224,7 @@ export function CartItemEditModal({ item, open, onClose, onSave }: CartItemEditM
 
           {/* Adults */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-medium">Adults</Label>
+            <Label className="text-xs font-medium">{tourPricing.unit ? `${tourPricing.unit.many} (up to 2 people each)` : "Adults"}</Label>
             <Input
               type="number"
               min={1}
