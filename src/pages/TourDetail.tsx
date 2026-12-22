@@ -1086,11 +1086,8 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "isla-mujeres",
-    image: mediaImg("/property-images/isla-mujeres-hero.webp", 1200),
-    galleryImages: [
-      mediaImg("/property-images/isla-mujeres-hero.webp", 1200),
-      media("/tour-images/snorkeling-reef-hero.jpg"),
-    ],
+    image: "/tour-images/wtd/isla-mujeres-catamaran.webp",
+    galleryImages: ["/tour-images/wtd/isla-mujeres-catamaran.webp", "/tour-images/wtd/isla-mujeres-catamaran-2.webp"],
     ...tourContent[language]["isla-mujeres"],
     rating: 0, // sin reseñas propias: no se muestra calificación
     reviews: 0,
@@ -1099,8 +1096,8 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "holbox-plus-cenote",
-    image: "/tour-images/foto-pendiente.svg",
-    galleryImages: ["/tour-images/foto-pendiente.svg"],
+    image: "/tour-images/wtd/holbox-hamacas.webp",
+    galleryImages: ["/tour-images/wtd/holbox-hamacas.webp", "/tour-images/wtd/holbox-playa-arte.webp"],
     ...tourContent[language]["holbox-plus-cenote"],
     rating: 0,
     reviews: 0,
@@ -1109,8 +1106,8 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "holbox-essentials",
-    image: "/tour-images/foto-pendiente.svg",
-    galleryImages: ["/tour-images/foto-pendiente.svg"],
+    image: "/tour-images/wtd/holbox-playa-arte.webp",
+    galleryImages: ["/tour-images/wtd/holbox-playa-arte.webp", "/tour-images/wtd/holbox-calle-murales.webp", "/tour-images/wtd/holbox-hamacas.webp"],
     ...tourContent[language]["holbox-essentials"],
     rating: 0,
     reviews: 0,
@@ -1119,8 +1116,8 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "tulum-casa-tortuga",
-    image: "/tour-images/foto-pendiente.svg",
-    galleryImages: ["/tour-images/foto-pendiente.svg"],
+    image: "/tour-images/wtd/tulum-ruinas.webp",
+    galleryImages: ["/tour-images/wtd/tulum-ruinas.webp", "/tour-images/wtd/casa-tortuga-cenote.webp", "/tour-images/wtd/casa-tortuga-cenote-abierto.webp"],
     ...tourContent[language]["tulum-casa-tortuga"],
     rating: 0,
     reviews: 0,
@@ -1129,8 +1126,8 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "kaan-luum-cenotes",
-    image: "/tour-images/foto-pendiente.svg",
-    galleryImages: ["/tour-images/foto-pendiente.svg"],
+    image: "/tour-images/wtd/kaan-luum-laguna.webp",
+    galleryImages: ["/tour-images/wtd/kaan-luum-laguna.webp", "/tour-images/wtd/kaan-luum-cenote.webp", "/tour-images/wtd/kaan-luum-hamaca.webp"],
     ...tourContent[language]["kaan-luum-cenotes"],
     rating: 0,
     reviews: 0,
@@ -1139,8 +1136,8 @@ const getTours = (language: "en" | "es"): Array<{
   },
   {
     id: "cirque-du-soleil-joya",
-    image: "/tour-images/foto-pendiente.svg",
-    galleryImages: ["/tour-images/foto-pendiente.svg"],
+    image: "/tour-images/wtd/joya-show.webp",
+    galleryImages: ["/tour-images/wtd/joya-show.webp", "/tour-images/wtd/joya-teatro.webp"],
     ...tourContent[language]["cirque-du-soleil-joya"],
     rating: 0,
     reviews: 0,

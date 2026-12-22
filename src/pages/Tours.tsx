@@ -205,7 +205,7 @@ const whaleSharkCard = {
 // Isla Mujeres catamaran card
 const islaMujeresCard = {
   id: "isla-mujeres",
-  image: mediaImg("/property-images/isla-mujeres-hero.webp", 800),
+  image: "/tour-images/wtd/isla-mujeres-catamaran.webp",
   title: "Isla Mujeres Catamaran, Snorkeling & Beach Club",
   subtitle: "Full day at sea with open bar and buffet lunch",
   duration: "7.5 hours (approx.)",
@@ -220,7 +220,7 @@ const islaMujeresCard = {
 const draftTourCards = [
   {
     id: "holbox-plus-cenote",
-    image: "/tour-images/foto-pendiente.svg",
+    image: "/tour-images/wtd/holbox-hamacas.webp",
     title: "Holbox Plus with Cenote Yalahau",
     subtitle: "Boat day to Holbox, Isla Pasión and Punta Mosquito",
     duration: "12 hours (approx.)",
@@ -232,7 +232,7 @@ const draftTourCards = [
   },
   {
     id: "holbox-essentials",
-    image: "/tour-images/foto-pendiente.svg",
+    image: "/tour-images/wtd/holbox-playa-arte.webp",
     title: "Holbox Essentials Day Trip",
     subtitle: "Ferry and free time on the island",
     duration: "12 hours (approx.)",
@@ -244,7 +244,7 @@ const draftTourCards = [
   },
   {
     id: "tulum-casa-tortuga",
-    image: "/tour-images/foto-pendiente.svg",
+    image: "/tour-images/wtd/tulum-ruinas.webp",
     title: "Tulum Ruins & Casa Tortuga Cenotes",
     subtitle: "Archaeology, four cenotes and lunch",
     duration: "8 hours (approx.)",
@@ -256,7 +256,7 @@ const draftTourCards = [
   },
   {
     id: "kaan-luum-cenotes",
-    image: "/tour-images/foto-pendiente.svg",
+    image: "/tour-images/wtd/kaan-luum-laguna.webp",
     title: "Kaan Luum Lagoon & Cenotes",
     subtitle: "Lagoon swim, two cenotes and a shaman ceremony",
     duration: "10 hours (approx.)",
@@ -268,7 +268,7 @@ const draftTourCards = [
   },
   {
     id: "cirque-du-soleil-joya",
-    image: "/tour-images/foto-pendiente.svg",
+    image: "/tour-images/wtd/joya-show.webp",
     title: "Cirque du Soleil JOYÀ – Show Only",
     subtitle: "An evening at the JOYÀ theater in Riviera Maya",
     duration: "80-minute show",
