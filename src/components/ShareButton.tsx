@@ -71,8 +71,10 @@ export function ShareButton({
           url: shareUrl,
         });
         return;
-      } catch {
-        // user cancelled or error → fall through to dropdown
+      } catch (err) {
+        // Closed the native sheet on purpose: don't open a second menu
+        if ((err as DOMException)?.name === "AbortError") return;
+        // Any other error → fall through to dropdown
       }
     }
     setOpen((v) => !v);

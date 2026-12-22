@@ -2,6 +2,9 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, Users, Lock, CreditCard, Ticket, ShoppingCart } from "lucide-react";
 import { format } from "date-fns";
+import { useLanguage } from "@/components/LanguageToggle";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { getTourWhatsAppMessage, getWhatsAppUrl } from "@/lib/whatsapp";
 
 interface TourBookingSummaryProps {
   tourTitle: string;
@@ -32,6 +35,7 @@ export function TourBookingSummary({
   onAddToCart,
   isLoading = false,
 }: TourBookingSummaryProps) {
+  const { language } = useLanguage();
   const adultTotal = adults * adultPrice;
   const childTotal = children * (childPrice || 0);
   const total = adultTotal + childTotal;
@@ -155,7 +159,7 @@ export function TourBookingSummary({
       {/* Pay Now Button */}
       <Button
         onClick={onPayNow}
-        disabled={!isComplete || isLoading}
+        disabled={isLoading}
         className="w-full mt-4 h-12 text-base font-semibold gap-2"
         size="lg"
       >
@@ -174,11 +178,22 @@ export function TourBookingSummary({
         )}
       </Button>
 
+      {/* Ask on WhatsApp: same contextual message as the floating button */}
+      <Button asChild variant="outline" className="w-full mt-2 h-11 text-sm font-semibold gap-2">
+        <a
+          href={getWhatsAppUrl(language, getTourWhatsAppMessage(language, tourTitle))}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon size={18} className="text-[#25D366]" />
+          {language === "es" ? "Preguntar por WhatsApp" : "Ask on WhatsApp"}
+        </a>
+      </Button>
+
       {/* Add to Cart Button */}
       {onAddToCart && (
         <Button
           onClick={onAddToCart}
-          disabled={!isComplete}
           variant="outline"
           className="w-full mt-2 h-10 text-sm font-semibold gap-2"
         >

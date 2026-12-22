@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -55,10 +55,14 @@ export function TourBookingModule({
   );
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(() => {
     const dateParam = searchParams.get("date");
-    return dateParam ? new Date(dateParam) : undefined;
+    if (!dateParam) return undefined;
+    // Parse as a local date: new Date("yyyy-MM-dd") is UTC and lands on the previous day in Cancún
+    const parsed = new Date(`${dateParam.slice(0, 10)}T00:00:00`);
+    return isNaN(parsed.getTime()) ? undefined : parsed;
   });
   const [selectedTime, setSelectedTime] = useState<string | null>(
-    searchParams.get("time") || null
+    // A single departure time is preselected so guests don't have to tap the only option
+    searchParams.get("time") || (!bokunExperienceId && timeSlots.length === 1 ? timeSlots[0] : null)
   );
   const [adults, setAdults] = useState<number>(() => {
     const adultsParam = searchParams.get("adults");
@@ -72,6 +76,20 @@ export function TourBookingModule({
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [bokunTimeId, setBokunTimeId] = useState<number | null>(null);
   const { addItem } = useCart();
+  const participantsRef = useRef<HTMLDivElement>(null);
+  const dateRef = useRef<HTMLDivElement>(null);
+  const timeRef = useRef<HTMLDivElement>(null);
+  const [highlight, setHighlight] = useState<"date" | "time" | "participants" | null>(null);
+
+  // Take the guest to the first missing step instead of leaving a dead button
+  const goToMissingStep = () => {
+    const step = !selectedDate ? "date" : !selectedTime ? "time" : "participants";
+    const target = { date: dateRef, time: timeRef, participants: participantsRef }[step].current;
+    target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setHighlight(step);
+    window.setTimeout(() => setHighlight(null), 2500);
+  };
+  const ring = (step: typeof highlight) => (highlight === step ? "ring-2 ring-primary" : "");
 
   // Bokun real-time availability
   const useBokun = !!bokunExperienceId;
@@ -115,7 +133,7 @@ export function TourBookingModule({
 
   const handlePayNow = async () => {
     if (!selectedDate || !selectedTime || (adults === 0 && children === 0)) {
-      toast.error("Please complete all selections");
+      goToMissingStep();
       return;
     }
 
@@ -156,7 +174,7 @@ export function TourBookingModule({
 
   const handleAddToCart = () => {
     if (!selectedDate || !selectedTime || (adults === 0 && children === 0)) {
-      toast.error("Please complete all selections before adding to cart");
+      goToMissingStep();
       return;
     }
     addItem({
@@ -222,7 +240,7 @@ export function TourBookingModule({
       )}
 
       {/* Participants */}
-      <Card className="p-4">
+      <Card ref={participantsRef} className={cn("p-4 transition-shadow", ring("participants"))}>
         <h3 className="font-semibold mb-3 text-sm">Participants</h3>
         <div className="divide-y">
           <ParticipantCounter
@@ -249,7 +267,7 @@ export function TourBookingModule({
       </Card>
 
       {/* Date Selection */}
-      <Card className="p-4">
+      <Card ref={dateRef} className={cn("p-4 transition-shadow", ring("date"))}>
         <h3 className="font-semibold mb-3 text-sm">Select Date</h3>
         {seasonNote && (
           <p className="text-xs text-muted-foreground mb-3">{seasonNote}</p>
@@ -291,7 +309,7 @@ export function TourBookingModule({
       </Card>
 
       {/* Time Selection */}
-      <Card className="p-4">
+      <Card ref={timeRef} className={cn("p-4 transition-shadow", ring("time"))}>
         <h3 className="font-semibold mb-3 text-sm flex items-center gap-2">
           <Clock className="w-4 h-4" />
           Select Time

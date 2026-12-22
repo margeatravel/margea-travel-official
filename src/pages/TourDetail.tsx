@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Navigate } from "react-router-dom";
 import { ShareButton } from "@/components/ShareButton";
 import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
@@ -24,6 +24,7 @@ import { getTourPricing } from "@/data/toursPricing";
 import { whaleSharkCover, whaleSharkGallery } from "@/data/whaleSharkImages";
 import { media, mediaImg } from "@/lib/media";
 import { getRatingData } from "@/lib/ratings";
+import { getLegacyRedirect } from "@/lib/legacy-routes";
 
 const translations = {
   en: {
@@ -1082,6 +1083,8 @@ export default function TourDetail() {
   const tourPricing = id ? getTourPricing(id) : undefined;
 
   if (!tour) {
+    const redirect = getLegacyRedirect(`/tours/${id}`);
+    if (redirect) return <Navigate to={redirect} replace />;
     return (
       <div className="min-h-screen bg-background">
         <Navbar language={language} onLanguageChange={setLanguage} forceOpaque />
@@ -1143,7 +1146,7 @@ export default function TourDetail() {
             <div className="space-y-6">
               {/* Image Carousel */}
               {tour.galleryImages && tour.galleryImages.length > 0 ? (
-                <Carousel className="w-full">
+                <Carousel className="w-full" opts={{ loop: true }}>
                   <CarouselContent>
                     {tour.galleryImages.map((image, index) => (
                       <CarouselItem key={index}>

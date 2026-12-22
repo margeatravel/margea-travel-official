@@ -86,6 +86,16 @@
    "permanent": false
   },
   {
+   "source": "/destinations/:path*",
+   "destination": "/stays",
+   "permanent": false
+  },
+  {
+   "source": "/destinos/:path*",
+   "destination": "/stays",
+   "permanent": false
+  },
+  {
    "source": "/blog",
    "destination": "/en/blog",
    "permanent": true

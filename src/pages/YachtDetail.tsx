@@ -249,7 +249,7 @@ export default function YachtDetail() {
       {/* Hero Section with Carousel */}
       <section className="relative h-[60vh] min-h-[500px]">
         {yacht.images && yacht.images.length > 1 ? (
-          <Carousel className="w-full h-full">
+          <Carousel opts={{ loop: true }} className="w-full h-full">
             <CarouselContent>
               {yacht.images.map((image, index) => (
                 <CarouselItem key={index}>
@@ -358,9 +358,14 @@ export default function YachtDetail() {
                   <h2 className="text-2xl font-bold mb-6">{t.pricing}</h2>
                   <div className="space-y-4">
                     {yacht.pricing.map((price, index) => (
-                      <div
+                      <button
+                        type="button"
                         key={index}
-                        className="flex justify-between items-center p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors"
+                        onClick={() => {
+                          setBookingData({ ...bookingData, duration: String(price.hours) });
+                          setIsBookingDialogOpen(true);
+                        }}
+                        className="w-full text-left flex justify-between items-center p-4 rounded-lg bg-muted/50 hover:bg-muted transition-colors"
                       >
                         <div>
                           <div className="font-semibold text-lg">
@@ -377,7 +382,7 @@ export default function YachtDetail() {
                             ${price.price} {yacht.currency}
                           </div>
                         </div>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 </CardContent>

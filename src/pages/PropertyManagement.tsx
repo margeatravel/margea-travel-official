@@ -238,7 +238,8 @@ export default function PropertyManagement() {
                 cta: "View Properties",
               },
             ].map((item, index) => (
-              <Card key={index} className="overflow-hidden group rounded-[10px] bg-white border border-[rgba(29,40,57,0.07)] shadow-[0_2px_12px_rgba(29,40,57,0.06)] transition-all duration-300 ease-out hover:-translate-y-[5px] hover:shadow-[0_16px_48px_rgba(29,40,57,0.13)]">
+              <Link key={index} to={item.link} className="block">
+              <Card className="h-full overflow-hidden group rounded-[10px] bg-white border border-[rgba(29,40,57,0.07)] shadow-[0_2px_12px_rgba(29,40,57,0.06)] transition-all duration-300 ease-out hover:-translate-y-[5px] hover:shadow-[0_16px_48px_rgba(29,40,57,0.13)]">
                 <div className="aspect-video overflow-hidden relative">
                   <img
                     src={item.image}
@@ -259,13 +260,12 @@ export default function PropertyManagement() {
                     <MapPin className="h-4 w-4" />
                     <span>{item.location}</span>
                   </div>
-                  <Link to={item.link}>
-                    <Button variant="outline" size="sm" className="w-full">
-                      {item.cta}
-                    </Button>
-                  </Link>
+                  <Button asChild variant="outline" size="sm" className="w-full">
+                    <span>{item.cta}</span>
+                  </Button>
                 </CardContent>
               </Card>
+              </Link>
             ))}
           </div>
         </div>
