@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@2.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+import { safeInput, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -73,7 +71,7 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const data: PropertyRequestNotification = await req.json();
+    const data: PropertyRequestNotification = safeInput(await req.json());
     console.log("Received property request notification:", data);
 
     // --- Anti-bot verification (Cloudflare Turnstile + honeypot) ---
@@ -122,9 +120,10 @@ const handler = async (req: Request): Promise<Response> => {
     } = data;
 
     // Send email to admin
-    const adminEmailResponse = await resend.emails.send({
-      from: "Margea Property Requests <noreply@margeatravel.com>",
+    const adminEmailResponse = await sendFormEmail({
+      from: "Margea Property Requests",
       to: ["admin@margeatravel.com"],
+      replyTo: contactEmail,
       subject: `New Property Submission - Case #${caseNumber}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -171,8 +170,8 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("Admin email sent:", adminEmailResponse);
 
     // Send confirmation email to client
-    const clientEmailResponse = await resend.emails.send({
-      from: "Margea <noreply@margeatravel.com>",
+    const clientEmailResponse = await sendFormEmail({
+      from: "Margea",
       to: [contactEmail],
       subject: `Property Submission Received - Case #${caseNumber}`,
       html: `

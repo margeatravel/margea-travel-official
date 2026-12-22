@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@4.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+import { crmLine, safeInput, saveClient, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -64,7 +62,7 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { name, email, phone, message, caseNumber, turnstileToken, honeypot }: ContactEmailRequest = await req.json();
+    const { name, email, phone, message, caseNumber, turnstileToken, honeypot }: ContactEmailRequest = safeInput(await req.json());
 
     console.log("Processing contact form submission:", { name, email, caseNumber });
 
@@ -96,10 +94,19 @@ const handler = async (req: Request): Promise<Response> => {
       console.warn("TURNSTILE_SECRET_KEY is not configured — Turnstile verification skipped (transition mode).");
     }
 
+    const savedInCrm = await saveClient({
+      nombre: name,
+      email: email,
+      telefono: phone,
+      origen: "Web - Contacto",
+      notas: `Escribió por el formulario de contacto (${caseNumber}).`,
+    });
+
     // Send HIGH PRIORITY email to admin
-    const adminEmailResponse = await resend.emails.send({
-      from: "Margea Contact <noreply@margeatravel.com>",
+    const adminEmailResponse = await sendFormEmail({
+      from: "Margea Contact",
       to: ["admin@margeatravel.com"],
+      replyTo: email,
       subject: `🔴 NUEVO CONTACTO - ${name} - Case #${caseNumber}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -116,7 +123,7 @@ const handler = async (req: Request): Promise<Response> => {
           <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
           <p style="color: #666; font-size: 12px;"><em>Sent from Margea contact form</em></p>
         </div>
-      `,
+      ` + crmLine(savedInCrm),
       headers: {
         'X-Priority': '1',
         'X-MSMail-Priority': 'High',
@@ -127,8 +134,8 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("Admin email sent successfully:", adminEmailResponse);
 
     // Send confirmation email to user
-    const userEmailResponse = await resend.emails.send({
-      from: "Margea <noreply@margeatravel.com>",
+    const userEmailResponse = await sendFormEmail({
+      from: "Margea",
       to: [email],
       subject: `We received your message - Case #${caseNumber}`,
       html: `
@@ -149,7 +156,7 @@ const handler = async (req: Request): Promise<Response> => {
           <p>Best regards,<br><strong>The Margea Team</strong></p>
           <p style="color: #666; font-size: 14px;">
             Email: <a href="mailto:admin@margeatravel.com" style="color: #0ea5e9;">admin@margeatravel.com</a><br>
-            Phone: <a href="tel:+14696208199" style="color: #0ea5e9;">+1 (469) 620 8199</a><br>
+            Phone: <a href="tel:+529982334867" style="color: #0ea5e9;">+52 998 233 4867</a><br>
             Instagram: <a href="https://www.instagram.com/margeatravel/" style="color: #0ea5e9;">@margeatravel</a>
           </p>
         </div>

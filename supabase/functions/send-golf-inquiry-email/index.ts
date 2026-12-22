@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@4.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+import { crmLine, safeInput, saveClient, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -26,15 +24,25 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const body: GolfInquiryRequest = await req.json();
+    const body: GolfInquiryRequest = safeInput(await req.json());
     const { fullName, email, phone, preferredCourse, preferredTeeTime, numberOfPlayers, message, caseNumber } = body;
 
     console.log("Processing golf inquiry:", { fullName, email, caseNumber, preferredCourse });
 
+    const savedInCrm = await saveClient({
+      nombre: fullName,
+      email: email,
+      telefono: phone,
+      origen: "Web - Golf",
+      personas: numberOfPlayers,
+      notas: `Pidió tee time en ${preferredCourse}: ${preferredTeeTime || "flexible"} (${caseNumber}).`,
+    });
+
     // Admin email
-    await resend.emails.send({
-      from: "Margea Golf <onboarding@resend.dev>",
+    await sendFormEmail({
+      from: "Margea Golf",
       to: ["admin@margeatravel.com"],
+      replyTo: email,
       subject: `🔴 Golf Tee Time Request – ${preferredCourse} – Case #${caseNumber}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -58,7 +66,7 @@ const handler = async (req: Request): Promise<Response> => {
           <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
           <p style="color: #666; font-size: 12px;"><em>Sent from Margea Golf Inquiry Form</em></p>
         </div>
-      `,
+      ` + crmLine(savedInCrm),
       headers: {
         "X-Priority": "1",
         "X-MSMail-Priority": "High",
@@ -67,8 +75,8 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     // Client confirmation
-    await resend.emails.send({
-      from: "Margea <onboarding@resend.dev>",
+    await sendFormEmail({
+      from: "Margea",
       to: [email],
       subject: `Golf Inquiry Received – Case #${caseNumber}`,
       html: `

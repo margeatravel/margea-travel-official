@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@4.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY") as string);
+import { crmLine, safeInput, saveClient, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -34,7 +32,7 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const packageRequest: CustomPackageRequest = await req.json();
+    const packageRequest: CustomPackageRequest = safeInput(await req.json());
 
     // Format interests
     const selectedInterests = Object.entries(packageRequest.interests)
@@ -51,10 +49,22 @@ const handler = async (req: Request): Promise<Response> => {
       })
       .join(", ");
 
+    const savedInCrm = await saveClient({
+      nombre: packageRequest.name,
+      email: packageRequest.email,
+      telefono: packageRequest.phone,
+      origen: "Web - Paquete a la medida",
+      check_in: packageRequest.check_in,
+      check_out: packageRequest.check_out,
+      personas: packageRequest.guests,
+      notas: `Pidió paquete a la medida: ${selectedInterests || "sin intereses marcados"} (${packageRequest.confirmation_number}).`,
+    });
+
     // Send HIGH PRIORITY email to admin
-    const adminEmailResponse = await resend.emails.send({
-      from: "Margea Custom Packages <onboarding@resend.dev>",
+    const adminEmailResponse = await sendFormEmail({
+      from: "Margea Custom Packages",
       to: ["admin@margeatravel.com"],
+      replyTo: packageRequest.email,
       subject: `🔴 NUEVA SOLICITUD DE PAQUETE - ${packageRequest.name}`,
       html: `
         <h1>Nueva Solicitud de Paquete Personalizado</h1>
@@ -81,7 +91,7 @@ const handler = async (req: Request): Promise<Response> => {
         <p><strong>Número de Confirmación:</strong> ${packageRequest.confirmation_number}</p>
         <hr>
         <p><em>Enviado desde el formulario de paquetes personalizados de Margea</em></p>
-      `,
+      ` + crmLine(savedInCrm),
       headers: {
         'X-Priority': '1',
         'X-MSMail-Priority': 'High',
@@ -92,8 +102,8 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("Admin email sent successfully:", adminEmailResponse);
 
     // Send confirmation email to customer with complete details
-    const customerEmailResponse = await resend.emails.send({
-      from: "Margea <onboarding@resend.dev>",
+    const customerEmailResponse = await sendFormEmail({
+      from: "Margea",
       to: [packageRequest.email],
       subject: "✅ Confirmación - Solicitud de Paquete Personalizado Margea",
       html: `

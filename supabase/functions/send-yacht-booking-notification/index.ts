@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@4.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY") as string);
+import { crmLine, safeInput, saveClient, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -28,12 +26,22 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const booking: YachtBookingRequest = await req.json();
+    const booking: YachtBookingRequest = safeInput(await req.json());
+
+    const savedInCrm = await saveClient({
+      nombre: booking.guest_name,
+      email: booking.guest_email,
+      telefono: booking.guest_phone,
+      origen: "Web - Yates",
+      personas: booking.guests,
+      notas: `Pidió yate ${booking.yacht_name}${booking.requested_date ? ` para el ${booking.requested_date}` : ""} (${booking.confirmation_number}).`,
+    });
 
     // Send HIGH PRIORITY email to admin
-    const adminEmailResponse = await resend.emails.send({
-      from: "Margea Yacht Bookings <onboarding@resend.dev>",
+    const adminEmailResponse = await sendFormEmail({
+      from: "Margea Yacht Bookings",
       to: ["admin@margeatravel.com"],
+      replyTo: booking.guest_email,
       subject: `🔴 NUEVA RESERVA DE YATE - ${booking.yacht_name}`,
       html: `
         <h1>Nueva Solicitud de Reserva de Yate</h1>
@@ -55,7 +63,7 @@ const handler = async (req: Request): Promise<Response> => {
         <p><strong>Número de Confirmación:</strong> ${booking.confirmation_number}</p>
         <hr>
         <p><em>Enviado desde el formulario de reservas de yates de Margea</em></p>
-      `,
+      ` + crmLine(savedInCrm),
       headers: {
         'X-Priority': '1',
         'X-MSMail-Priority': 'High',
@@ -66,8 +74,8 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("Admin email sent successfully:", adminEmailResponse);
 
     // Send confirmation email to guest with complete details
-    const guestEmailResponse = await resend.emails.send({
-      from: "Margea <onboarding@resend.dev>",
+    const guestEmailResponse = await sendFormEmail({
+      from: "Margea",
       to: [booking.guest_email],
       subject: `✅ Confirmación de Reserva - Yate ${booking.yacht_name}`,
       html: `
@@ -142,8 +150,8 @@ const handler = async (req: Request): Promise<Response> => {
               <h3 style="color: #333; margin-top: 0; font-size: 18px;">📞 Información de Contacto</h3>
               <p style="color: #666; margin: 5px 0; line-height: 1.8;">
                 <strong>Email:</strong> admin@margeatravel.com<br>
-                <strong>Teléfono:</strong> +1 (469) 620 8199<br>
-                <strong>WhatsApp:</strong> +1 (469) 620 8199
+                <strong>Teléfono:</strong> +52 998 233 4867<br>
+                <strong>WhatsApp:</strong> +52 998 233 4867
               </p>
               <p style="color: #666; font-size: 14px; margin-top: 15px;">
                 Para cualquier pregunta o cambio, contacta a nuestro equipo usando tu número de referencia: <strong>${booking.confirmation_number}</strong>

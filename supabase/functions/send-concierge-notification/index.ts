@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@2.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+import { crmLine, safeInput, saveClient, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -95,7 +93,7 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const data: ConciergeNotification = await req.json();
+    const data: ConciergeNotification = safeInput(await req.json());
     console.log("Received concierge notification:", data);
 
     const {
@@ -118,10 +116,20 @@ const handler = async (req: Request): Promise<Response> => {
     const serviceIcon = getServiceIcon(serviceType);
     const subjectEmoji = getSubjectEmoji(serviceType);
 
+    const savedInCrm = await saveClient({
+      nombre: contactName,
+      email: contactEmail,
+      telefono: contactPhone,
+      origen: "Web - Concierge",
+      personas: guests,
+      notas: `Pidió ${serviceType}${preferredDate ? ` para el ${preferredDate}` : ""} (${caseNumber}).`,
+    });
+
     // Send email to admin
-    const adminEmailResponse = await resend.emails.send({
-      from: "Margea Concierge <onboarding@resend.dev>",
+    const adminEmailResponse = await sendFormEmail({
+      from: "Margea Concierge",
       to: ["admin@margeatravel.com"],
+      replyTo: contactEmail,
       subject: `${subjectEmoji} Concierge Request — ${serviceType} — Case #${caseNumber}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -156,7 +164,7 @@ const handler = async (req: Request): Promise<Response> => {
           <hr style="margin: 32px 0; border: none; border-top: 1px solid #ddd;">
           <p style="color: #666; font-size: 12px;">This email was sent from the Margea concierge service form.</p>
         </div>
-      `,
+      ` + crmLine(savedInCrm),
     });
 
     console.log("Admin email sent:", adminEmailResponse);
@@ -166,8 +174,8 @@ const handler = async (req: Request): Promise<Response> => {
     const clientFormattedEndDate = endDate ? formatDate(endDate) : null;
 
     // Send confirmation email to client
-    const clientEmailResponse = await resend.emails.send({
-      from: "Margea <onboarding@resend.dev>",
+    const clientEmailResponse = await sendFormEmail({
+      from: "Margea",
       to: [contactEmail],
       subject: `Concierge Request Received - Case #${caseNumber}`,
       html: `

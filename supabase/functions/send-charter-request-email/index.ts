@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@4.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+import { crmLine, safeInput, saveClient, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -19,14 +17,24 @@ serve(async (req) => {
       fullName, email, phone, aircraft, origin, destination,
       departureDate, returnDate, passengers, flightType, notes, caseNumber,
       requiresRepositioning, aircraftBase
-    } = await req.json();
+    } = safeInput(await req.json());
 
     const repoFlag = requiresRepositioning;
 
+    const savedInCrm = await saveClient({
+      nombre: fullName,
+      email: email,
+      telefono: phone,
+      origen: "Web - Vuelos",
+      personas: passengers,
+      notas: `Pidió vuelo ${origin} a ${destination}, salida ${departureDate} (${caseNumber}).`,
+    });
+
     // Admin email
-    await resend.emails.send({
-      from: "Margea Aviation <onboarding@resend.dev>",
+    await sendFormEmail({
+      from: "Margea Aviation",
       to: ["admin@margeatravel.com"],
+      replyTo: email,
       subject: `🔴 Private Charter Request – ${aircraft} – Case #${caseNumber}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -57,7 +65,7 @@ serve(async (req) => {
             <a href="https://wa.me/529982334867" style="display: inline-block; background: #25D366; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">📱 WhatsApp Follow-up</a>
           </div>
         </div>
-      `,
+      ` + crmLine(savedInCrm),
       headers: {
         "X-Priority": "1",
         "X-MSMail-Priority": "High",
@@ -66,8 +74,8 @@ serve(async (req) => {
     });
 
     // Client confirmation
-    await resend.emails.send({
-      from: "Margea Aviation <onboarding@resend.dev>",
+    await sendFormEmail({
+      from: "Margea Aviation",
       to: [email],
       subject: `Private Charter Request Received – Case #${caseNumber}`,
       html: `

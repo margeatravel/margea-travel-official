@@ -1,7 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "https://esm.sh/resend@2.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+import { safeInput, sendFormEmail } from "../_shared/webForms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -15,16 +13,17 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const data = await req.json();
+    const data = safeInput(await req.json());
     console.log("Received owner contact form:", data);
 
     const { fullName, email, phone, location, propertyType, bedrooms, renting, notes } = data;
 
     const rentingLabel = renting === "yes" ? "Yes" : "No";
 
-    const adminEmailResponse = await resend.emails.send({
-      from: "Margea Properties <onboarding@resend.dev>",
+    const adminEmailResponse = await sendFormEmail({
+      from: "Margea Properties",
       to: ["admin@margeatravel.com"],
+      replyTo: email,
       subject: `🟢 Nueva consulta de propietario — ${fullName}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
