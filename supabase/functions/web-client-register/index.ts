@@ -28,6 +28,9 @@ const json = (body: unknown, status = 200) =>
   });
 
 const text = (value: unknown, max = 200) => String(value ?? "").trim().slice(0, max);
+// Bot sign-ups use one long word with random capitals ("bPYiGuNHipNltKXecJm").
+const isGibberish = (name: string) =>
+  name.split(/\s+/).some((word) => word.length >= 14 && (word.match(/[a-z][A-Z]/g) || []).length >= 4);
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 async function fromPayment(sessionId: string) {
@@ -66,6 +69,8 @@ Deno.serve(async (req: Request) => {
     const nombre = text(data?.nombre);
     const email = text(data?.email, 254);
     if (!form || !nombre || !isEmail(email)) return json({ error: "Invalid data" }, 400);
+
+    if (isGibberish(nombre)) return json({ success: false, skipped: true });
 
     const detalle = text(data.detalle);
     const saved = await saveClient({
