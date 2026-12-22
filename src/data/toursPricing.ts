@@ -74,6 +74,7 @@ export const toursPricing: TourPricing[] = [
       { id: "standard", title: "Standard", adultPrice: 89, childPrice: 69 },
       { id: "premium", title: "Premium Ride (Dock fee included)", adultPrice: 109, childPrice: 85 },
     ],
+    bokunExperienceId: "1076735",
     timeSlots: ["10:00 AM"], // tour de 7.5 h: sin salida por la tarde
   },
   {
@@ -201,6 +202,7 @@ export const toursPricing: TourPricing[] = [
     title: "Holbox Plus with Cenote Yalahau",
     currency: "USD",
     variants: [{ id: "standard", title: "Standard", adultPrice: 147, childPrice: null }],
+    bokunExperienceId: "1067887",
     timeSlots: [],
   },
   {
@@ -208,6 +210,7 @@ export const toursPricing: TourPricing[] = [
     title: "Holbox Essentials Day Trip",
     currency: "USD",
     variants: [{ id: "standard", title: "Standard", adultPrice: 110, childPrice: null }],
+    bokunExperienceId: "1042784",
     timeSlots: [],
   },
   {
@@ -215,6 +218,7 @@ export const toursPricing: TourPricing[] = [
     title: "Tulum Ruins & Casa Tortuga Cenotes",
     currency: "USD",
     variants: [{ id: "standard", title: "Standard", adultPrice: 126, childPrice: null }],
+    bokunExperienceId: "1107394",
     timeSlots: [],
   },
   {
@@ -222,6 +226,7 @@ export const toursPricing: TourPricing[] = [
     title: "Kaan Luum Lagoon & Cenotes",
     currency: "USD",
     variants: [{ id: "standard", title: "Standard", adultPrice: 130, childPrice: null }],
+    bokunExperienceId: "876336",
     timeSlots: [],
   },
   {
@@ -229,6 +234,7 @@ export const toursPricing: TourPricing[] = [
     title: "Cirque du Soleil JOYÀ – Show Only",
     currency: "USD",
     variants: [{ id: "standard", title: "Standard", adultPrice: 119, childPrice: null }],
+    bokunExperienceId: "994901",
     timeSlots: [],
   },
   // Packages

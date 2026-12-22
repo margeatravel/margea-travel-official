@@ -36,7 +36,11 @@ export function BokunAvailabilityDisplay({
   }
 
   if (slots.length === 0) {
-    return null;
+    return (
+      <p className="text-sm text-muted-foreground py-3">
+        No departures on this date. Please try another day.
+      </p>
+    );
   }
 
   return (
