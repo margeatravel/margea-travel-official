@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { format } from "date-fns";
 import { CalendarIcon, Loader2, Plus, Minus, AlertCircle, Plane } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { AIRLINES } from "@/data/airlines";
@@ -285,6 +286,11 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
 
     try {
       const finalAirline = airline === "Other" ? airlineOther : airline;
+
+      registerClient("transport", {
+        nombre: fullName, email, telefono: whatsappE164, personas: parseInt(passengers),
+        detalle: `${pickupPlace?.formattedAddress || ""} → ${dropoffPlace?.formattedAddress || ""}${date ? `, ${format(date, "yyyy-MM-dd")}` : ""}`,
+      });
 
       const { data, error } = await supabase.functions.invoke("create-custom-route-checkout", {
         body: {

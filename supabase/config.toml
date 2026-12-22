@@ -65,3 +65,6 @@ verify_jwt = false
 
 [functions.create-detour-checkout]
 verify_jwt = false
+
+[functions.web-client-register]
+verify_jwt = false

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { useNavigate, Link } from "react-router-dom";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -136,6 +137,12 @@ export default function CheckoutSummary() {
 
     try {
       // Save order draft
+      registerClient("cart", {
+        nombre: form.fullName, email: form.email, telefono: form.phone, propiedad: form.lodging,
+        check_in: form.checkin, check_out: form.checkout,
+        detalle: items.map((i) => i.tourTitle).join(", "),
+      });
+
       const { data: draft, error: draftError } = await supabase
         .from("order_drafts")
         .insert({

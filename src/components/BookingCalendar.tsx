@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { differenceInDays, eachDayOfInterval, format } from "date-fns";
@@ -295,6 +296,13 @@ export function BookingCalendar({
         .select("title")
         .eq("id", propertyId)
         .single();
+
+      registerClient("stay", {
+        nombre: guestName, email: guestEmail, telefono: guestPhone,
+        propiedad: propertyData?.title,
+        check_in: format(dateRange.from, "yyyy-MM-dd"), check_out: format(dateRange.to, "yyyy-MM-dd"),
+        personas: totalGuests,
+      });
 
       const { data, error } = await supabase.functions.invoke(
         "create-booking-checkout",

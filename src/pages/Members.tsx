@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -85,6 +86,11 @@ export default function Members() {
       }
       return;
     }
+
+    registerClient("member", {
+      nombre: `${data.first_name} ${data.last_name}`, email: data.email, telefono: data.phone,
+      detalle: data.country,
+    });
 
     // 2) Create the auth account so they can sign in
     const { error: authError } = await supabase.auth.signUp({

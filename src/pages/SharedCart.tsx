@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -81,6 +82,12 @@ export default function SharedCart() {
     if (!isValid || items.length === 0 || !id) return;
     setIsLoading(true);
     try {
+      registerClient("cart", {
+        nombre: form.fullName, email: form.email, telefono: form.phone, propiedad: form.lodging,
+        check_in: form.checkin, check_out: form.checkout,
+        detalle: items.map((i) => i.tourTitle).join(", "),
+      });
+
       const { data: draft, error: draftError } = await supabase
         .from("order_drafts")
         .insert({

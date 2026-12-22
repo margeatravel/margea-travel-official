@@ -64,6 +64,7 @@ export interface FormClient {
   check_in?: string | null;
   check_out?: string | null;
   personas?: number | string | null;
+  propiedad?: string | null;
 }
 
 /** Existing clients (same email) only get their empty fields filled. Never throws. */
@@ -86,6 +87,7 @@ export async function saveClient(c: FormClient): Promise<boolean> {
         telefono: c.telefono || "",
         origen: c.origen,
         notas: (c.notas || "").slice(0, 500),
+        propiedad: c.propiedad || "",
         check_in: checkIn,
         check_out: checkOut,
         personas: Number.isInteger(people) && people > 0 ? people : "",

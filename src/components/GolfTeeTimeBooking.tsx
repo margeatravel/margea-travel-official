@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { GolfCourse, GolfPricing } from "@/data/golf-courses-data";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
@@ -47,6 +48,11 @@ export function GolfTeeTimeBooking({ course }: GolfTeeTimeBookingProps) {
 
     setLoading(true);
     try {
+      registerClient("golf", {
+        nombre: name, email, telefono: phone, personas: numPlayers,
+        detalle: `${course.name}, ${format(date, "yyyy-MM-dd")} ${time}`,
+      });
+
       const { data, error } = await supabase.functions.invoke("create-golf-checkout", {
         body: {
           courseId: course.id,

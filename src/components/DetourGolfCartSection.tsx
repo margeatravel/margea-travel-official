@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ShieldCheck, Clock, Users, Zap, MapPin, MessageCircle, CreditCard, Minus, Plus, CheckCircle2, Loader2 } from "lucide-react";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -207,6 +208,8 @@ export function DetourGolfCartSection({ language }: { language: Language }) {
     }
     setLoading(true);
     try {
+      registerClient("golf-cart", { nombre: name, email, telefono: phone, detalle: date });
+
       const { data, error } = await supabase.functions.invoke("create-detour-checkout", {
         body: {
           mode, date, days: rentalDays, season,

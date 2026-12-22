@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { differenceInDays, eachDayOfInterval, format } from "date-fns";
@@ -234,6 +235,11 @@ export function CarBookingCalendar({ car, language }: CarBookingCalendarProps) {
 
     setLoading(true);
     try {
+      registerClient("car", {
+        nombre: driverName, email: driverEmail, telefono: driverPhone,
+        detalle: `${car.slug}, ${format(dateRange.from, "yyyy-MM-dd")} a ${format(dateRange.to, "yyyy-MM-dd")}`,
+      });
+
       const { data, error } = await supabase.functions.invoke(
         "create-yaab-car-checkout",
         {

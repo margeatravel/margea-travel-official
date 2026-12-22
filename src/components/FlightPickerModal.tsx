@@ -11,6 +11,7 @@ import { CalendarIcon, Loader2, MessageCircle, CreditCard, AlertCircle } from "l
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { flights, scenicFlights, getDepositRule, type FlightProduct } from "@/data/flights-data";
@@ -307,6 +308,11 @@ export function FlightPickerModal({
     setIsSubmitting(true);
 
     try {
+      registerClient("flight", {
+        nombre: `${firstName} ${lastName}`, email, telefono: phoneE164, personas: passengers,
+        detalle: `${route}, ${format(date, 'yyyy-MM-dd')}`,
+      });
+
       const { data, error } = await supabase.functions.invoke('create-flight-checkout', {
         body: {
           // Flight details

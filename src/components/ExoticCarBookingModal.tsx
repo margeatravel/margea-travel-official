@@ -12,6 +12,7 @@ import { CalendarIcon, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { ExoticCar, exoticCars, experienceOptions, suvDurationOptions } from "@/data/exotic-cars-data";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
@@ -206,6 +207,11 @@ export function ExoticCarBookingModal({
     try {
       const experienceId = selectedCar.category === 'exotic' ? selectedExperienceId : selectedSuvDurationId;
       
+      registerClient("car", {
+        nombre: driverName, email, telefono: phone,
+        detalle: `${selectedCar.name}, ${format(date!, "yyyy-MM-dd")}`,
+      });
+
       const { data, error } = await supabase.functions.invoke("create-car-rental-checkout", {
         body: {
           car_id: selectedCar.id,

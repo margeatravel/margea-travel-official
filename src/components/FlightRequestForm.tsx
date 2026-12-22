@@ -12,6 +12,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
+import { registerClient } from "@/lib/register-client";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { getRouteNames } from "@/data/flights-data";
@@ -172,6 +173,11 @@ export function FlightRequestForm({ open, onOpenChange, selectedFlight, language
     setIsSubmitting(true);
 
     try {
+      registerClient("flight", {
+        nombre: `${firstName} ${lastName}`, email, telefono: phoneE164, personas: parseInt(passengers),
+        detalle: `${selectedFlight.route_name}, ${format(desiredDate, 'yyyy-MM-dd')}`,
+      });
+
       const { data, error } = await supabase.functions.invoke('create-flight-checkout', {
         body: {
           // Flight details
