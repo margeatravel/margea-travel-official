@@ -226,7 +226,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
 
     // The WhatsApp bot reads this formula from the published page: keep its shape
     const formulaPerLeg = Math.max(Math.round(BASE_FEE + distanceFee), MIN_FARE);
-    // Long trips have their own minimum (Jet Set public price), same as the server
+    // Long trips have their own minimum, same as the server
     const perLeg = Math.max(
       formulaPerLeg,
       longTransferMinimum(pickupPlace?.formattedAddress || "", dropoffPlace?.formattedAddress || "", distanceKm),
