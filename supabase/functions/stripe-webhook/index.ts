@@ -11,6 +11,10 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import {
+  ccFor, findProvider, norm, otherSale, resolveTour, tourNotice, transportNotice, whatsappLink,
+  type NetInfo, type Notice, type Provider,
+} from "../_shared/providers.ts";
 
 const FROM = Deno.env.get("EMAIL_FROM") || "Margea Travel <reservas@margeatravel.com>";
 const INTERNAL_TO = Deno.env.get("EMAIL_INTERNAL_TO") || "admin@margeatravel.com";
@@ -44,13 +48,16 @@ interface Service {
 const money = (n: number, c: string) =>
   `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${c}`;
 
-async function sendEmail(to: string, subject: string, text: string): Promise<boolean> {
+async function sendEmail(
+  to: string, subject: string, text: string,
+  extra: { cc?: string[]; bcc?: string[]; reply_to?: string } = {},
+): Promise<boolean> {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key || !to) return false;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [to], subject, text }),
+    body: JSON.stringify({ from: FROM, to: [to], subject, text, ...extra }),
   });
   if (!r.ok) console.error("[webhook] Resend error", r.status, await r.text());
   return r.ok;
@@ -138,93 +145,41 @@ function servicesFromSession(s: Stripe.Checkout.Session): Service[] {
   return [];
 }
 
-const norm = (t: string) =>
-  t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-
-const catalogName = (t: any) => norm(t.nombre || t.tour || t.title || t.name || "");
-const catalogRates = (t: any): any[] => {
-  const r = t.tarifas_netas ?? t.net_rates;
-  return Array.isArray(r) ? r : [];
-};
-
-// Catalog rows can be one per ticket type (e.g. "Coco Bongo Cancún - Gold Member").
-// Prefer the longest catalog name whose words all appear in "tour + variant"
-// and that has net rates; otherwise fall back to the tour-title match.
-function findCatalogMatch(tours: any[], tourTitle: string, variantTitle: string): any {
-  const title = norm(tourTitle);
-  const words = new Set(norm(`${tourTitle} ${variantTitle}`).split(" ").filter(Boolean));
-  const byWords = tours
-    .filter((t) => {
-      const name = catalogName(t);
-      return name && catalogRates(t).length > 0 &&
-        name.split(" ").every((w: string) => words.has(w));
-    })
-    .sort((a, b) => catalogName(b).length - catalogName(a).length)[0];
-  if (byWords) return byWords;
-  return tours.find((t: any) =>
-    catalogName(t) === title || catalogName(t).includes(title) || title.includes(catalogName(t))
-  );
-}
-
-const WEEKDAYS_ES = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
-
-// Net rates can be per day of the week (variant "Lunes", "Miércoles (Ladies Night)"…).
-function pickRate(rates: any[], date?: string): any {
-  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    const day = WEEKDAYS_ES[new Date(`${date}T12:00:00Z`).getUTCDay()];
-    const byDay = rates.find((r) => norm(r.variant || "").startsWith(day));
-    if (byDay) return byDay;
-  }
-  return rates[0];
-}
-
-interface NetInfo { catalogId?: string; net: number; currency: string; providerFx?: number }
-
-// Returns the net cost found in the catalog (also when the provider email can't be sent),
-// so the CRM sale gets its cost of sale.
-async function providerEmailFor(svc: Service, clientName: string, clientPhone: string, alerts: string[]): Promise<NetInfo | null> {
+async function loadCatalog(): Promise<any[]> {
   const catalog = await crm("agent-catalog");
-  const tours = catalog?.tours || catalog?.data || catalog || [];
-  const match = findCatalogMatch(Array.isArray(tours) ? tours : [], svc.tourTitle || "", svc.variantTitle || "");
-  if (!match) { alerts.push(`Sin tarifa neta en catálogo para: ${svc.tourTitle}`); return null; }
-  const rates = catalogRates(match);
-  const rate = pickRate(rates, svc.date);
-  if (!rate) { alerts.push(`Catálogo sin tarifa neta para: ${svc.tourTitle}`); return { catalogId: match.id, net: 0, currency: "USD" }; }
-  const net = (svc.adults || 0) * Number(rate.adult || 0) +
-    (svc.children || 0) * Number(rate.child || rate.adult || 0);
-  const netCurrency = String(rate.currency || rate.moneda || match.moneda || "USD").toUpperCase().includes("MXN") ? "MXN" : "USD";
-  const info: NetInfo = { catalogId: match.id, net, currency: netCurrency,
-    providerFx: Number(rate.tipo_cambio) > 0 ? Number(rate.tipo_cambio) : undefined };
-  const providerName = match.proveedor || match.provider || "";
-  const providers = await crm("agent-providers");
-  const list = providers?.providers || providers?.data || providers || [];
-  const provider = (Array.isArray(list) ? list : []).find((p: any) =>
-    norm(p.name || "") === norm(providerName));
-  if (!provider?.email) { alerts.push(`Proveedor sin email: ${providerName || svc.tourTitle}`); return info; }
-  const subject = `Nueva reserva pagada — ${svc.tourTitle} — ${svc.date || ""} — ${clientName}`;
-  const text = [
-    `Hola ${providerName},`,
-    ``,
-    `Les confirmamos una nueva reserva ya pagada:`,
-    ``,
-    `• Actividad: ${svc.tourTitle}`,
-    svc.variantTitle ? `• Tipo de boleto / opción: ${svc.variantTitle}` : null,
-    `• Fecha: ${svc.date || ""}`,
-    `• Hora: ${svc.time || ""}`,
-    `• Personas: ${svc.people || ""}`,
-    `• Cliente: ${clientName}`,
-    clientPhone ? `• Teléfono del cliente: ${clientPhone}` : null,
-    `• Precio a reportar: ${money(net, netCurrency)}`,
-    ``,
-    `Por favor confirmen la reserva respondiendo a este correo.`,
-    ``,
-    `Gracias,`,
-    `Margea Travel`,
-    `reservas@margeatravel.com`,
-  ].filter((l) => l !== null).join("\n");
-  const sent = await sendEmail(provider.email, subject, text);
-  if (!sent) alerts.push(`No se pudo enviar el email a ${providerName} (${provider.email})`);
-  return info;
+  const tours = catalog?.tours || catalog?.data || catalog;
+  return Array.isArray(tours) ? tours : [];
+}
+
+async function loadProviders(): Promise<Provider[]> {
+  const data = await crm("agent-providers");
+  const list = data?.providers || data?.data || data;
+  return Array.isArray(list) ? list : [];
+}
+
+// Emails each provider (hidden copy to Margea, replies go to Margea). When there is no
+// provider or no email, Margea gets the message ready to forward instead.
+async function notifyProviders(notices: Notice[]): Promise<void> {
+  if (!notices.length) return;
+  const providers = await loadProviders();
+  for (const n of notices) {
+    const provider = findProvider(providers, n.providerName);
+    const sent = !!provider?.email && await sendEmail(provider.email, n.subject, n.text, {
+      ...(ccFor(provider.email).length ? { cc: ccFor(provider.email) } : {}),
+      bcc: [INTERNAL_TO],
+      reply_to: INTERNAL_TO,
+    });
+    if (sent) continue;
+    const why = !provider
+      ? `${n.providerName ? `"${n.providerName}"` : "El proveedor de este servicio"} no está en CRM > Proveedores. Agrégalo con su email y la próxima vez se le avisa solo.`
+      : !provider.email
+        ? `${provider.name} no tiene email en CRM > Proveedores.`
+        : `No se pudo enviar el email a ${provider.name} (${provider.email}).`;
+    const wa = whatsappLink(provider?.whatsapp, n.text);
+    await sendEmail(INTERNAL_TO, `⚠️ Avísale tú al proveedor — ${n.subject}`,
+      [why, ``, ...(wa ? [`Mandárselo por WhatsApp con un toque:`, wa, ``] : []),
+       `Mensaje para el proveedor:`, `----------`, n.text].join("\n"));
+  }
 }
 
 async function usdToMxn(): Promise<number> {
@@ -277,6 +232,19 @@ serve(async (req: Request) => {
   const services = servicesFromSession(session);
   const alerts: string[] = [];
 
+  const other = services.length === 0 ? otherSale(m) : null;
+  if (other) {
+    // Cars, golf, flights: their own pages email the client. The CRM sale is entered by hand
+    // because only part of the price may have been charged online.
+    await sendEmail(INTERNAL_TO, `💰 Venta pagada web — ${other.label} — ${other.client} — ${money(total, currency)}`,
+      [`Pago recibido en margeatravel.com: ${money(total, currency)}`, ``,
+       `Cliente: ${other.client}`, `Teléfono: ${other.phone || "no lo dejó"}`, `Email: ${other.email || "no lo dejó"}`, ``,
+       `Falta registrar la venta en el CRM. Sesión de Stripe: ${session.id}`, ``,
+       `Mensaje para el proveedor:`, `----------`, other.notice.text].join("\n"));
+    await notifyProviders([other.notice]);
+    return new Response(JSON.stringify({ ok: true, other: other.label }), { status: 200 });
+  }
+
   if (services.length === 0) {
     await sendEmail(INTERNAL_TO, `⚠️ Pago web sin procesar — ${money(total, currency)}`,
       `Pago confirmado en la página sin datos de servicio. Sesión ${session.id}, cliente ${clientName} ${clientEmail}. Revisar en Stripe.`);
@@ -301,17 +269,31 @@ serve(async (req: Request) => {
        ? [``, `Falta número de vuelo en un traslado: si va o viene del aeropuerto, pedírselo al cliente.`] : []),
     ].join("\n"));
 
+  // Provider notices and net cost of each service
   const nets: (NetInfo | null)[] = [];
+  const notices: Notice[] = [];
+  const catalog = services.some((s) => s.kind === "Tour") ? await loadCatalog() : [];
   for (const svc of services) {
-    nets.push(svc.kind === "Tour" ? await providerEmailFor(svc, clientName, clientPhone, alerts) : null);
-    if (svc.kind === "Transporte") {
-      alerts.push(`Transporte Jet Set sin tarifa neta conectada: ${svc.description} ${svc.date || ""}`);
-    }
+    if (svc.kind !== "Tour") { nets.push(null); continue; }
+    const tour = {
+      title: svc.tourTitle || "", variant: svc.variantTitle || "", date: svc.date,
+      adults: svc.adults || 0, children: svc.children || 0,
+    };
+    const found = resolveTour(catalog, tour);
+    nets.push(found?.net ?? null);
+    if (!found) alerts.push(`Tour sin proveedor en el catálogo: ${tour.title} (${tour.variant})`);
+    else if (!(found.net && found.net.net > 0)) alerts.push(`Falta tarifa neta en el catálogo: ${tour.title} (${tour.variant})`);
+    notices.push(tourNotice({
+      ...tour, providerName: found?.providerName || "", time: svc.time,
+      client: clientName, phone: clientPhone, notes: m.notes, net: found?.net ?? null,
+    }));
   }
-  if (alerts.length) {
-    await sendEmail(INTERNAL_TO, `⚠️ Falta email a proveedor — venta web ${clientName}`,
-      alerts.join("\n"));
+  if (services.some((s) => s.kind === "Transporte")) {
+    notices.push(transportNotice(m as Record<string, string>, clientName, clientPhone));
+    alerts.push("Falta el costo de Jet Set");
   }
+  // A failed notice must not stop the sale from reaching the CRM
+  await notifyProviders(notices).catch((e) => console.error("[webhook] notices", e));
 
   // CRM sale in Margea Operaciones (agent-create-sale). Income = amount paid;
   // cost = catalog net rates. A provider with its own exchange rate (net_rates[].tipo_cambio,
