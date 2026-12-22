@@ -99,11 +99,13 @@ export default function TourBookingSuccess() {
     const day = i.date.replace(/-/g, "");
     if (!time || !/^\d{8}$/.test(day)) return null;
     const pricing = pricingFor(i.title);
+    // Puerto Maya: 1 h wave runner, 3 h jungle tour. Other tours vary, so only the start is marked
+    const hours = pricing?.meetingPoint && !pricing.unit ? 3 : 1;
     const at = (h: number) => `${day}T${String(Math.min(h, 23)).padStart(2, "0")}${String(time[1]).padStart(2, "0")}00`;
     const params = new URLSearchParams({
       action: "TEMPLATE",
       text: `${i.title}${i.variant && i.variant !== "Standard" ? ` - ${i.variant}` : ""}`,
-      dates: `${at(time[0])}/${at(time[0] + (pricing?.unit ? 1 : 3))}`,
+      dates: `${at(time[0])}/${at(time[0] + hours)}`,
       ctz: "America/Cancun",
       details: `Margea Travel · #${reference} · ${groupLabel(i)}`,
       ...(pricing?.meetingPoint ? { location: pricing.meetingPoint } : {}),
@@ -114,8 +116,8 @@ export default function TourBookingSuccess() {
   if (isLoading) {
     return (
       <div className="min-h-screen flex flex-col">
-        <Navbar language={language} onLanguageChange={setLanguage} />
-        <main className="flex-1 flex items-center justify-center">
+        <Navbar language={language} onLanguageChange={setLanguage} forceOpaque />
+        <main className="flex-1 min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
             <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-primary" />
             <p className="text-muted-foreground">{es ? "Cargando tu reserva..." : "Loading your booking details..."}</p>
@@ -128,9 +130,9 @@ export default function TourBookingSuccess() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-primary/5 to-background">
-      <Navbar language={language} onLanguageChange={setLanguage} />
+      <Navbar language={language} onLanguageChange={setLanguage} forceOpaque />
 
-      <main className="flex-1 container mx-auto px-4 py-8 md:py-12">
+      <main className="flex-1 container mx-auto px-4 pt-28 pb-12">
         <div className="max-w-lg mx-auto">
           <div className="text-center mb-8">
             <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
