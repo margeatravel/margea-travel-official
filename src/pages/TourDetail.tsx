@@ -288,6 +288,43 @@ const tourContent = {
         "Your Margea concierge confirms availability with Coco Bongo after booking",
       ],
     },
+    "isla-mujeres": {
+      title: "Isla Mujeres Catamaran, Snorkeling & Beach Club",
+      subtitle: "Full day at sea with open bar and buffet lunch",
+      description: "Sail from Cancún to Isla Mujeres on a shared catamaran. You'll snorkel a reef in Bahía Mujeres, stop at Playa Norte, explore the island's downtown at your own pace and finish with a buffet lunch and open bar at a beach club.",
+      duration: "7.5 hours (approx.)",
+      transport: "Included with Premium only",
+      languages: ["English", "Spanish"],
+      includes: [
+        "Shared catamaran to Isla Mujeres",
+        "Guided reef snorkeling (about 30 minutes) with equipment",
+        "Open bar on board",
+        "Stop at Playa Norte",
+        "Free time in downtown Isla Mujeres",
+        "Buffet lunch and open bar at the beach club",
+        "Premium only: round-trip transportation and dock fee",
+      ],
+      notIncluded: [
+        "Standard: dock and marine park fee, about $20–24 USD per person, paid in cash at check-in",
+        "Standard: hotel transportation",
+        "Photos and souvenirs",
+        "Gratuities",
+      ],
+      importantInfo: [
+        "We confirm your exact check-in time and meeting point after you book",
+        "Children must be 8 or older to snorkel",
+        "Alcohol for guests 18+ only; please drink in moderation before snorkeling",
+        "Not recommended for pregnant women or people with heart conditions, back problems or recent surgery",
+        "Not wheelchair accessible",
+        "Subject to weather conditions; if the trip is canceled, we'll help you reschedule",
+      ],
+      whatToBring: [
+        "Swimsuit, towel and a change of clothes",
+        "Biodegradable sunscreen and sunglasses",
+        "Comfortable shoes",
+        "Cash for fees, souvenirs and tips",
+      ],
+    },
     "whale-shark-snorkeling": {
       title: "Whale Shark Snorkeling Adventure",
       subtitle: "Swim alongside the gentle giants of the Caribbean",
@@ -622,6 +659,43 @@ const tourContent = {
         "Tu concierge de Margea confirma la disponibilidad con Coco Bongo después de reservar",
       ],
     },
+    "isla-mujeres": {
+      title: "Isla Mujeres: catamarán, snorkel y club de playa",
+      subtitle: "Día completo en el mar con barra libre y buffet",
+      description: "Navega de Cancún a Isla Mujeres en un catamarán compartido. Harás snorkel en un arrecife de Bahía Mujeres, una parada en Playa Norte, recorrerás el centro de la isla a tu ritmo y terminarás con comida buffet y barra libre en un club de playa.",
+      duration: "7.5 horas (aprox.)",
+      transport: "Incluido solo en Premium",
+      languages: ["inglés", "español"],
+      includes: [
+        "Catamarán compartido a Isla Mujeres",
+        "Snorkel guiado en arrecife (unos 30 minutos) con equipo",
+        "Barra libre a bordo",
+        "Parada en Playa Norte",
+        "Tiempo libre en el centro de Isla Mujeres",
+        "Comida buffet y barra libre en el club de playa",
+        "Solo Premium: transporte redondo y cuota de muelle",
+      ],
+      notIncluded: [
+        "Standard: cuota de muelle y parque marino, unos $20–24 USD por persona, en efectivo al registrarte",
+        "Standard: transporte desde tu hotel",
+        "Fotos y souvenirs",
+        "Propinas",
+      ],
+      importantInfo: [
+        "Te confirmamos la hora exacta de registro y el punto de encuentro después de reservar",
+        "Edad mínima para hacer snorkel: 8 años",
+        "Alcohol solo para mayores de 18; bebe con moderación antes del snorkel",
+        "No recomendado para embarazadas ni personas con problemas cardíacos, de espalda o cirugías recientes",
+        "No es accesible para silla de ruedas",
+        "Sujeto al clima; si se cancela la salida, te ayudamos a reprogramar",
+      ],
+      whatToBring: [
+        "Traje de baño, toalla y cambio de ropa",
+        "Bloqueador biodegradable y lentes de sol",
+        "Zapatos cómodos",
+        "Efectivo para cuotas, souvenirs y propinas",
+      ],
+    },
     "whale-shark-snorkeling": {
       title: "Whale Shark Snorkeling Adventure",
       subtitle: "Nada junto a los gigantes gentiles del Caribe",
@@ -891,6 +965,19 @@ const getTours = (language: "en" | "es"): Array<{
     schedules: ["09:00", "11:00", "13:00", "15:00"],
   },
   {
+    id: "isla-mujeres",
+    image: mediaImg("/property-images/isla-mujeres-hero.webp", 1200),
+    galleryImages: [
+      mediaImg("/property-images/isla-mujeres-hero.webp", 1200),
+      media("/tour-images/snorkeling-reef-hero.jpg"),
+    ],
+    ...tourContent[language]["isla-mujeres"],
+    rating: 0, // sin reseñas propias: no se muestra calificación
+    reviews: 0,
+    minAge: language === "es" ? "8+ para snorkel" : "8+ to snorkel",
+    schedules: ["10:00"],
+  },
+  {
     id: "whale-shark-snorkeling",
     image: whaleSharkCover,
     galleryImages: whaleSharkGallery,
@@ -1097,6 +1184,7 @@ export default function TourDetail() {
                 </div>
                 <p className="text-xl text-muted-foreground mb-4">{tour.subtitle}</p>
                 
+                {tour.reviews > 0 && (
                 <div className="flex items-center gap-2 mb-4">
                   <div className="flex items-center gap-1">
                     <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
@@ -1106,6 +1194,7 @@ export default function TourDetail() {
                     ({tour.reviews.toLocaleString()} {t.reviews})
                   </span>
                 </div>
+                )}
 
                 <p className="text-lg mb-6">{tour.description}</p>
               </div>

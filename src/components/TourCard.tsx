@@ -18,6 +18,8 @@ interface TourCardProps {
   reviews: number;
   highlights?: string[];
   minPeople?: string;
+  /** Oculta la calificación cuando el tour no tiene reseñas propias. */
+  hideRating?: boolean;
   pricing: {
     shared?: {
       currentPrice: number;
@@ -40,6 +42,7 @@ export function TourCard({
   reviews,
   highlights,
   minPeople,
+  hideRating,
   pricing,
 }: TourCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -95,13 +98,13 @@ export function TourCard({
             <p className="text-[13px] text-[#6b7280] line-clamp-2">{subtitle}</p>
           )}
           
-          <div className="flex items-center gap-1.5">
+          {!hideRating && <div className="flex items-center gap-1.5">
             <Star className="w-3.5 h-3.5 fill-[#b8975a] text-[#b8975a]" />
             <span className="text-[13px] font-medium text-[#1d2839]">{ratingData.rating.toFixed(1)}</span>
             <span className="text-[13px] text-[#6b7280]">
               ({ratingData.reviews.toLocaleString()} reviews)
             </span>
-          </div>
+          </div>}
 
           <div className="text-[13px] text-[#6b7280]">{duration}</div>
 

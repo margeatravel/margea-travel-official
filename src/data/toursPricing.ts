@@ -74,7 +74,7 @@ export const toursPricing: TourPricing[] = [
       { id: "standard", title: "Standard", adultPrice: 89, childPrice: 69 },
       { id: "premium", title: "Premium Ride (Dock fee included)", adultPrice: 109, childPrice: 85 },
     ],
-    timeSlots: STANDARD_TIME_SLOTS,
+    timeSlots: ["10:00 AM"], // tour de 7.5 h: sin salida por la tarde
   },
   {
     id: "extreme-adventuring",

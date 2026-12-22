@@ -202,6 +202,20 @@ const whaleSharkCard = {
   pricing: { currentPrice: getFromPrice("whale-shark-snorkeling") },
 };
 
+// Isla Mujeres catamaran card
+const islaMujeresCard = {
+  id: "isla-mujeres",
+  image: mediaImg("/property-images/isla-mujeres-hero.webp", 800),
+  title: "Isla Mujeres Catamaran, Snorkeling & Beach Club",
+  subtitle: "Full day at sea with open bar and buffet lunch",
+  duration: "7.5 hours (approx.)",
+  rating: 0,
+  reviews: 0,
+  hideRating: true,
+  highlights: ["Reef snorkeling", "Open bar on board", "Beach club buffet lunch", "Free time downtown"],
+  pricing: { currentPrice: getFromPrice("isla-mujeres") },
+};
+
 // Party: Coco Bongo show & disco (direct supplier, day-of-week pricing)
 export const partyCards = [
   {
@@ -265,7 +279,7 @@ const packages = [
 ];
 
 // All tour cards in display order (also used by the home carousel)
-export const allTourCards = [chichenItzaCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...partyCards];
+export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...partyCards];
 
 export default function Tours() {
   const { language, setLanguage } = useLanguage();

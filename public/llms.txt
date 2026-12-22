@@ -16,6 +16,7 @@ Margea is a Riviera Maya travel and property-management company. Guests book vac
 - [Stays in Isla Mujeres](/stays/isla-mujeres): Vacation rentals in Isla Mujeres.
 - [Tours](/tours): Tours and excursions across the Riviera Maya.
 - [Chichén Itzá Tour](/tours/chichen-itza): Day trip to Chichén Itzá.
+- [Isla Mujeres Catamaran Tour](/tours/isla-mujeres): Full-day catamaran, snorkeling and beach club from Cancún.
 - [Akumal Sea Turtle Tour](/tours/akumal-sea-turtle): Snorkel with sea turtles in Akumal.
 - [Dolphin Swim Experience](/tours/dolphin-swim-experience): Swim-with-dolphins experience.
 - [Yachts](/yachts): Private yacht charters.
