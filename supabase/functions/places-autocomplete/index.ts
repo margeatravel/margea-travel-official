@@ -14,6 +14,20 @@ const corsHeaders = {
 // same requests work from elsewhere. The legacy endpoints work fine here.
 const MAPS_BASE_URL = "https://maps.googleapis.com";
 
+// south,west | north,east: Chetumal to Holbox, Celestún to Isla Mujeres / Cozumel.
+const SERVICE_AREA = "rectangle:17.8,-90.45|21.75,-86.65";
+
+const plain = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+// The state is the term right before the country ("..., Quintana Roo, Mexico").
+// Checking that term only keeps streets named "Calle Campeche" in Cancún or Mérida.
+const inServiceArea = (p: any) => {
+  const terms: string[] = (p.terms || []).map((t: any) => t.value || "");
+  const parts = terms.length ? terms : String(p.description || "").split(",").map((t) => t.trim());
+  const state = parts.length >= 2 ? plain(parts[parts.length - 2]) : "";
+  return state !== "campeche" && state !== "camp.";
+};
+
 interface AutocompleteRequest {
   input: string;
   sessionToken?: string;
@@ -52,7 +66,10 @@ serve(async (req) => {
       const autocompleteUrl = new URL(`${MAPS_BASE_URL}/maps/api/place/autocomplete/json`);
       autocompleteUrl.searchParams.set("input", input);
       autocompleteUrl.searchParams.set("key", apiKey);
-      autocompleteUrl.searchParams.set("components", "country:mx|country:us|country:ca");
+      // Only Quintana Roo and Yucatán (where Margea operates): Mexico only, inside a box
+      // around both states. The box also covers part of Campeche; that is dropped below.
+      autocompleteUrl.searchParams.set("components", "country:mx");
+      autocompleteUrl.searchParams.set("locationrestriction", SERVICE_AREA);
       if (sessionToken) autocompleteUrl.searchParams.set("sessiontoken", sessionToken);
 
       const response = await fetch(autocompleteUrl.toString());
@@ -70,7 +87,7 @@ serve(async (req) => {
         throw new Error(`Places API error: ${data.status} ${data.error_message || ""}`);
       }
 
-      const predictions = (data.predictions || []).map((p: any) => ({
+      const predictions = (data.predictions || []).filter(inServiceArea).map((p: any) => ({
         placeId: p.place_id,
         description: p.description || "",
         mainText: p.structured_formatting?.main_text || p.description || "",
