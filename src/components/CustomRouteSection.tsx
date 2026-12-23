@@ -71,8 +71,8 @@ const translations = {
     missingTitle: "Missing information",
     missingText: "Please complete your name, WhatsApp, email, date and time, and pick both addresses from the list.",
     invalidEmail: "Please enter a valid email.",
-    flightText: "Please enter your airline and flight number so the driver can track your flight.",
-    airlineText: "Please write the name of your airline.",
+    flightOptional: "Recommended",
+    flightHint: "With your flight number the driver tracks your flight. You can also send it to us later.",
     returnText: "Please enter the date and time of your return trip.",
     flightDetails: "Flight Details",
     airline: "Airline",
@@ -119,8 +119,8 @@ const translations = {
     missingTitle: "Faltan datos",
     missingText: "Completa tu nombre, WhatsApp, email, fecha y hora, y elige las dos direcciones de la lista.",
     invalidEmail: "Escribe un email válido.",
-    flightText: "Escribe tu aerolínea y número de vuelo para que el chofer pueda seguir tu vuelo.",
-    airlineText: "Escribe el nombre de tu aerolínea.",
+    flightOptional: "Recomendado",
+    flightHint: "Con tu número de vuelo el chofer sigue tu vuelo. También nos lo puedes mandar después.",
     returnText: "Escribe la fecha y hora de tu regreso.",
     flightDetails: "Datos del vuelo",
     airline: "Aerolínea",
@@ -315,25 +315,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
       return;
     }
 
-    // Validate airline/flight if airport ride
-    if (isAirportRide() && (!airline || !flightNumber.trim())) {
-      toast({
-        title: t.missingTitle,
-        description: t.flightText,
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Validate airline Other
-    if (airline === "Other" && !airlineOther) {
-      toast({
-        title: t.missingTitle,
-        description: t.airlineText,
-        variant: "destructive",
-      });
-      return;
-    }
+    // Flight details are recommended, not required: the team asks for them later if missing.
 
     // Validate round trip fields
     if (isRoundTrip && (!returnDate || !returnTime)) {
@@ -348,12 +330,13 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
     setIsSubmitting(true);
 
     try {
-      const finalAirline = airline === "Other" ? airlineOther : airline;
+      const finalAirline = (airline === "Other" ? airlineOther : airline).trim();
+      const flight = flightNumber.trim();
 
       registerClient("transport", {
         nombre: fullName, email, telefono: whatsappE164, personas: parseInt(passengers),
         detalle: [
-          isAirportRide() && `vuelo ${finalAirline} ${flightNumber.trim()}`,
+          isAirportRide() && (finalAirline || flight) && `vuelo ${[finalAirline, flight].filter(Boolean).join(" ")}`,
           `${format(date, "yyyy-MM-dd")} ${time}`,
           isRoundTrip && returnDate &&
             `regreso ${format(returnDate, "yyyy-MM-dd")} ${returnTime}${returnFlightNumber.trim() ? ` vuelo ${returnFlightNumber.trim()}` : ""}`,
@@ -377,8 +360,8 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
           is_round_trip: isRoundTrip,
           extra_stops: extraStops,
           // Hidden fields could hold a flight typed before changing the addresses
-          airline: isAirportRide() ? finalAirline : undefined,
-          flight_number: isAirportRide() ? flightNumber.trim() : undefined,
+          airline: isAirportRide() && finalAirline ? finalAirline : undefined,
+          flight_number: isAirportRide() && flight ? flight : undefined,
           return_date: isRoundTrip && returnDate ? format(returnDate, "yyyy-MM-dd") : undefined,
           return_time: isRoundTrip ? returnTime : undefined,
           return_flight_number: isRoundTrip ? returnFlightNumber : undefined,
@@ -583,10 +566,12 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               <div className="flex items-center gap-2 mb-4">
                 <Plane className="w-5 h-5 text-primary" />
                 <span className="font-medium text-foreground">{t.flightDetails}</span>
+                <span className="text-xs text-muted-foreground">· {t.flightOptional}</span>
               </div>
+              <p className="text-sm text-muted-foreground -mt-2 mb-4">{t.flightHint}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="customAirline">{t.airline} *</Label>
+                  <Label htmlFor="customAirline">{t.airline}</Label>
                   <Select value={airline} onValueChange={setAirline}>
                     <SelectTrigger id="customAirline">
                       <SelectValue placeholder={t.selectAirline} />
@@ -601,7 +586,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="customFlightNumber">{t.flightNumber} *</Label>
+                  <Label htmlFor="customFlightNumber">{t.flightNumber}</Label>
                   <Input
                     id="customFlightNumber"
                     value={flightNumber}
@@ -612,7 +597,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               </div>
               {airline === "Other" && (
                 <div className="mt-4">
-                  <Label htmlFor="customAirlineOther">Airline Name *</Label>
+                  <Label htmlFor="customAirlineOther">Airline Name</Label>
                   <Input
                     id="customAirlineOther"
                     value={airlineOther}
