@@ -16,7 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AIRLINES } from "@/data/airlines";
 import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
 import { AddressAutocomplete, SelectedPlace } from "@/components/AddressAutocomplete";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { longTransferMinimum } from "../../supabase/functions/_shared/longTransfers";
 
 // ============================================
@@ -28,6 +28,23 @@ const MIN_FARE = 899; // Minimum fare in MXN, applied PER LEG (per direction)
 const STOP_FEE = 200; // Fee per extra stop in MXN
 const ROUND_TRIP_MULTIPLIER = 2; // Multiplier for round trips
 // ============================================
+
+/** One-way price in MXN, no extras: the same per-leg rule the form below applies. Used by the home search. */
+export const oneWayTransferPrice = (pickup: string, dropoff: string, distanceKm: number) =>
+  Math.max(
+    Math.max(Math.round(BASE_FEE + distanceKm * KM_RATE), MIN_FARE),
+    longTransferMinimum(pickup, dropoff, distanceKm),
+  );
+
+/** Lugares elegidos en el buscador del home; viajan en el state de la navegación. */
+export interface TransportNavState {
+  transport?: { pickupPlace?: SelectedPlace | null; dropoffPlace?: SelectedPlace | null };
+}
+
+const validPlace = (p: unknown): SelectedPlace | null =>
+  p && typeof (p as SelectedPlace).placeId === "string" && typeof (p as SelectedPlace).formattedAddress === "string"
+    ? (p as SelectedPlace)
+    : null;
 
 type Language = "en" | "es";
 
@@ -80,6 +97,7 @@ const translations = {
     selectAirline: "Select airline",
     pickupPlaceholder: "e.g., Cancun Airport Terminal 4",
     dropoffPlaceholder: "e.g., Hotel Xcaret Mexico, Playa del Carmen",
+    pickFromList: "Choose your exact location from the list to see your price.",
   },
   es: {
     title: "Ruta Personalizada (Cualquier Origen → Cualquier Destino)",
@@ -125,6 +143,7 @@ const translations = {
     selectAirline: "Seleccionar aerolínea",
     pickupPlaceholder: "ej., Aeropuerto de Cancún Terminal 4",
     dropoffPlaceholder: "ej., Hotel Xcaret Mexico, Playa del Carmen",
+    pickFromList: "Elige tu ubicación exacta de la lista para ver tu precio.",
   },
 };
 
@@ -140,17 +159,24 @@ const placeText = (place: SelectedPlace | null) =>
 export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   const t = translations[language];
   const { toast } = useToast();
-  // Prefill desde el buscador del home (?from=&to=&date=&time=&guests=)
+  // Prefill desde el buscador del home (?from=&to=&date=&time=&guests=).
+  // Los lugares ya elegidos allá no van en la URL (son direcciones de clientes): viajan en el state.
   const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const navPlaces = (location.state as TransportNavState | null)?.transport;
   const initialFrom = searchParams.get("from") || "";
   const initialTo = searchParams.get("to") || "";
 
   // Form state - use SelectedPlace for address autocomplete
-  const [pickupPlace, setPickupPlace] = useState<SelectedPlace | null>(null);
-  const [dropoffPlace, setDropoffPlace] = useState<SelectedPlace | null>(null);
+  // Lugares ya elegidos en el home: llegan listos y el precio se calcula solo.
+  const [pickupPlace, setPickupPlace] = useState<SelectedPlace | null>(() => validPlace(navPlaces?.pickupPlace));
+  const [dropoffPlace, setDropoffPlace] = useState<SelectedPlace | null>(() => validPlace(navPlaces?.dropoffPlace));
   const [isRoundTrip, setIsRoundTrip] = useState(false);
   const [extraStops, setExtraStops] = useState(0);
-  const [passengers, setPassengers] = useState(searchParams.get("guests") || "2");
+  const [passengers, setPassengers] = useState(() => {
+    const n = parseInt(searchParams.get("guests") || "2", 10);
+    return String(Math.min(8, Math.max(1, Number.isFinite(n) ? n : 2)));
+  });
   const [date, setDate] = useState<Date | undefined>(() => { const d = searchParams.get("date"); return d ? new Date(`${d}T12:00:00`) : undefined; });
   const [time, setTime] = useState(searchParams.get("time") || "");
   const [fullName, setFullName] = useState("");
@@ -398,6 +424,8 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               value={pickupPlace}
               onChange={setPickupPlace}
               initialText={initialFrom}
+              autoOpen={!!initialFrom && !pickupPlace}
+              hint={t.pickFromList}
               required
             />
             <AddressAutocomplete
@@ -406,6 +434,8 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               value={dropoffPlace}
               onChange={setDropoffPlace}
               initialText={initialTo}
+              autoOpen={!!initialTo && !dropoffPlace && (!!pickupPlace || !initialFrom)}
+              hint={t.pickFromList}
               required
             />
 

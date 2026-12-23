@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { MapPin, Calendar as CalendarIcon, Users, Search, Home, Compass, Ship, Car, Clock } from "lucide-react";
+import { MapPin, Calendar as CalendarIcon, Users, Search, Home, Compass, Ship, Car, Clock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -13,6 +13,8 @@ import { allTourCards } from "@/pages/Tours";
 import { yachts } from "@/data/yachts-data";
 import { supabase } from "@/integrations/supabase/client";
 import { isPropertyHidden } from "@/config/hidden-properties";
+import { AddressAutocomplete, SelectedPlace } from "@/components/AddressAutocomplete";
+import { oneWayTransferPrice, type TransportNavState } from "@/components/CustomRouteSection";
 
 export interface SearchFilters {
   destination: string;
@@ -63,6 +65,11 @@ const translations = {
     pickCity: "Pick a city",
     fromPrice: "From",
     peopleShort: "people",
+    book: "Book",
+    oneWay: "one way",
+    calculatingPrice: "Calculating your price…",
+    pickBoth: "Choose your pickup and drop-off from the list to see your price.",
+    priceError: "We couldn't calculate this route. Please check both addresses.",
   },
   es: {
     tabs: { stays: "Estancias", tours: "Tours", yachts: "Yates", transport: "Transporte" },
@@ -89,6 +96,11 @@ const translations = {
     pickCity: "Escoge una ciudad",
     fromPrice: "Desde",
     peopleShort: "personas",
+    book: "Reservar",
+    oneWay: "viaje sencillo",
+    calculatingPrice: "Calculando tu precio…",
+    pickBoth: "Elige tu origen y destino de la lista para ver tu precio.",
+    priceError: "No pudimos calcular esta ruta. Revisa las dos direcciones.",
   },
 };
 
@@ -117,6 +129,12 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [time, setTime] = useState("");
+  // Transporte: lugares elegidos de la lista (igual que en la página de transporte) y su precio.
+  const [fromPlace, setFromPlace] = useState<SelectedPlace | null>(null);
+  const [toPlace, setToPlace] = useState<SelectedPlace | null>(null);
+  const [distanceKm, setDistanceKm] = useState<number | null>(null);
+  const [calculating, setCalculating] = useState(false);
+  const [priceError, setPriceError] = useState(false);
   const [openSuggestions, setOpenSuggestions] = useState(false);
   const [properties, setProperties] = useState<{ id: string; title: string; location: string }[]>([]);
   const propertiesRequested = useRef(false);
@@ -149,6 +167,31 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
+
+  // Precio de transporte en el home: misma distancia y misma fórmula que el formulario de reserva.
+  useEffect(() => {
+    setDistanceKm(null);
+    setPriceError(false);
+    if (!fromPlace || !toPlace) { setCalculating(false); return; }
+    let cancelled = false;
+    setCalculating(true);
+    supabase.functions
+      .invoke("calculate-distance", { body: { pickup: fromPlace.formattedAddress, dropoff: toPlace.formattedAddress } })
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error || !data || data.error || typeof data.distance_km !== "number") setPriceError(true);
+        else setDistanceKm(data.distance_km);
+      })
+      .catch(() => { if (!cancelled) setPriceError(true); })
+      .finally(() => { if (!cancelled) setCalculating(false); });
+    return () => { cancelled = true; };
+  }, [fromPlace, toPlace]);
+
+  const transportPrice =
+    fromPlace && toPlace && distanceKm !== null
+      ? oneWayTransferPrice(fromPlace.formattedAddress, toPlace.formattedAddress, distanceKm)
+      : null;
+  const placeLabel = (p: SelectedPlace) => p.name || p.formattedAddress;
 
   const dateParams = (target: Tab | "destination" = tab) => {
     const p = new URLSearchParams();
@@ -236,13 +279,19 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
       navigate(`/yachts?${p.toString()}`);
       return;
     }
+    // Lugares elegidos de la lista: llegan al formulario de reserva con el precio ya calculado.
+    // Van en el state (no en la URL: son direcciones de clientes). Texto sin elegir: va en la URL
+    // y allá se abre la lista para que escojan.
     const p = new URLSearchParams();
-    if (from.trim()) p.set("from", from.trim());
-    if (to.trim()) p.set("to", to.trim());
+    if (!fromPlace && from.trim()) p.set("from", from.trim());
+    if (!toPlace && to.trim()) p.set("to", to.trim());
     if (singleDate) p.set("date", format(singleDate, "yyyy-MM-dd"));
     if (time) p.set("time", time);
     if (guests) p.set("guests", String(guests));
-    navigate(`/activities/transportation${p.toString() ? `?${p.toString()}` : ""}`);
+    const state: TransportNavState = { transport: { pickupPlace: fromPlace, dropoffPlace: toPlace } };
+    navigate(`/activities/transportation${p.toString() ? `?${p.toString()}` : ""}`, {
+      state: fromPlace || toPlace ? state : undefined,
+    });
   };
 
   const tabs: { key: Tab; icon: React.ReactNode }[] = [
@@ -346,12 +395,13 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
           <div className="relative px-3 py-2">
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70 z-10 pointer-events-none" />
             {tab === "transport" ? (
-              <input
-                value={from}
-                onChange={(e) => setFrom(e.target.value)}
+              <AddressAutocomplete
+                variant="hero"
+                label={t.from}
                 placeholder={t.from}
-                className={fieldClass}
-                list="hero-transport-places"
+                value={fromPlace}
+                onChange={setFromPlace}
+                onTextChange={setFrom}
               />
             ) : (
               <input
@@ -392,17 +442,14 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
             {tab === "transport" ? (
               <>
                 <MapPin className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70 z-10 pointer-events-none" />
-                <input
-                  value={to}
-                  onChange={(e) => setTo(e.target.value)}
+                <AddressAutocomplete
+                  variant="hero"
+                  label={t.to}
                   placeholder={t.to}
-                  className={fieldClass}
-                  list="hero-transport-places"
+                  value={toPlace}
+                  onChange={setToPlace}
+                  onTextChange={setTo}
                 />
-                <datalist id="hero-transport-places">
-                  <option value={t.airport} />
-                  {DESTINATIONS.map((d) => <option key={d.value} value={d.label} />)}
-                </datalist>
               </>
             ) : (
               <>
@@ -503,10 +550,34 @@ export function HeroSearch({ language, onSearch }: HeroSearchProps) {
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.38)"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.25)"; }}
             >
-              {t.search}
+              {tab === "transport" && fromPlace && toPlace ? t.book : t.search}
             </Button>
           </div>
         </div>
+
+        {/* Transporte: precio al elegir origen y destino */}
+        {tab === "transport" && (from.trim() || to.trim() || fromPlace || toPlace) && (
+          <div className="mt-1 px-4 py-2.5 border-t border-white/[0.18] text-left text-white font-inter">
+            {transportPrice !== null && fromPlace && toPlace ? (
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <span className="text-sm text-white/85 min-w-0">
+                  {placeLabel(fromPlace)} → {placeLabel(toPlace)} · {distanceKm} km
+                </span>
+                <span className="text-lg font-semibold whitespace-nowrap">
+                  ${new Intl.NumberFormat("es-MX").format(transportPrice)} MXN
+                  <span className="ml-1.5 text-xs font-normal text-white/75">{t.oneWay}</span>
+                </span>
+              </div>
+            ) : calculating ? (
+              <div className="flex items-center gap-2 text-sm text-white/85">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                {t.calculatingPrice}
+              </div>
+            ) : (
+              <div className="text-sm text-white/85">{priceError ? t.priceError : t.pickBoth}</div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Selector directo por pestaña: yates/tours para escoger, ciudades en estancias */}

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useLocation } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Car, Users, Shield, Clock, Wifi, Snowflake, Briefcase, Phone, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { CustomRouteSection } from "@/components/CustomRouteSection";
+import { CustomRouteSection, type TransportNavState } from "@/components/CustomRouteSection";
 import { ActivityHero } from "@/components/ActivityHero";
 import { media } from "@/lib/media";
 
@@ -58,6 +59,7 @@ const Transportation = () => {
   const t = translations[language];
   
   const customRouteRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
 
   // SEO - Set page title
   useEffect(() => {
@@ -66,6 +68,16 @@ const Transportation = () => {
     if (metaDescription) {
       metaDescription.setAttribute('content', 'Private airport transfers across Cancun, Playa del Carmen, Tulum & Riviera Maya. Vans up to 8 passengers. 24/7 support.');
     }
+  }, []);
+
+  // Llegando desde el buscador del home: bajar directo al formulario de reserva.
+  useEffect(() => {
+    const p = new URLSearchParams(location.search);
+    const fromHome = !!(location.state as TransportNavState | null)?.transport;
+    if (!fromHome && !p.get("from") && !p.get("to")) return;
+    const id = setTimeout(() => customRouteRef.current?.scrollIntoView({ behavior: "auto", block: "start" }), 150);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const scrollToCustomRoute = () => {
