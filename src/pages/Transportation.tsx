@@ -111,7 +111,7 @@ const Transportation = () => {
       </ActivityHero>
 
       {/* Custom Route Section - The only booking flow */}
-      <div ref={customRouteRef}>
+      <div ref={customRouteRef} className="scroll-mt-8">
         <CustomRouteSection language={language} />
       </div>
 

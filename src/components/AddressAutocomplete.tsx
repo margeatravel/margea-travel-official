@@ -81,7 +81,12 @@ export const AddressAutocomplete = ({
   variant = "default",
   onTextChange,
 }: AddressAutocompleteProps) => {
-  const [inputValue, setInputValue] = useState(value?.formattedAddress || initialText);
+  // En el home se muestra el nombre del lugar (hotel, aeropuerto); en el formulario, la dirección.
+  const display = useCallback(
+    (place: SelectedPlace) => (variant === "hero" && place.name ? place.name : place.formattedAddress),
+    [variant],
+  );
+  const [inputValue, setInputValue] = useState(value ? display(value) : initialText);
   const [predictions, setPredictions] = useState<Prediction[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -94,12 +99,12 @@ export const AddressAutocomplete = ({
 
   useEffect(() => {
     if (value?.formattedAddress) {
-      setInputValue(value.formattedAddress);
+      setInputValue(display(value));
       selectedRef.current = true;
     } else if (!value) {
       selectedRef.current = false;
     }
-  }, [value]);
+  }, [value, display]);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -180,7 +185,7 @@ export const AddressAutocomplete = ({
     setApiError(null);
     try {
       const place = await fetchPlaceDetails(p.placeId, sessionTokenRef.current);
-      setInputValue(place.formattedAddress);
+      setInputValue(display(place));
       selectedRef.current = true;
       onChange(place);
       // Start a new session token after a successful selection

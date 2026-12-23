@@ -98,6 +98,8 @@ const translations = {
     pickupPlaceholder: "e.g., Cancun Airport Terminal 4",
     dropoffPlaceholder: "e.g., Hotel Xcaret Mexico, Playa del Carmen",
     pickFromList: "Choose your exact location from the list to see your price.",
+    bookingTitle: "Complete Your Booking",
+    bookingSubtitle: "Add your details and flight number to finish your booking.",
   },
   es: {
     title: "Ruta Personalizada (Cualquier Origen → Cualquier Destino)",
@@ -144,6 +146,8 @@ const translations = {
     pickupPlaceholder: "ej., Aeropuerto de Cancún Terminal 4",
     dropoffPlaceholder: "ej., Hotel Xcaret Mexico, Playa del Carmen",
     pickFromList: "Elige tu ubicación exacta de la lista para ver tu precio.",
+    bookingTitle: "Completa tu Reserva",
+    bookingSubtitle: "Agrega tus datos y tu número de vuelo para terminar tu reserva.",
   },
 };
 
@@ -408,12 +412,14 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
   };
 
   const showAirlineFields = isAirportRide();
+  // Llegó desde el home con la ruta ya elegida: esto es el paso de reserva.
+  const fromHomeBooking = !!validPlace(navPlaces?.pickupPlace) && !!validPlace(navPlaces?.dropoffPlace);
 
   return (
     <section className="py-16">
       <div className="container mx-auto px-4">
-        <h2 className="text-2xl md:text-3xl font-bold text-center text-foreground mb-2">{t.title}</h2>
-        <p className="text-center text-muted-foreground mb-8">{t.subtitle}</p>
+        <h2 className="text-2xl md:text-3xl font-bold text-center text-foreground mb-2">{fromHomeBooking ? t.bookingTitle : t.title}</h2>
+        <p className="text-center text-muted-foreground mb-8">{fromHomeBooking ? t.bookingSubtitle : t.subtitle}</p>
 
         <form onSubmit={handleSubmit} className="max-w-2xl mx-auto bg-background rounded-xl shadow-lg p-6 md:p-8">
           {/* Pickup & Dropoff with Google Places Autocomplete */}
