@@ -4,8 +4,8 @@ translationKey: visitax-quintana-roo
 slug: visitax-cancun-tourist-tax
 title: "Visitax Cancun Tourist Tax: Is It Being Eliminated?"
 metaTitle: "Visitax Cancun Tourist Tax: Being Eliminated? | Margea"
-metaDescription: "Visitax Cancun tourist tax: there are calls to eliminate it and airport collection is set to go digital, but it is still law. What we know as of Dec 2026."
-excerpt: "There is political pressure to eliminate the Visitax and the governor wants in-person airport collection gone. What is decided and what is still pending."
+metaDescription: "Visitax Cancun tourist tax: Congress passed the 2027 budget without eliminating it, and collection is going digital. What we know as of Dec 23, 2026."
+excerpt: "Congress passed the 2027 budget without eliminating the Visitax, though collection is going digital and calls to scrap it continue. What is decided and what is still pending."
 category: "Planning"
 tags: [visitax, cancun, riviera-maya, tourist-tax, planning]
 destinations: [riviera-maya, cancun]
@@ -13,14 +13,15 @@ primaryKeyword: "Visitax Cancun tourist tax"
 secondaryKeywords: ["Visitax Quintana Roo", "is Visitax being eliminated", "Cancun airport Visitax", "Mexico tourist tax Cancun", "Visitax 2027", "is Visitax still required"]
 author: "Margea Travel Team"
 datePublished: 2026-12-15
-dateModified: 2026-12-15
+dateModified: 2026-12-23
 readingMinutes: 5
 coverImage:
   src: "/blog/traslado-privado-vans-cancun.webp"
   alt: "Private transfer vans and drivers waiting for travelers arriving in Quintana Roo, where the Visitax Cancun tourist tax applies"
   idea: "Cancun airport terminal with arriving travelers"
 tldr:
-  - "The Visitax is still in Quintana Roo's Law of Rights as of December 2026; no proposal to eliminate it has been approved."
+  - "On December 15, 2026 Quintana Roo's Congress approved the 2027 fiscal package: the Visitax stays for 2027, with no change to the fee."
+  - "The same package projects 49.5% less Visitax revenue in 2027 as collection moves to digital payment."
   - "On November 18, 2026 a PAN senator asked to eliminate it in the state's next economic package."
   - "Governor Mara Lezama said in-person collection at Cancun airport should be eliminated and made digital; no date is confirmed."
   - "The amount is around MXN 285–293 per person; travelers reported being charged up to MXN 550 at the airport."
@@ -34,7 +35,7 @@ internalLinks: ["/activities/transportation", "/stays", "/en/blog/cancun-airport
 relatedPostsFuturos: ["tipping-in-mexico", "dollars-or-pesos-in-cancun", "mexico-entry-requirements"]
 faq:
   - q: "Is Mexico eliminating the Visitax tourist tax in Cancun?"
-    a: "Not yet. As of December 2026 the Visitax remains in Quintana Roo's Law of Rights. A PAN senator asked to eliminate it on November 18, 2026, and the governor said airport collection should go digital, but neither of those eliminates the tax itself."
+    a: "Not yet. On December 15, 2026 Congress approved the 2027 fiscal package and the state's fiscal attorney said the Visitax stays unchanged for 2027. A PAN senator asked to eliminate it on November 18, 2026, and the governor said airport collection should go digital, but neither of those eliminates the tax itself."
   - q: "What is changing about Visitax collection at Cancun airport?"
     a: "Governor Mara Lezama said in-person collection at the airport should be eliminated and handled digitally, after tourist complaints. The state government has not yet confirmed when the change takes effect or the exact procedure."
   - q: "How much is the Visitax?"
@@ -42,6 +43,12 @@ faq:
   - q: "Where can I check whether Visitax is still in force before my trip?"
     a: "On the official Quintana Roo government portal, visitax.gob.mx, and in state government announcements. Because the topic is under discussion, check a few days before you travel and avoid lookalike sites that imitate the official portal."
 sources:
+  - url: "https://grupoanimal.mx/quintana-roo/politica/aprueba-congreso-quintana-roo-paquete-economico-2027"
+    title: "Grupo Animal (Dec 2026) — Congress approves the 2027 economic package; fiscal attorney: Visitax stays unchanged"
+  - url: "https://quintanaroohoy.com/quintanaroo/cancun/visitax-caera-49-5-en-2027-mientras-migra-a-pago-digital"
+    title: "Quintana Roo Hoy (Dec 2026) — 2027 fiscal package projects 49.5% less Visitax revenue as it moves to digital payment"
+  - url: "https://lucesdelsiglo.com/2026/12/02/alistan-cambios-al-visitax-para-2027-ante-quejas-del-sector-turistico-local/"
+    title: "Luces del Siglo (Dec 2, 2026) — state tourism ministry prepares changes to the collection scheme for 2027"
   - url: "https://www.pan.senado.gob.mx/2026/11/mayuli-martinez-exige-eliminar-el-visitax-para-recuperar-competitividad-turistica-de-quintana-roo/"
     title: "PAN in the Senate (Nov 2026) — Senator Mayuli Martínez asks to eliminate the Visitax in the state economic package"
   - url: "https://www.salrevista.com/2026/11/quintana-roo-eliminara-el-cobro-presencial-de-visitax-en-el-aeropuerto-de-cancun-tras-quejas-de-turistas/"
@@ -55,17 +62,19 @@ sources:
   - url: "https://visitax.gob.mx/"
     title: "Official Visitax portal — mandatory fee for foreign tourists, Article 51 octies of the Law of Rights"
 reviewNotes:
+  - "Updated Dec 23, 2026 at Santiago's request with the actual news: 2027 fiscal package approved Dec 15, Visitax stays in 2027. Still does not encourage paying it or explain how."
   - "Rewritten Dec 15, 2026 at Santiago's request: the post no longer encourages paying the Visitax or explains how to pay; it reports on proposals to eliminate it."
   - "Expiring data: Visitax status. Review when the 2027 state economic package is published and when digital airport collection takes effect; update or retire the post."
   - "The MXN 550 figure and the intermediary-company explanation are the senator's claims and tourist complaints; they are attributed in the text."
   - "[CONFIRMAR CON MARGEA] Margea's position on the Visitax: nothing is claimed in the body."
 ---
 
-The **Visitax Cancun tourist tax** is still in force in December 2026, but it is under fire: on November 18 a PAN senator asked to eliminate it, and the governor said in-person collection at Cancun airport should go away. As of today, neither move has eliminated the tax.
+The **Visitax Cancun tourist tax** was not eliminated for 2027: on December 15, 2026 the state Congress approved next year's fiscal package and the fee stays. What is changing is how it is collected, which is moving to digital payment, and the political pressure to scrap it continues.
 
 > **Key takeaways**
-> - The Visitax is still in state law; no elimination has been approved (as of December 2026).
-> - A PAN senator formally asked to remove it from the state's next economic package.
+> - The 2027 fiscal package passed on December 15, 2026 and the Visitax stays, with no change to the fee (as of December 23, 2026).
+> - The state projects 49.5% less Visitax revenue in 2027 as collection moves to digital.
+> - PAN legislators asked to eliminate it; the request did not make it into the approved package.
 > - What the government did announce: airport collection should be digital, with no confirmed date.
 > - Reference amount: MXN 285–293 per person; travelers reported up to MXN 550 at the airport.
 
@@ -85,6 +94,9 @@ Not yet: there are proposals, but no decision that eliminates it. Here is what i
 | Oct 2026 | Tourists complain of being charged up to MXN 550 at Terminal 2 kiosks in Cancun | Complaints published |
 | Nov 18, 2026 | Senator Mayuli Martínez (PAN) asks to eliminate the Visitax in the next state economic package | Request, not approved |
 | Nov 18, 2026 | Governor Mara Lezama: in-person airport collection "should be eliminated, it should be digital" | No confirmed date |
+| Dec 2, 2026 | State tourism secretary Bernardo Cueto says changes to the collection scheme are being prepared for 2027, toward digital-only payment | Under review |
+| Dec 15, 2026 | Congress approves the 2027 fiscal package; fiscal attorney Amadeo Condado says the Visitax stays unchanged | Approved: stays in 2027 |
+| Dec 2026 | The fiscal package estimates MXN 896.8 million from Visitax in 2027, 49.5% less than 2026; still no date for removing the airport kiosks | Official estimate |
 
 ## What do the critics of the Visitax argue?
 

@@ -393,7 +393,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
           {/* Pickup & Dropoff with Google Places Autocomplete */}
           <div className="space-y-4">
             <AddressAutocomplete
-              label={`${t.pickupAddress} *`}
+              label={t.pickupAddress}
               placeholder={t.pickupPlaceholder}
               value={pickupPlace}
               onChange={setPickupPlace}
@@ -401,7 +401,7 @@ export const CustomRouteSection = ({ language }: CustomRouteSectionProps) => {
               required
             />
             <AddressAutocomplete
-              label={`${t.dropoffAddress} *`}
+              label={t.dropoffAddress}
               placeholder={t.dropoffPlaceholder}
               value={dropoffPlace}
               onChange={setDropoffPlace}

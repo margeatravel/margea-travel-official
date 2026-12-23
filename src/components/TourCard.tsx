@@ -4,7 +4,6 @@ import { Star, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { getRatingData } from "@/lib/ratings";
 import { ShareButton } from "@/components/ShareButton";
 
 interface TourCardProps {
@@ -51,9 +50,10 @@ export function TourCard({
   const fromPrice = sharedPrice || pricing.currentPrice || 0;
   const hasSharedSingle = sharedPrice && singlePrice;
   
-  const ratingData = useMemo(() => 
-    getRatingData(`tour-${id}`, { rating, reviews }), 
-    [id, rating, reviews]
+  // Only real figures are shown: no generated placeholders, no clamping
+  const ratingData = useMemo(
+    () => (rating > 0 && reviews > 0 ? { rating, reviews } : null),
+    [rating, reviews]
   );
 
   return (
@@ -98,7 +98,7 @@ export function TourCard({
             <p className="text-[13px] text-[#6b7280] line-clamp-2">{subtitle}</p>
           )}
           
-          {!hideRating && <div className="flex items-center gap-1.5">
+          {!hideRating && ratingData && <div className="flex items-center gap-1.5">
             <Star className="w-3.5 h-3.5 fill-[#b8975a] text-[#b8975a]" />
             <span className="text-[13px] font-medium text-[#1d2839]">{ratingData.rating.toFixed(1)}</span>
             <span className="text-[13px] text-[#6b7280]">

@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const BASE_URL = "https://margeatravel.com";
+const BASE_URL = "https://www.margeatravel.com";
 
 interface SEOProps {
   title: string;

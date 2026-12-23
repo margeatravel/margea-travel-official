@@ -37,4 +37,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://margeatravel.com/sitemap.xml
+Sitemap: https://www.margeatravel.com/sitemap.xml

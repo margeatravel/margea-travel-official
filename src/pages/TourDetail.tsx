@@ -23,7 +23,6 @@ import { getTourWhatsAppMessage } from "@/lib/whatsapp";
 import { getTourPricing } from "@/data/toursPricing";
 import { whaleSharkCover, whaleSharkGallery } from "@/data/whaleSharkImages";
 import { media, mediaImg } from "@/lib/media";
-import { getRatingData } from "@/lib/ratings";
 import { getLegacyRedirect } from "@/lib/legacy-routes";
 
 const translations = {
@@ -1007,7 +1006,8 @@ const getTours = (language: "en" | "es"): Array<{
       "/tour-images/coco-bongo/coco-bongo-show-luces.webp",
     ],
     ...tourContent[language]["coco-bongo-cancun"],
-    ...getRatingData("tour-coco-bongo-cancun"),
+    rating: 0,
+    reviews: 0,
     minAge: "18+",
     schedules: ["21:30"],
   },
@@ -1023,7 +1023,8 @@ const getTours = (language: "en" | "es"): Array<{
       "/tour-images/coco-bongo/coco-bongo-laser.webp",
     ],
     ...tourContent[language]["coco-bongo-playa-del-carmen"],
-    ...getRatingData("tour-coco-bongo-playa-del-carmen"),
+    rating: 0,
+    reviews: 0,
     minAge: "18+",
     schedules: ["22:00"],
   },

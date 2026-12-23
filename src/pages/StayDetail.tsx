@@ -279,7 +279,7 @@ export default function StayDetail() {
       <Navbar language={language} onLanguageChange={setLanguage} forceOpaque />
       <main className="flex-1 container mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <Link
-          to="/"
+          to="/stays"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6 transition-colors">
 
           <ChevronLeft className="h-4 w-4" />

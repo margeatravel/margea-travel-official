@@ -11,7 +11,7 @@ import { ImageHero } from "@/components/ImageHero";
 import { Button } from "@/components/ui/button";
 import { Star, Shield, Clock, Award, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { allTourCards } from "@/pages/Tours";
+import { inSeasonTourCards } from "@/pages/Tours";
 import { getCardPricing, getFromPrice } from "@/data/toursPricing";
 import { media, mediaImg } from "@/lib/media";
 import { supabase } from "@/integrations/supabase/client";
@@ -201,11 +201,10 @@ const Index = () => {
         if (prop.unit_type === 'hotel') return false;
         const type = String(prop.property_type || '').toLowerCase();
         const text = `${prop.title || ''} ${prop.description || ''}`.toLowerCase();
-        return type.includes('villa') || /villa|ocean ?(view|front)|beach ?front|seaside|vista al mar|frente al mar/.test(prop.title?.toLowerCase() || '') || /ocean views?|vista al mar/.test(text.slice(0, 200));
+        return type.includes('villa') || /\bvillas?\b|ocean ?(view|front)|beach ?front|seaside|vista al mar|frente al mar/.test(prop.title?.toLowerCase() || '') || /ocean views?|vista al mar/.test(text.slice(0, 200));
       };
       const HOME_INCLUDE = [
         'e9635621-2174-47c8-865e-234237b03ca4', // Riva – 4 bed apartment Puerto Cancún
-        '1d8cb739-c291-4c53-bb71-9867fa304696', // Condo in Azara Tulum
       ];
       const HOME_EXCLUDE = ['3d8e07ad-d4a3-4279-ba50-be65b5956ea9']; // Ana y Jose Hotel
       const homeIds = new Set(
@@ -310,7 +309,7 @@ const Index = () => {
             className="relative"
           >
             <CarouselContent className="-ml-6">
-              {allTourCards.map((tour: any) => (
+              {inSeasonTourCards.map((tour: any) => (
                 <CarouselItem key={tour.id} className="pl-6 basis-full sm:basis-1/2 lg:basis-1/3">
                   <TourCard {...tour} />
                 </CarouselItem>

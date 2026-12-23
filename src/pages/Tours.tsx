@@ -7,7 +7,7 @@ import { ActivityHero } from "@/components/ActivityHero";
 import { chichenItzaTour, getTotalReviews } from "@/data/chichenItzaTour";
 import { akumalTour } from "@/data/akumalTour";
 import { dolphinTour, getTotalReviews as getDolphinTotalReviews, getBestRating as getDolphinBestRating } from "@/data/dolphinTour";
-import { getFromPrice, getCardPricing } from "@/data/toursPricing";
+import { getFromPrice, getCardPricing, getTourPricing } from "@/data/toursPricing";
 import { whaleSharkCover } from "@/data/whaleSharkImages";
 import { media, mediaImg } from "@/lib/media";
 import { useSearchParams } from "react-router-dom";
@@ -280,6 +280,13 @@ const packages = [
 
 // All tour cards in display order (also used by the home carousel)
 export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...partyCards];
+
+// Tours bookable this month: seasonal tours (e.g. whale sharks, May–September) drop out of
+// "popular" lists when out of season. The full /tours page still lists everything.
+export const inSeasonTourCards = allTourCards.filter((tour: { id: string }) => {
+  const months = getTourPricing(tour.id)?.seasonMonths;
+  return !months || months.includes(new Date().getMonth() + 1);
+});
 
 export default function Tours() {
   const { language, setLanguage } = useLanguage();

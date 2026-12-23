@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { getRatingData } from "@/lib/ratings";
 import { mediaImg } from "@/lib/media";
 import { ShareButton } from "@/components/ShareButton";
+import { useLanguage } from "@/components/LanguageToggle";
 
 interface StayCardProps {
   id: string;
@@ -43,6 +44,7 @@ export function StayCard({
   const [imageLoaded, setImageLoaded] = useState(false);
   const { formatPrice } = useCurrency();
   
+  const { language } = useLanguage();
   const ratingData = useMemo(() => 
     getRatingData(id, { rating, reviews }), 
     [id, rating, reviews]
@@ -133,7 +135,7 @@ export function StayCard({
                     <span className="text-[13px] text-[#9aa5b4] font-inter font-normal">/ night</span>
                   </>
                 ) : (
-                  <span className="font-inter font-semibold text-[16px] text-[#1d2839]">Consultar tarifa</span>
+                  <span className="font-inter font-semibold text-[16px] text-[#1d2839]">{language === "es" ? "Consultar tarifa" : "Rate on request"}</span>
                 )}
               </div>
             </>

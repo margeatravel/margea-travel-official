@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { TourCard } from "@/components/TourCard";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useLanguage } from "@/components/LanguageToggle";
-import { allTourCards } from "@/pages/Tours";
+import { inSeasonTourCards } from "@/pages/Tours";
 import { getLegacyRedirect } from "@/lib/legacy-routes";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -61,7 +61,7 @@ const NotFound = () => {
         </div>
         <h2 className="text-2xl font-bold mb-4">{t.popular}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {allTourCards.slice(0, 3).map((tour) => (
+          {inSeasonTourCards.slice(0, 3).map((tour) => (
             <TourCard key={tour.id} {...tour} />
           ))}
         </div>

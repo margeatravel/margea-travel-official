@@ -60,6 +60,8 @@ export function BookingCalendar({
 }: BookingCalendarProps) {
   const [dateRange, setDateRange] = useState<DateRange | undefined>();
   const [bookedDates, setBookedDates] = useState<Date[]>([]);
+  // Dates stay locked until the blocked nights have loaded, so a booked night never looks free
+  const [availabilityStatus, setAvailabilityStatus] = useState<"loading" | "ready" | "error">("loading");
   const [seasonalPricing, setSeasonalPricing] = useState<SeasonalPricing[]>([]);
   const [loading, setLoading] = useState(false);
   const [guestName, setGuestName] = useState("");
@@ -137,8 +139,10 @@ export function BookingCalendar({
 
       console.log(`[BookingCalendar] Loaded ${bookings?.length || 0} internal + ${externalBookings?.length || 0} external bookings, blocking ${dates.length} total dates`);
       setBookedDates(dates);
+      setAvailabilityStatus("ready");
     } catch (error) {
       console.error("Error fetching bookings:", error);
+      setAvailabilityStatus((prev) => (prev === "ready" ? prev : "error"));
     }
   }, [propertyId]);
 
@@ -394,7 +398,7 @@ export function BookingCalendar({
             selected={dateRange}
             onSelect={handleDateSelect}
             numberOfMonths={1}
-            disabled={(date) => date < new Date() || isDateBooked(date)}
+            disabled={(date) => availabilityStatus !== "ready" || date < new Date() || isDateBooked(date)}
             className={cn("rounded-md border pointer-events-auto")}
             modifiers={{ booked: bookedDates }}
             modifiersStyles={{
@@ -405,6 +409,12 @@ export function BookingCalendar({
               },
             }}
           />
+          {availabilityStatus === "loading" && (
+            <p className="text-xs text-muted-foreground mt-2" role="status">Loading availability…</p>
+          )}
+          {availabilityStatus === "error" && (
+            <p className="text-xs text-destructive mt-2" role="alert">We couldn't load availability. Please refresh the page or message us on WhatsApp.</p>
+          )}
           <p className="text-xs text-muted-foreground mt-2">
             Crossed out dates are already booked
             {dateRange?.from && dynamicMinNights > 1 && (

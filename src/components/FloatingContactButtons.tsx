@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -22,8 +23,22 @@ export function FloatingContactButtons() {
   const WHATSAPP_URL = getWhatsAppUrl(language, message ?? fallback);
   // Tour pages have their own price/WhatsApp bar on phones
   const isTourDetail = /^\/tours\/(?!booking-success)[^/]+/.test(pathname);
+  // Hide while the visitor is typing in a form field so the buttons never cover it
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const isField = (el: EventTarget | null) =>
+      el instanceof HTMLElement && (el.matches("input, textarea, select") || el.isContentEditable);
+    const onIn = (e: FocusEvent) => { if (isField(e.target)) setTyping(true); };
+    const onOut = () => setTyping(false);
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+    };
+  }, []);
   return (
-    <div className={`fixed bottom-6 right-6 z-40 flex-col-reverse gap-3 ${isTourDetail ? "hidden lg:flex" : "flex"}`}>
+    <div className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex-col-reverse gap-2 sm:gap-3 transition-opacity duration-200 ${typing ? "opacity-0 pointer-events-none" : "opacity-100"} ${isTourDetail ? "hidden lg:flex" : "flex"}`}>
       {/* WhatsApp Button */}
       <Tooltip>
         <TooltipTrigger asChild>
@@ -32,9 +47,9 @@ export function FloatingContactButtons() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp Margea: +52 998 233 4867"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100"
+            className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100"
           >
-            <WhatsAppIcon size={28} />
+            <WhatsAppIcon size={24} />
           </a>
         </TooltipTrigger>
         <TooltipContent side="left" className="bg-foreground text-background">
@@ -48,9 +63,9 @@ export function FloatingContactButtons() {
           <a
             href={TEL_URL}
             aria-label="Call Margea: +52 998 233 4867"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100"
+            className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100"
           >
-            <Phone className="h-7 w-7" />
+            <Phone className="h-5 w-5 sm:h-7 sm:w-7" />
           </a>
         </TooltipTrigger>
         <TooltipContent side="left" className="bg-foreground text-background">

@@ -4,8 +4,8 @@ translationKey: visitax-quintana-roo
 slug: visitax-quintana-roo-cuanto-cuesta
 title: "Visitax Quintana Roo: ¿lo van a eliminar? Lo que sabemos"
 metaTitle: "Visitax Quintana Roo: ¿lo eliminarán? | Margea Travel"
-metaDescription: "Visitax Quintana Roo: hay propuestas para eliminarlo y el cobro en el aeropuerto será digital, pero sigue vigente en la ley. Qué se sabe a diciembre 2026."
-excerpt: "Hay presión política para eliminar el Visitax y el gobierno quitará el cobro presencial en el aeropuerto de Cancún. Qué está decidido y qué sigue pendiente."
+metaDescription: "Visitax Quintana Roo: el Congreso aprobó el paquete fiscal 2027 sin eliminarlo; el cobro migra a digital. Qué se sabe al 23 de diciembre de 2026."
+excerpt: "El Congreso aprobó el paquete fiscal 2027 sin eliminar el Visitax, aunque el cobro migra a digital y sigue la presión para quitarlo. Qué está decidido y qué sigue pendiente."
 category: "Planeación"
 tags: [visitax, cancun, riviera-maya, impuesto-turistico, planeacion]
 destinations: [riviera-maya, cancun]
@@ -13,14 +13,15 @@ primaryKeyword: "Visitax Quintana Roo"
 secondaryKeywords: ["eliminar el Visitax", "Visitax aeropuerto de Cancún", "impuesto al turista Quintana Roo", "Visitax 2027", "Visitax sigue vigente", "cuánto cuesta el Visitax"]
 author: "Equipo Margea Travel"
 datePublished: 2026-12-15
-dateModified: 2026-12-15
+dateModified: 2026-12-23
 readingMinutes: 5
 coverImage:
   src: "/blog/traslado-privado-vans-cancun.webp"
   alt: "Vans de traslado privado con sus conductores esperando a viajeros que llegan a Quintana Roo, tema del Visitax Quintana Roo"
   idea: "Terminal del aeropuerto de Cancún con viajeros llegando"
 tldr:
-  - "El Visitax sigue en la Ley de Derechos de Quintana Roo a diciembre de 2026: ninguna propuesta para eliminarlo se ha aprobado."
+  - "El 15 de diciembre de 2026 el Congreso de Quintana Roo aprobó el paquete fiscal 2027: el Visitax se mantiene para 2027, sin cambios en la tarifa."
+  - "El mismo paquete calcula 49.5% menos recaudación por Visitax en 2027, mientras el cobro migra a pago digital."
   - "El 18 de noviembre de 2026 una senadora del PAN pidió eliminarlo en el próximo paquete económico estatal."
   - "La gobernadora Mara Lezama dijo que el cobro presencial en el aeropuerto de Cancún debe eliminarse y ser digital; no hay fecha confirmada."
   - "El monto ronda los 285–293 pesos por persona; hubo denuncias de cobros de hasta 550 pesos en el aeropuerto."
@@ -34,7 +35,7 @@ internalLinks: ["/activities/transportation", "/stays", "/es/blog/aeropuerto-de-
 relatedPostsFuturos: ["propinas-en-mexico", "pesos-o-dolares-en-cancun", "requisitos-para-viajar-a-mexico"]
 faq:
   - q: "¿Van a eliminar el Visitax en Quintana Roo?"
-    a: "Todavía no. A diciembre de 2026 el Visitax sigue en la Ley de Derechos de Quintana Roo. Una senadora del PAN pidió eliminarlo el 18 de noviembre de 2026 y la gobernadora dijo que el cobro en el aeropuerto debe ser digital, pero ninguna de las dos cosas lo elimina como tal."
+    a: "Todavía no. El 15 de diciembre de 2026 el Congreso aprobó el paquete fiscal 2027 y el procurador fiscal del estado dijo que el Visitax se mantiene sin modificaciones para 2027. Una senadora del PAN pidió eliminarlo el 18 de noviembre de 2026 y la gobernadora dijo que el cobro en el aeropuerto debe ser digital, pero ninguna de las dos cosas lo elimina como tal."
   - q: "¿Qué cambia con el cobro del Visitax en el aeropuerto de Cancún?"
     a: "La gobernadora Mara Lezama dijo que el cobro presencial en el aeropuerto debe eliminarse y hacerse de forma digital, tras quejas de turistas. El gobierno estatal aún no ha confirmado cuándo entrará en vigor ese cambio ni el procedimiento exacto."
   - q: "¿Cuánto cuesta el Visitax?"
@@ -42,6 +43,12 @@ faq:
   - q: "¿Dónde veo si el Visitax sigue vigente antes de mi viaje?"
     a: "En el portal oficial del gobierno de Quintana Roo, visitax.gob.mx, y en los comunicados del gobierno estatal. Como el tema está en discusión, conviene revisarlo unos días antes de viajar y no confiar en sitios que imitan el portal oficial."
 sources:
+  - url: "https://grupoanimal.mx/quintana-roo/politica/aprueba-congreso-quintana-roo-paquete-economico-2027"
+    title: "Grupo Animal (dic 2026) — Congreso aprueba el paquete económico 2027; procurador fiscal: el Visitax se mantiene sin modificaciones"
+  - url: "https://quintanaroohoy.com/quintanaroo/cancun/visitax-caera-49-5-en-2027-mientras-migra-a-pago-digital"
+    title: "Quintana Roo Hoy (dic 2026) — el paquete fiscal 2027 calcula 49.5% menos por Visitax mientras migra a pago digital"
+  - url: "https://lucesdelsiglo.com/2026/12/02/alistan-cambios-al-visitax-para-2027-ante-quejas-del-sector-turistico-local/"
+    title: "Luces del Siglo (2 dic 2026) — Sectur estatal prepara ajustes al esquema de cobro para 2027"
   - url: "https://www.pan.senado.gob.mx/2026/11/mayuli-martinez-exige-eliminar-el-visitax-para-recuperar-competitividad-turistica-de-quintana-roo/"
     title: "PAN en el Senado (nov 2026) — la senadora Mayuli Martínez pide eliminar el Visitax en el paquete económico estatal"
   - url: "https://www.salrevista.com/2026/11/quintana-roo-eliminara-el-cobro-presencial-de-visitax-en-el-aeropuerto-de-cancun-tras-quejas-de-turistas/"
@@ -55,17 +62,19 @@ sources:
   - url: "https://visitax.gob.mx/"
     title: "Portal oficial Visitax — derecho obligatorio para turistas extranjeros, artículo 51 octies de la Ley de Derechos"
 reviewNotes:
+  - "Actualizado el 23-dic-2026 a petición de Santiago con las noticias reales: paquete fiscal 2027 aprobado el 15-dic, el Visitax se mantiene en 2027. Sigue sin invitar a pagarlo ni explicar cómo."
   - "Reescrito el 15-dic-2026 a petición de Santiago: el blog ya no invita a pagar el Visitax ni explica cómo pagarlo; informa sobre propuestas de eliminarlo."
   - "Dato que caduca: estado del Visitax. Revisar cuando se publique el paquete económico estatal 2027 y cuando entre en vigor el cobro digital en el aeropuerto; actualizar o retirar el post."
   - "La cifra de 550 pesos y la explicación de la empresa intermediaria son dichos de la senadora y de denuncias de turistas; se presentan atribuidos."
   - "[CONFIRMAR CON MARGEA] Postura de Margea sobre el Visitax: no se afirma nada en el cuerpo."
 ---
 
-El **Visitax Quintana Roo** sigue vigente en diciembre de 2026, pero está en el centro de la discusión: el 18 de noviembre una senadora del PAN pidió eliminarlo y la gobernadora dijo que el cobro presencial en el aeropuerto de Cancún debe dejar de existir. Hasta hoy, ninguna de las dos cosas lo ha eliminado.
+El **Visitax Quintana Roo** no se eliminó para 2027: el 15 de diciembre de 2026 el Congreso estatal aprobó el paquete fiscal del próximo año y el cobro se mantiene. Lo que sí está cambiando es la forma de cobrarlo, que migra a pago digital, y la presión política para quitarlo continúa.
 
 > **En resumen**
-> - El Visitax sigue en la ley estatal; no se ha aprobado ninguna eliminación (dato a diciembre 2026).
-> - Hay una petición formal del PAN en el Senado para quitarlo del paquete económico estatal.
+> - El paquete fiscal 2027 se aprobó el 15 de diciembre de 2026 y el Visitax se mantiene, sin cambios de tarifa (dato al 23 de diciembre de 2026).
+> - El estado calcula recaudar 49.5% menos por Visitax en 2027, mientras el cobro migra a digital.
+> - Legisladores del PAN pidieron eliminarlo; la petición no entró al paquete aprobado.
 > - Lo que sí anunció el gobierno: el cobro en el aeropuerto debe ser digital, sin fecha confirmada.
 > - Monto de referencia: 285–293 pesos por persona; hubo denuncias de hasta 550 pesos en el aeropuerto.
 
@@ -85,6 +94,9 @@ Por ahora no: hay propuestas, pero ninguna decisión que lo elimine. Esto es lo 
 | Oct 2026 | Turistas denuncian cobros de hasta 550 pesos en módulos de la Terminal 2 de Cancún | Denuncias publicadas |
 | 18 nov 2026 | La senadora Mayuli Martínez (PAN) pide eliminar el Visitax en el próximo paquete económico estatal | Petición, sin aprobar |
 | 18 nov 2026 | La gobernadora Mara Lezama: el cobro presencial en el aeropuerto "debe eliminarse, debería ser digital" | Sin fecha confirmada |
+| 2 dic 2026 | El secretario estatal de Turismo, Bernardo Cueto, dice que se preparan ajustes al esquema de cobro para 2027, hacia un pago solo digital | En revisión |
+| 15 dic 2026 | El Congreso aprueba el paquete fiscal 2027; el procurador fiscal, Amadeo Condado, dice que el Visitax se mantiene sin modificaciones | Aprobado: sigue en 2027 |
+| Dic 2026 | El paquete fiscal estima 896.8 millones de pesos por Visitax en 2027, 49.5% menos que en 2026; aún sin fecha para retirar los módulos del aeropuerto | Estimación oficial |
 
 ## ¿Qué argumentan quienes piden quitar el Visitax?
 

@@ -188,6 +188,7 @@ export const toursPricing: TourPricing[] = [
       { id: "standard", title: "Standard", adultPrice: 201, childPrice: 201 },
     ],
     timeSlots: ["7:00 AM"],
+    childAgeLabel: "Age 5-12",
     seasonMonths: [5, 6, 7, 8, 9],
     seasonNote: "Seasonal tour — available May through September only.",
   },
