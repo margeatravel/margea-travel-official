@@ -99,7 +99,7 @@ const translations = {
     dropoffPlaceholder: "e.g., Hotel Xcaret Mexico, Playa del Carmen",
     pickFromList: "Choose your exact location from the list to see your price.",
     bookingTitle: "Complete Your Booking",
-    bookingSubtitle: "Add your details and flight number to finish your booking.",
+    bookingSubtitle: "Add your details below and pay securely online.",
   },
   es: {
     title: "Ruta Personalizada (Cualquier Origen → Cualquier Destino)",
@@ -147,7 +147,7 @@ const translations = {
     dropoffPlaceholder: "ej., Hotel Xcaret Mexico, Playa del Carmen",
     pickFromList: "Elige tu ubicación exacta de la lista para ver tu precio.",
     bookingTitle: "Completa tu Reserva",
-    bookingSubtitle: "Agrega tus datos y tu número de vuelo para terminar tu reserva.",
+    bookingSubtitle: "Agrega tus datos y paga seguro en línea.",
   },
 };
 
