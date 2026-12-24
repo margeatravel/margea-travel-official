@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STORAGE_URL =
   "https://qikiiopqmiwsedpvxjqx.supabase.co/storage/v1/object/public/site-images";
 const SITE = "https://margeatravel.com";
-const GENERIC_IMAGE = `${SITE}/og-image-v3.jpg`;
+const GENERIC_IMAGE = `${SITE}/og-image-v4.jpg`;
 
 function absImage(u) {
   if (!u) return GENERIC_IMAGE;
