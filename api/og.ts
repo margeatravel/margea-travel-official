@@ -29,7 +29,7 @@
 export const config = { runtime: "edge" };
 
 const SITE = "https://margeatravel.com";
-const GENERIC_IMAGE = `${SITE}/og-image-v3.jpg`;
+const GENERIC_IMAGE = `${SITE}/og-image-v4.jpg`;
 const GENERIC_TITLE = "Margea | Riviera Maya Stays, Tours & Concierge";
 const GENERIC_DESC =
   "Book luxury vacation rentals and tours in Cancun, Playa del Carmen & Tulum. Save on platform fees. 24/7 concierge. Instant confirmation.";
