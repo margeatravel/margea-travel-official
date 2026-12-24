@@ -213,36 +213,52 @@ export default function Members() {
               {
                 icon: Tag,
                 title: "Direct Booking Discounts",
+                img: "/property-images/pok-ta-pok/pok-ta-pok-01.jpg",
+                alt: "Private villa with pool in Cancún",
                 desc: "Skip the platform fees. Book directly and save on every reservation.",
               },
               {
                 icon: Star,
                 title: "Points on Every Stay",
+                img: "/blog/atardecer-pareja-en-barco.webp",
+                alt: "Couple watching the sunset from a boat",
                 desc: "Earn credits with each booking. Redeem them for nights, upgrades, or curated experiences.",
               },
               {
                 icon: Key,
                 title: "Priority Access",
+                img: "/property-images/la-amada/la-amada-03.jpg",
+                alt: "Beach with palapas at Playa Mujeres",
                 desc: "Get early access to new properties and high-season availability before anyone else.",
               },
             ].map((b) => (
               <div
                 key={b.title}
-                className="p-8 rounded-[16px] border border-[#c9a96e]/30 bg-[#1d2839]/40 backdrop-blur-sm hover:border-[#c9a96e]/60 transition-all duration-300 group"
+                className="rounded-[16px] overflow-hidden border border-[#c9a96e]/30 bg-[#1d2839]/40 backdrop-blur-sm hover:border-[#c9a96e]/60 transition-all duration-300 group"
                 style={{
                   background:
                     "linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)",
                 }}
               >
-                <div className="w-12 h-12 rounded-full bg-[#c9a96e]/15 border border-[#c9a96e]/40 flex items-center justify-center mb-5 group-hover:bg-[#c9a96e]/25 transition-colors">
-                  <b.icon className="w-5 h-5 text-[#c9a96e]" />
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={b.img}
+                    alt={b.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
                 </div>
-                <h3 className="font-cormorant text-2xl text-white mb-3">
-                  {b.title}
-                </h3>
-                <p className="font-inter text-[14px] text-white/65 leading-relaxed">
-                  {b.desc}
-                </p>
+                <div className="p-8">
+                  <div className="w-12 h-12 rounded-full bg-[#c9a96e]/15 border border-[#c9a96e]/40 flex items-center justify-center mb-5 group-hover:bg-[#c9a96e]/25 transition-colors">
+                    <b.icon className="w-5 h-5 text-[#c9a96e]" />
+                  </div>
+                  <h3 className="font-cormorant text-2xl text-white mb-3">
+                    {b.title}
+                  </h3>
+                  <p className="font-inter text-[14px] text-white/65 leading-relaxed">
+                    {b.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
