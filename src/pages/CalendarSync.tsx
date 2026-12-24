@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Calendar, Link2, RefreshCw, Copy, ExternalLink, Plus, Trash2, CheckCircle2 } from "lucide-react";
 import { useICalSync } from "@/hooks/useICalSync";
+import { useAdminGate } from "@/hooks/useAdminGate";
 
 const translations = {
   en: {
@@ -76,7 +77,11 @@ const translations = {
 export default function CalendarSync() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];
+  // Internal tool: the calendar links carry secret tokens, so only admins may see this page.
+  const gate = useAdminGate("/calendar-sync");
   const [properties, setProperties] = useState<any[]>([]);
+  // Imported calendar links per property. They live in a private table (RLS: admins only).
+  const [icalUrls, setIcalUrls] = useState<Record<string, string[]>>({});
   const [selectedProperty, setSelectedProperty] = useState<string>("");
   const [newIcalUrl, setNewIcalUrl] = useState("");
   const [loading, setLoading] = useState(true);
@@ -86,17 +91,26 @@ export default function CalendarSync() {
   });
 
   useEffect(() => {
-    fetchProperties();
-  }, []);
+    if (gate === "admin") fetchProperties();
+  }, [gate]);
 
   const fetchProperties = async () => {
     try {
       const { data, error } = await supabase
         .from("properties")
-        .select("*")
+        .select("id, title, location")
         .order("created_at", { ascending: false });
 
       if (error) throw error;
+
+      const { data: sources, error: sourcesError } = await supabase
+        .from("property_ical_sources")
+        .select("property_id, urls");
+      if (sourcesError) throw sourcesError;
+
+      const byProperty: Record<string, string[]> = {};
+      for (const row of sources ?? []) byProperty[row.property_id] = row.urls ?? [];
+      setIcalUrls(byProperty);
       setProperties(data || []);
       if (data && data.length > 0 && !selectedProperty) {
         setSelectedProperty(data[0].id);
@@ -109,7 +123,7 @@ export default function CalendarSync() {
     }
   };
 
-  const property = properties.find(p => p.id === selectedProperty);
+  const propertyUrls: string[] = icalUrls[selectedProperty] ?? [];
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const icalExportUrl = `${supabaseUrl}/functions/v1/ical-export?property_id=${selectedProperty}`;
 
@@ -125,25 +139,13 @@ export default function CalendarSync() {
     }
 
     try {
-      const { data: currentProperty, error: fetchError } = await supabase
-        .from("properties")
-        .select("external_ical_urls")
-        .eq("id", selectedProperty)
-        .single();
+      const updatedUrls = [...propertyUrls, newIcalUrl.trim()];
 
-      if (fetchError) throw fetchError;
-
-      const currentUrls = currentProperty?.external_ical_urls || [];
-      const updatedUrls = [...currentUrls, newIcalUrl];
-
-      const { data, error } = await supabase
-        .from("properties")
-        .update({ external_ical_urls: updatedUrls })
-        .eq("id", selectedProperty)
-        .select();
+      const { error } = await supabase
+        .from("property_ical_sources")
+        .upsert({ property_id: selectedProperty, urls: updatedUrls, updated_at: new Date().toISOString() });
 
       if (error) throw error;
-      if (!data || data.length === 0) throw new Error("No data returned from update");
 
       toast.success("Calendar URL added successfully!");
       setNewIcalUrl("");
@@ -158,13 +160,11 @@ export default function CalendarSync() {
 
   const removeIcalUrl = async (urlToRemove: string) => {
     try {
-      const urls = property?.external_ical_urls || [];
-      const updatedUrls = urls.filter((url: string) => url !== urlToRemove);
+      const updatedUrls = propertyUrls.filter((url: string) => url !== urlToRemove);
 
       const { error } = await supabase
-        .from("properties")
-        .update({ external_ical_urls: updatedUrls })
-        .eq("id", selectedProperty);
+        .from("property_ical_sources")
+        .upsert({ property_id: selectedProperty, urls: updatedUrls, updated_at: new Date().toISOString() });
 
       if (error) throw error;
 
@@ -175,6 +175,14 @@ export default function CalendarSync() {
       toast.error("Error removing calendar URL");
     }
   };
+
+  if (gate !== "admin") {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-lg">{gate === "checking" ? "Loading..." : "Admins only."}</div>
+      </div>
+    );
+  }
 
   if (loading) {
     return (
@@ -314,11 +322,11 @@ export default function CalendarSync() {
                     </Button>
                   </div>
 
-                  {property?.external_ical_urls && property.external_ical_urls.length > 0 && (
+                  {propertyUrls.length > 0 && (
                     <>
                       <Separator />
                       <div className="space-y-2">
-                        {property.external_ical_urls.map((url: string, index: number) => {
+                        {propertyUrls.map((url: string, index: number) => {
                           const source = url.includes("airbnb")
                             ? "Airbnb"
                             : url.includes("vrbo")

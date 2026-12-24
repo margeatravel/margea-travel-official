@@ -69,7 +69,7 @@ const handler = async (req: Request): Promise<Response> => {
     const [bookingsRes, externalRes] = await Promise.all([
       supabaseClient
         .from("bookings")
-        .select("id, check_in, check_out, guest_name, booking_reference, status")
+        .select("id, check_in, check_out, status")
         .eq("property_id", propertyId)
         .in("status", ["confirmed", "pending"]),
       supabaseClient
@@ -127,8 +127,9 @@ const handler = async (req: Request): Promise<Response> => {
         `${b.id}@${domain}`,
         b.check_in,
         b.check_out,
-        `Reserved - ${b.guest_name || "Guest"}`,
-        `Booking Reference: ${b.booking_reference || b.id}\nStatus: ${b.status}`,
+        // This feed is public (no login): never publish guest names or booking references.
+        "Reserved",
+        "Margea Travel direct booking",
         b.status === "confirmed" ? "CONFIRMED" : "TENTATIVE"
       );
     }
@@ -146,7 +147,7 @@ const handler = async (req: Request): Promise<Response> => {
         e.external_id ? `${e.external_id}` : `ext-${e.id}@${domain}`,
         e.check_in,
         e.check_out,
-        e.summary || "Reserved",
+        publicSummary(e.summary),
         `Blocked via ${e.source_name || "external calendar"}`,
         "CONFIRMED"
       );
@@ -177,4 +178,12 @@ const handler = async (req: Request): Promise<Response> => {
   }
 };
 
+// Some platforms (e.g. VRBO) put the guest's name in the event title ("Reserved - Name").
+// Keep only the generic part so no personal data leaves through this public feed.
+const publicSummary = (summary: string | null): string => {
+  const base = (summary ?? "").split(/\s[-–:]\s/)[0].trim();
+  return base || "Reserved";
+};
+
 serve(handler);
+

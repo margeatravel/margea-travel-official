@@ -135,11 +135,17 @@ const handler = async (req: Request): Promise<Response> => {
     // Initialize Supabase client with service role for database operations
     const supabaseClient = createClient(supabaseUrl, serviceRoleKey);
 
-    // Fetch all properties with external iCal URLs
-    const { data: properties, error: propertiesError } = await supabaseClient
-      .from("properties")
-      .select("id, title, external_ical_urls")
-      .not("external_ical_urls", "is", null);
+    // Calendar links carry secret tokens, so they live in a private table
+    // (property_ical_sources: RLS on, admins only) and never in the public properties table.
+    const { data: sources, error: propertiesError } = await supabaseClient
+      .from("property_ical_sources")
+      .select("property_id, urls, properties(title)");
+
+    const properties = (sources ?? []).map((s: any) => ({
+      id: s.property_id as string,
+      title: (s.properties?.title ?? "") as string,
+      external_ical_urls: ((s.urls ?? []) as string[]).filter(Boolean),
+    }));
 
     if (propertiesError) {
       logStep("Error fetching properties", propertiesError);
@@ -287,3 +293,4 @@ const handler = async (req: Request): Promise<Response> => {
 };
 
 serve(handler);
+
