@@ -186,7 +186,7 @@ export function relatedPosts(posts, post, n = 3) {
 }
 
 export function absoluteImage(src) {
-  if (!src) return `${SITE_URL}/og-image-v2.jpg`;
+  if (!src) return `${SITE_URL}/og-image-v3.jpg`;
   return src.startsWith("http") ? src : `${SITE_URL}${src}`;
 }
 

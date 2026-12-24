@@ -13,7 +13,7 @@ interface SEOProps {
 
 export function SEO({ title, description, path, image, type = "website", jsonLd }: SEOProps) {
   const url = `${BASE_URL}${path}`;
-  const ogImage = image || `${BASE_URL}/og-image-v2.jpg`;
+  const ogImage = image || `${BASE_URL}/og-image-v3.jpg`;
   const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
