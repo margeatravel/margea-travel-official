@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Download, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
+import { useAdminGate } from "@/hooks/useAdminGate";
 
 // Mirrors listingIdFromSourceUrl in ical-export
 const listingIdFromSourceUrl = (sourceUrl: string): string | null => {
@@ -39,28 +40,33 @@ export default function IcalExportSources() {
   const [loading, setLoading] = useState(true);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
+  // Internal tool: the calendar links carry secret tokens, so only admins may see this page.
+  const gate = useAdminGate("/ical-export-sources");
+
   useEffect(() => {
+    if (gate !== "admin") return;
     const load = async () => {
       try {
+        // Links live in a private table (RLS: admins only), never in the public properties table.
         const { data, error } = await supabase
-          .from("properties")
-          .select("id, title, external_ical_urls")
-          .not("external_ical_urls", "is", null);
+          .from("property_ical_sources")
+          .select("property_id, urls, properties(title)");
 
         if (error) throw error;
 
         const built: Row[] = [];
         for (const p of data ?? []) {
-          const urls: string[] = p.external_ical_urls || [];
+          const urls: string[] = p.urls || [];
+          const title = (p.properties as { title: string } | null)?.title ?? p.property_id;
           for (const url of urls) {
             const sourceId = listingIdFromSourceUrl(url);
             built.push({
-              propiedad: p.title,
-              property_id: p.id,
+              propiedad: title,
+              property_id: p.property_id,
               source_id: sourceId ?? "(sin id)",
               canal: channelFromUrl(url),
               source_url: url,
-              url_para_pegar: `${SUPABASE_URL}/functions/v1/ical-export?property_id=${p.id}&exclude_source=${sourceId ?? ""}`,
+              url_para_pegar: `${SUPABASE_URL}/functions/v1/ical-export?property_id=${p.property_id}&exclude_source=${sourceId ?? ""}`,
             });
           }
         }
@@ -77,7 +83,7 @@ export default function IcalExportSources() {
       }
     };
     load();
-  }, []);
+  }, [gate]);
 
   const copyUrl = async (row: Row, idx: number) => {
     await navigator.clipboard.writeText(row.url_para_pegar);
@@ -113,6 +119,14 @@ export default function IcalExportSources() {
     }
     return Array.from(map.entries());
   }, [rows]);
+
+  if (gate !== "admin") {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-lg">{gate === "checking" ? "Cargando…" : "Acceso solo para administradores."}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">

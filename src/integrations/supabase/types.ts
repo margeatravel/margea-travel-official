@@ -792,7 +792,6 @@ export type Database = {
           cleaning_fee: number
           created_at: string
           description: string
-          external_ical_urls: string[] | null
           id: string
           image_urls: string[] | null
           location: string
@@ -816,7 +815,6 @@ export type Database = {
           cleaning_fee?: number
           created_at?: string
           description: string
-          external_ical_urls?: string[] | null
           id?: string
           image_urls?: string[] | null
           location: string
@@ -840,7 +838,6 @@ export type Database = {
           cleaning_fee?: number
           created_at?: string
           description?: string
-          external_ical_urls?: string[] | null
           id?: string
           image_urls?: string[] | null
           location?: string
@@ -860,6 +857,32 @@ export type Database = {
             foreignKeyName: "properties_parent_property_id_fkey"
             columns: ["parent_property_id"]
             isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      property_ical_sources: {
+        Row: {
+          property_id: string
+          updated_at: string
+          urls: string[]
+        }
+        Insert: {
+          property_id: string
+          updated_at?: string
+          urls?: string[]
+        }
+        Update: {
+          property_id?: string
+          updated_at?: string
+          urls?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "property_ical_sources_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: true
             referencedRelation: "properties"
             referencedColumns: ["id"]
           },

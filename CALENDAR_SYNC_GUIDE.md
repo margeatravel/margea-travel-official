@@ -117,7 +117,7 @@ Your iCal export includes:
 
 ### Database Tables
 
-- `properties.external_ical_urls`: Stores imported calendar URLs
+- `property_ical_sources.urls`: Stores imported calendar URLs. Private table (RLS, admins only): these links carry secret tokens and must never be exposed on the public `properties` table
 - `external_bookings`: Stores bookings imported from external calendars
 - `bookings`: Your website's native bookings
 
