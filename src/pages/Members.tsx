@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import membersHeroKayak from "@/assets/members-hero-boats.png";
 import { useMemberSession } from "@/hooks/useMemberSession";
+import { MembersHowItWorks, MembersExplore } from "@/components/members/MembersShowcase";
 
 const memberSchema = z.object({
   first_name: z.string().trim().min(1, "First name is required").max(100),
@@ -265,41 +266,11 @@ export default function Members() {
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="py-20 md:py-28 bg-[#f7f6f3]">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="font-cormorant text-3xl md:text-5xl text-[#1d2839] mb-4">
-              It's Simple.
-            </h2>
-            <div className="w-16 h-[2px] bg-[#c9a96e] mx-auto" />
-          </div>
-          <div className="relative">
-            {/* Connecting line - desktop only */}
-            <div className="hidden md:block absolute top-8 left-[16%] right-[16%] h-[1px] bg-gradient-to-r from-transparent via-[#c9a96e]/50 to-transparent" />
-            <div className="grid md:grid-cols-3 gap-10 md:gap-6 relative">
-              {[
-                { n: 1, text: "Create your free account" },
-                { n: 2, text: "Make your first direct booking" },
-                { n: 3, text: "Enjoy member benefits on every stay" },
-              ].map((s) => (
-                <div key={s.n} className="text-center">
-                  <div className="relative inline-flex">
-                    <div className="w-16 h-16 rounded-full bg-[#c9a96e] flex items-center justify-center mx-auto mb-5 shadow-lg shadow-[#c9a96e]/20 relative z-10">
-                      <span className="font-cormorant text-2xl text-[#1d2839] font-semibold">
-                        {s.n}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="font-inter text-[15px] text-[#1d2839]/80 max-w-[220px] mx-auto leading-relaxed">
-                    {s.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* HOW IT WORKS (interactive) */}
+      <MembersHowItWorks />
+
+      {/* EXPLORE (swipeable photos) */}
+      <MembersExplore />
 
       {/* REGISTRATION FORM */}
       <section id="join-form" className="py-20 md:py-28 bg-white">
@@ -462,13 +433,18 @@ export default function Members() {
       </section>
 
       {/* FOOTER CTA BANNER */}
-      <section className="py-12 bg-[#1d2839] border-t border-[#c9a96e]/20">
-        <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <section className="relative py-16 md:py-20 bg-[#1d2839] border-t border-[#c9a96e]/20 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/blog/playa-caribe-vista-aerea.webp)" }}
+        />
+        <div className="absolute inset-0 bg-[#1d2839]/75" />
+        <div className="relative max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <h3 className="font-cormorant text-2xl md:text-3xl text-white mb-1">
               Have questions? We're here.
             </h3>
-            <p className="font-inter text-[13px] text-white/60">
+            <p className="font-inter text-[13px] text-white/80">
               Chat with our concierge anytime on WhatsApp.
             </p>
           </div>
