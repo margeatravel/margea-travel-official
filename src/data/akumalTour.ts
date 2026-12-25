@@ -33,7 +33,7 @@ export const akumalTour: AkumalTourData = {
     "2 water bottles per person",
   ],
   notIncluded: [
-    "Eco-tax 20 USD per person (payment in cash only)",
+    "Eco-tax 25 USD per person (payment in cash only)",
     "Drinks during the meal",
   ],
 };
