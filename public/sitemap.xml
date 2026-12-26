@@ -36,6 +36,10 @@
   <url><loc>https://www.margeatravel.com/party</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.margeatravel.com/tours/coco-bongo-cancun</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.margeatravel.com/tours/coco-bongo-playa-del-carmen</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.margeatravel.com/tours/xcaret</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.margeatravel.com/tours/xcaret-plus</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.margeatravel.com/tours/xel-ha</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.margeatravel.com/tours/xoximilco</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.margeatravel.com/yachts</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.margeatravel.com/concierge</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.margeatravel.com/custom-package</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

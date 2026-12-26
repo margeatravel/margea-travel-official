@@ -43,6 +43,15 @@ const TOUR_LINKS: TourLink[] = [
   { title: "Extreme Adventuring + Snorkeling Adventure Package", catalog: "Super Combo: Extreme Adventuring + Snorkeling Adventure" },
   { title: "Full Experience Adventure Two Days ATV Package", catalog: "Full Experience 2 días: Snorkel + Caballo + ATV + Cenotes (Combo 3)" },
   { title: "Snorkeling Adventure with Cenote Adventure Package", catalog: "Snorkeling Adventure + Cenote Adventure (Combo 2)" },
+  // Grupo Xcaret parks, booked through Grupo Extreme. Xcaret, Xcaret Plus and Xel-Há have a low-season
+  // and a high-season net rate and the season dates are not confirmed yet: no price is stated (noRate).
+  // Xoximilco has one net rate per option all year.
+  { title: "Xcaret", catalog: "Xcaret (entrada al parque)", noRate: true },
+  { title: "Xcaret Plus", catalog: "Xcaret Plus (parque + buffet + show)", noRate: true },
+  { title: "Xel-Há All Inclusive", catalog: "Xel-Há All Inclusive", noRate: true },
+  { title: "Xoximilco", variant: "Admission only", catalog: "Xoxi Cancún (canal + cena + fiesta)", rate: "Solo entrada" },
+  { title: "Xoximilco", variant: "With transportation from Cancún", catalog: "Xoxi Cancún (canal + cena + fiesta)", rate: "Con transporte desde Cancún" },
+  { title: "Xoximilco", variant: "With transportation from Playa del Carmen", catalog: "Xoxi Cancún (canal + cena + fiesta)", rate: "Con transporte desde Playa del Carmen" },
 ];
 
 const findLink = (title: string, variant: string) =>

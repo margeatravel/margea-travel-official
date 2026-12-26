@@ -19,6 +19,10 @@ Margea is a Riviera Maya travel and property-management company. Guests book vac
 - [Isla Mujeres Catamaran Tour](/tours/isla-mujeres): Full-day catamaran, snorkeling and beach club from Cancún.
 - [Akumal Sea Turtle Tour](/tours/akumal-sea-turtle): Snorkel with sea turtles in Akumal.
 - [Dolphin Swim Experience](/tours/dolphin-swim-experience): Swim-with-dolphins experience.
+- [Xcaret](/tours/xcaret): Xcaret park admission, with optional transportation from Cancún or Playa del Carmen.
+- [Xcaret Plus](/tours/xcaret-plus): Xcaret with buffet lunch, lockers and snorkel gear.
+- [Xel-Há All Inclusive](/tours/xel-ha): All-inclusive snorkeling park in a natural inlet.
+- [Xoximilco](/tours/xoximilco): Mexican fiesta on a trajinera in Cancún, with dinner and open bar.
 - [Yachts](/yachts): Private yacht charters.
 - [Concierge](/concierge): 24/7 concierge services.
 - [Custom Package](/custom-package): Custom vacation packages.

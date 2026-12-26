@@ -225,6 +225,58 @@ export const toursPricing: TourPricing[] = [
     adultAgeLabel: "Age 18+ (ID required)",
     seasonNote: "Closed on Mondays. Prices vary by day of the week.",
   },
+  // Grupo Xcaret parks, sold through Grupo Extreme (What To Do In Cancun). Public prices = the supplier's
+  // public pages (25 Dec 2026). Only Xcaret Plus publishes a child price (ages 5-11, 25% off);
+  // the other pages list one price per person, so children pay the same.
+  {
+    id: "xcaret",
+    title: "Xcaret",
+    currency: "USD",
+    variants: [
+      { id: "admission", title: "Admission only", adultPrice: 134, childPrice: 134 },
+      { id: "from-cancun", title: "With transportation from Cancún", adultPrice: 170, childPrice: 170 },
+      { id: "from-playa-del-carmen", title: "With transportation from Playa del Carmen", adultPrice: 160, childPrice: 160 },
+    ],
+    timeSlots: ["8:30 AM"],
+    childAgeLabel: "Under 12 (same price)",
+  },
+  {
+    id: "xcaret-plus",
+    title: "Xcaret Plus",
+    currency: "USD",
+    variants: [
+      { id: "admission", title: "Admission only", adultPrice: 177, childPrice: 132.75 },
+      { id: "from-cancun", title: "With transportation from Cancún", adultPrice: 213, childPrice: 159.75 },
+      { id: "from-playa-del-carmen", title: "With transportation from Playa del Carmen", adultPrice: 202, childPrice: 151.5 },
+    ],
+    timeSlots: ["8:30 AM"],
+    childAgeLabel: "Age 5-11",
+  },
+  {
+    id: "xel-ha",
+    title: "Xel-Há All Inclusive",
+    currency: "USD",
+    variants: [
+      { id: "admission", title: "Admission only", adultPrice: 131, childPrice: 131 },
+      { id: "from-cancun", title: "With transportation from Cancún", adultPrice: 167, childPrice: 167 },
+    ],
+    timeSlots: ["8:30 AM"],
+    childAgeLabel: "Under 12 (same price)",
+  },
+  {
+    id: "xoximilco",
+    title: "Xoximilco",
+    currency: "USD",
+    variants: [
+      { id: "admission", title: "Admission only (Mon–Sat)", adultPrice: 111, childPrice: 111 },
+      { id: "from-cancun", title: "With transportation from Cancún (Mon–Sat)", adultPrice: 137, childPrice: 137 },
+      { id: "from-playa-del-carmen", title: "With transportation from Playa del Carmen (Mon–Sat)", adultPrice: 147, childPrice: 147 },
+    ],
+    timeSlots: ["7:00 PM"],
+    closedWeekdays: [0],
+    childAgeLabel: "Under 12 (same price)",
+    seasonNote: "Open Monday to Saturday. Closed on Sundays.",
+  },
   // Packages
   {
     id: "extreme-snorkeling-package",

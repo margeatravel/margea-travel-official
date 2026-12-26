@@ -18,6 +18,7 @@ const translations = {
     subtitle: "Explore the best experiences in Riviera Maya",
     packagesSection: "Packages",
     toursSection: "Tours",
+    parksSection: "Parks",
     partySection: "Party",
   },
   es: {
@@ -25,6 +26,7 @@ const translations = {
     subtitle: "Explora las mejores experiencias en Riviera Maya",
     packagesSection: "Paquetes",
     toursSection: "Tours",
+    parksSection: "Parques",
     partySection: "Party",
   },
 };
@@ -242,6 +244,54 @@ export const partyCards = [
   },
 ];
 
+// Parks: Grupo Xcaret (admission only or with round-trip transportation)
+export const parkCards = [
+  {
+    id: "xcaret",
+    image: "/tour-images/xcaret/xcaret-caleta-vista-aerea.webp",
+    title: "Xcaret",
+    subtitle: "Underground rivers, wildlife and the México Espectacular show",
+    duration: "Full day",
+    rating: 0,
+    reviews: 0,
+    highlights: ["3 underground rivers", "Beach & natural pools", "Aquarium, aviary & butterflies", "Night show included"],
+    pricing: { currentPrice: getFromPrice("xcaret") },
+  },
+  {
+    id: "xcaret-plus",
+    image: "/tour-images/xcaret-plus/xcaret-plus-cascada-entrada.webp",
+    title: "Xcaret Plus",
+    subtitle: "Xcaret with buffet lunch, lockers and snorkel gear",
+    duration: "Full day",
+    rating: 0,
+    reviews: 0,
+    highlights: ["Buffet lunch & drinks", "Plus Area lockers", "Snorkel gear included", "Night show included"],
+    pricing: { currentPrice: getFromPrice("xcaret-plus") },
+  },
+  {
+    id: "xel-ha",
+    image: "/tour-images/xel-ha/xel-ha-caleta-vista-aerea.webp",
+    title: "Xel-Há All Inclusive",
+    subtitle: "Snorkeling in a natural inlet, food and open bar included",
+    duration: "Full day",
+    rating: 0,
+    reviews: 0,
+    highlights: ["Unlimited snorkeling", "Buffets & open bar", "River tubing", "Zip-lines & cliff jumps"],
+    pricing: { currentPrice: getFromPrice("xel-ha") },
+  },
+  {
+    id: "xoximilco",
+    image: "/tour-images/xoximilco/xoximilco-fiesta-trajinera.webp",
+    title: "Xoximilco",
+    subtitle: "Mexican fiesta on a trajinera in Cancún (Mon–Sat)",
+    duration: "3 hours (night)",
+    rating: 0,
+    reviews: 0,
+    highlights: ["Trajinera canal ride", "Mexican dinner menu", "Open bar", "Live mariachi & more"],
+    pricing: { currentPrice: getFromPrice("xoximilco") },
+  },
+];
+
 const packages = [
   {
     id: "extreme-snorkeling-package",
@@ -279,7 +329,7 @@ const packages = [
 ];
 
 // All tour cards in display order (also used by the home carousel)
-export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...partyCards];
+export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...parkCards, ...partyCards];
 
 // Tours bookable this month: seasonal tours (e.g. whale sharks, May–September) drop out of
 // "popular" lists when out of season. The full /tours page still lists everything.
@@ -298,7 +348,9 @@ export default function Tours() {
     !query || norm(card.title).includes(norm(query)) || norm(card.subtitle || "").includes(norm(query));
   const filteredPackages = packages.filter(matches);
   const partyIds = new Set(partyCards.map((c) => c.id));
-  const filteredTours = allTourCards.filter((c) => !partyIds.has(c.id)).filter(matches);
+  const parkIds = new Set(parkCards.map((c) => c.id));
+  const filteredTours = allTourCards.filter((c) => !partyIds.has(c.id) && !parkIds.has(c.id)).filter(matches);
+  const filteredParks = parkCards.filter(matches);
   const filteredParty = partyCards.filter(matches);
 
   return (
@@ -345,6 +397,18 @@ export default function Tours() {
               ))}
             </div>
           </div>
+
+          {/* Parks Section */}
+          {filteredParks.length > 0 && (
+            <div id="parks" className="scroll-mt-24">
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">{t.parksSection}</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {filteredParks.map((tour) => (
+                  <TourCard key={tour.id} {...tour} />
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Party Section */}
           {filteredParty.length > 0 && (
