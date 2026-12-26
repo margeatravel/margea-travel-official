@@ -228,12 +228,14 @@ export const toursPricing: TourPricing[] = [
   // Grupo Xcaret parks, sold through Grupo Extreme (What To Do In Cancun). Public prices = the supplier's
   // public pages (25 Dec 2026). Only Xcaret Plus publishes a child price (ages 5-11, 25% off);
   // the other pages list one price per person, so children pay the same.
+  // Raised above the supplier page so no sale loses money at the high-season net after ~5% Stripe:
+  // Xcaret admission 134 -> 143 (net 135.84) and Xcaret Plus child admission 132.75 -> 134 (net 127.05).
   {
     id: "xcaret",
     title: "Xcaret",
     currency: "USD",
     variants: [
-      { id: "admission", title: "Admission only", adultPrice: 134, childPrice: 134 },
+      { id: "admission", title: "Admission only", adultPrice: 143, childPrice: 143 },
       { id: "from-cancun", title: "With transportation from Cancún", adultPrice: 170, childPrice: 170 },
       { id: "from-playa-del-carmen", title: "With transportation from Playa del Carmen", adultPrice: 160, childPrice: 160 },
     ],
@@ -245,7 +247,7 @@ export const toursPricing: TourPricing[] = [
     title: "Xcaret Plus",
     currency: "USD",
     variants: [
-      { id: "admission", title: "Admission only", adultPrice: 177, childPrice: 132.75 },
+      { id: "admission", title: "Admission only", adultPrice: 177, childPrice: 134 },
       { id: "from-cancun", title: "With transportation from Cancún", adultPrice: 213, childPrice: 159.75 },
       { id: "from-playa-del-carmen", title: "With transportation from Playa del Carmen", adultPrice: 202, childPrice: 151.5 },
     ],

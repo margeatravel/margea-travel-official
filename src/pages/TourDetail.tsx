@@ -300,7 +300,7 @@ const tourContent = {
       ],
       importantInfo: [
         "Park hours: every day, 8:30 am to 10:00 pm",
-        "Children ages 5 to 11 pay 25% less than adults; children under 4 enter free (ID required)",
+        "Children ages 5 to 11 pay a reduced price; children under 4 enter free (ID required)",
         "Admission only: you get to Xcaret on your own (Carretera Chetumal–Puerto Juárez Km 282, Playa del Carmen)",
         "With transportation: the pick-up time depends on your hotel; your Margea concierge confirms it after booking",
         "Children over 4.5 ft tall must show ID to verify their age",
@@ -835,7 +835,7 @@ const tourContent = {
       ],
       importantInfo: [
         "Horario del parque: todos los días, de 8:30 am a 10:00 pm",
-        "Los niños de 5 a 11 años pagan 25% menos que los adultos; los menores de 4 años entran gratis (se pide identificación)",
+        "Los niños de 5 a 11 años pagan precio reducido; los menores de 4 años entran gratis (se pide identificación)",
         "Solo entrada: llegas a Xcaret por tu cuenta (Carretera Chetumal–Puerto Juárez Km 282, Playa del Carmen)",
         "Con transporte: la hora de recogida depende de tu hotel; tu concierge de Margea te la confirma después de reservar",
         "Los niños de más de 1.40 m de estatura deben mostrar identificación para comprobar su edad",
