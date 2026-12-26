@@ -28,6 +28,7 @@ import { getLegacyRedirect } from "@/lib/legacy-routes";
 const translations = {
   en: {
     backToTours: "Back to Tours",
+    backToParks: "Back to Xcaret Parks",
     reviews: "reviews",
     duration: "Duration",
     minAge: "Min. Age",
@@ -44,6 +45,7 @@ const translations = {
   },
   es: {
     backToTours: "Volver a Tours",
+    backToParks: "Volver a Parques Xcaret",
     reviews: "reseñas",
     duration: "Duración",
     minAge: "Edad mínima",
@@ -1466,6 +1468,7 @@ export default function TourDetail() {
 
   const tours = getTours(language);
   const tour = tours.find((t) => t.id === id);
+  const isPark = ["xcaret", "xcaret-plus", "xel-ha", "xoximilco"].includes(id || "");
   useSetWhatsAppMessage(tour ? getTourWhatsAppMessage(language, tour.title) : null);
   
   // Get pricing from centralized config
@@ -1523,11 +1526,11 @@ export default function TourDetail() {
         <div className="container mx-auto px-4">
           <Button
             variant="ghost"
-            onClick={() => navigate("/tours")}
+            onClick={() => navigate(isPark ? "/xcaret-parks" : "/tours")}
             className="mb-6"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            {t.backToTours}
+            {isPark ? t.backToParks : t.backToTours}
           </Button>
 
           <div className="grid lg:grid-cols-2 gap-8">
