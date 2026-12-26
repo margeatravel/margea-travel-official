@@ -18,7 +18,6 @@ const translations = {
     subtitle: "Explore the best experiences in Riviera Maya",
     packagesSection: "Packages",
     toursSection: "Tours",
-    parksSection: "Parks",
     partySection: "Party",
   },
   es: {
@@ -26,7 +25,6 @@ const translations = {
     subtitle: "Explora las mejores experiencias en Riviera Maya",
     packagesSection: "Paquetes",
     toursSection: "Tours",
-    parksSection: "Parques",
     partySection: "Party",
   },
 };
@@ -348,9 +346,9 @@ export default function Tours() {
     !query || norm(card.title).includes(norm(query)) || norm(card.subtitle || "").includes(norm(query));
   const filteredPackages = packages.filter(matches);
   const partyIds = new Set(partyCards.map((c) => c.id));
+  // Parks live on their own page (/xcaret-parks)
   const parkIds = new Set(parkCards.map((c) => c.id));
   const filteredTours = allTourCards.filter((c) => !partyIds.has(c.id) && !parkIds.has(c.id)).filter(matches);
-  const filteredParks = parkCards.filter(matches);
   const filteredParty = partyCards.filter(matches);
 
   return (
@@ -397,18 +395,6 @@ export default function Tours() {
               ))}
             </div>
           </div>
-
-          {/* Parks Section */}
-          {filteredParks.length > 0 && (
-            <div id="parks" className="scroll-mt-24">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">{t.parksSection}</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {filteredParks.map((tour) => (
-                  <TourCard key={tour.id} {...tour} />
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Party Section */}
           {filteredParty.length > 0 && (

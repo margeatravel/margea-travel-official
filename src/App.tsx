@@ -63,6 +63,7 @@ import IslaMujeresLongTerm from "./pages/stays/isla-mujeres/IslaMujeresLongTerm"
 // Other pages
 import Tours from "./pages/Tours";
 import Party from "./pages/Party";
+import XcaretParks from "./pages/XcaretParks";
 import TourDetail from "./pages/TourDetail";
 import ChichenItzaDetail from "./pages/ChichenItzaDetail";
 import AkumalTourDetail from "./pages/AkumalTourDetail";
@@ -180,6 +181,7 @@ const App = () => {
               <Route path="/hotel/:id" element={<HotelDetail />} />
               <Route path="/tours" element={<Tours />} />
               <Route path="/party" element={<Party />} />
+              <Route path="/xcaret-parks" element={<XcaretParks />} />
               <Route path="/tours/chichen-itza" element={<ChichenItzaDetail />} />
               <Route path="/tours/akumal-sea-turtle" element={<AkumalTourDetail />} />
               <Route path="/tours/dolphin-swim-experience" element={<DolphinTourDetail />} />

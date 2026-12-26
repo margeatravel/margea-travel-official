@@ -79,6 +79,7 @@ export function Footer({ language }: FooterProps) {
             <ul className="space-y-2">
               <li><Link to="/stays" className={linkClass}>{t.stays}</Link></li>
               <li><Link to="/tours" className={linkClass}>{t.tours}</Link></li>
+              <li><Link to="/xcaret-parks" className={linkClass}>{language === "es" ? "Parques Xcaret" : "Xcaret Parks"}</Link></li>
               <li><Link to="/party" className={linkClass}>Party</Link></li>
               <li><Link to="/custom-package" className={linkClass}>{t.customPackage}</Link></li>
               <li><Link to="/concierge" className={linkClass}>{t.concierge}</Link></li>
