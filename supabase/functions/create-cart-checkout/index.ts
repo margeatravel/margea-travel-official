@@ -8,9 +8,7 @@ const corsHeaders = {
 
 // What each ticket line says on the Stripe page
 const adultTicket = (tourId: string) =>
-  tourId === "wave-runner" ? "Wave runner, up to 2 people"
-    : tourId === "sea-doo-jet-ski" ? "Jet ski, up to 2 people. Dock fee ($150 MXN per person) is paid at the marina"
-    : "Adult ticket";
+  tourId === "wave-runner" ? "Wave runner, up to 2 people" : "Adult ticket";
 const childTicket = (tourId: string) =>
   `Child ticket (Age ${tourId === "mayan-jungle-tour" ? "6-12" : "4-12"})`;
 
