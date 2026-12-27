@@ -22,6 +22,8 @@ interface TourBookingSummaryProps {
   onAddToCart?: () => void;
   isLoading?: boolean;
   contactMissing?: boolean;
+  /** Extras paid at the meeting point, not charged here */
+  payOnSite?: string[];
 }
 
 export function TourBookingSummary({
@@ -39,6 +41,7 @@ export function TourBookingSummary({
   onAddToCart,
   isLoading = false,
   contactMissing = false,
+  payOnSite,
 }: TourBookingSummaryProps) {
   const { language } = useLanguage();
   const adultTotal = adults * adultPrice;
@@ -130,7 +133,7 @@ export function TourBookingSummary({
           {adults > 0 && (
             <div className="flex justify-between text-sm mb-1">
               <span className="text-muted-foreground">
-                {adults} × {unit ? unit.one : "Adult"} ({currencySymbol}{adultPrice})
+                {adults} × {unit ? unit.one : "Adult"} ({currencySymbol}{adultPrice.toLocaleString()})
               </span>
               <span className="font-medium">
                 {currencySymbol}{adultTotal.toLocaleString()} {currencyLabel}
@@ -155,6 +158,16 @@ export function TourBookingSummary({
               {currencySymbol}{total.toLocaleString()} {currencyLabel}
             </span>
           </div>
+          {payOnSite && payOnSite.length > 0 && (
+            <div className="mt-3 rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900">
+              <p className="font-semibold">
+                {language === "es" ? "Se paga al llegar (no incluido en el total)" : "Paid on arrival (not included in the total)"}
+              </p>
+              {payOnSite.map((item) => (
+                <p key={item}>{item}</p>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Bottom tear effect */}

@@ -38,6 +38,7 @@ const TOUR_LINKS: TourLink[] = [
   { title: "Beach Taco Tour", catalog: "Beach Taco Tour: tacos frente al mar y Puerto Morelos" },
   { title: "Puerto Maya Wave Runner", variant: "Double 30 min", catalog: "Puerto Maya Wave Runner - Double 30 min", unit: "wave runner", meetThere: true },
   { title: "Puerto Maya Wave Runner", variant: "Double 1 hour", catalog: "Puerto Maya Wave Runner - Double 1 hour", unit: "wave runner", meetThere: true },
+  { title: "Sea-Doo Jet Ski Cancún", variant: "1 hour", catalog: "Jet Ski Sea-Doo Cancún - 1 hora", unit: "jet ski", meetThere: true },
   { title: "Mayan Jungle Tour", catalog: "Mayan Jungle Tour: lancha rápida, snorkel y ceremonia maya", meetThere: true },
   { title: "Whale Shark Snorkeling Adventure", catalog: "Whale Shark Tour con Snorkel y Transporte" },
   { title: "Extreme Adventuring + Snorkeling Adventure Package", catalog: "Super Combo: Extreme Adventuring + Snorkeling Adventure" },
@@ -63,8 +64,40 @@ export const tourUnit = (title: string, variant: string) => findLink(title, vari
 /** "2 adultos, 1 niños" or "2 wave runners". */
 export function groupLabel(title: string, variant: string, adults: number, children: number): string {
   const unit = tourUnit(title, variant);
-  if (unit) return `${adults} ${adults === 1 ? unit : unit.split(" ").map((w, i, a) => (a[0] === "wave" && i === 0 ? w : `${w}s`)).join(" ")}`;
+  if (unit) return `${adults} ${adults === 1 ? unit : unit.split(" ").map((w, i, a) => ((a[0] === "wave" || a[0] === "jet") && i === 0 ? w : `${w}s`)).join(" ")}`;
   return `${adults} adultos${children ? `, ${children} niños` : ""}`;
+}
+
+// What the guest must know before arriving, added to the confirmation email in both languages.
+// Same extras as payOnSite / optionalExtras on the website (src/data/toursPricing.ts, TourDetail.tsx).
+const GUEST_INFO: Record<string, { es: string[]; en: string[] }> = {
+  "Sea-Doo Jet Ski Cancún": {
+    es: [
+      "Punto de encuentro: Marina Kaybal, Blvd. Kukulcán Km 3.5, Zona Hotelera, Cancún. No incluye transporte: llega 20 minutos antes.",
+      "Se paga al llegar: muelle, $150 MXN por persona.",
+      "Extras opcionales: llevar los jet skis a tu yate, $300 MXN; paquete de fotos y video, pregúntanos el precio.",
+      "Incluye: jet ski Sea-Doo por 1 hora (hasta 2 personas), chalecos salvavidas, audio Bluetooth y explicación de seguridad.",
+      "Trae: traje de baño, bloqueador biodegradable e identificación.",
+      "Sujeto a clima: si el puerto está cerrado, el paseo se hace en la laguna o se cancela y se reembolsa.",
+    ],
+    en: [
+      "Meeting point: Marina Kaybal, Blvd. Kukulcán Km 3.5, Hotel Zone, Cancún. Transportation is not included: arrive 20 minutes early.",
+      "Paid on arrival: dock fee, $150 MXN per person.",
+      "Optional extras: jet skis taken to your yacht, $300 MXN; photo and video package, ask us for the price.",
+      "Included: Sea-Doo jet ski for 1 hour (up to 2 people), life jackets, Bluetooth audio and safety briefing.",
+      "Bring: swimwear, reef-safe sunscreen and ID.",
+      "Weather permitting: if the port is closed, the ride takes place in the lagoon or is canceled and refunded.",
+    ],
+  },
+};
+
+/** Lines for the client's confirmation email, once per tour. Empty when there is nothing to add. */
+export function guestInfoLines(titles: (string | undefined)[]): string[] {
+  const found = Object.keys(GUEST_INFO).filter((k) => titles.some((t) => norm(t || "") === norm(k)));
+  return found.flatMap((k) => [
+    `Información importante de ${k}:`, ...GUEST_INFO[k].es.map((l) => `• ${l}`), ``,
+    `Important information about ${k}:`, ...GUEST_INFO[k].en.map((l) => `• ${l}`), ``,
+  ]);
 }
 
 /** Arrival time as HH:MM for tours without pick-up ("1:00 PM" -> "13:00"); null for the rest. */

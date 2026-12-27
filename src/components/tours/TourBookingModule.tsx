@@ -38,6 +38,7 @@ interface TourBookingModuleProps {
   adultAgeLabel?: string;
   childAgeLabel?: string;
   unit?: TourPricing["unit"];
+  payOnSite?: TourPricing["payOnSite"];
 }
 
 export function TourBookingModule({
@@ -55,6 +56,7 @@ export function TourBookingModule({
   adultAgeLabel,
   childAgeLabel,
   unit,
+  payOnSite,
 }: TourBookingModuleProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   
@@ -454,7 +456,9 @@ export function TourBookingModule({
         childPrice={selectedVariant?.childPrice}
         currency={currency}
         onPayNow={handlePayNow}
-        onAddToCart={handleAddToCart}
+        // The cart adds everything up in USD, so tours priced in MXN are paid on their own
+        onAddToCart={currency === "USD" ? handleAddToCart : undefined}
+        payOnSite={payOnSite?.[es ? "es" : "en"]}
         isLoading={isLoading}
         contactMissing={!contactReady}
       />

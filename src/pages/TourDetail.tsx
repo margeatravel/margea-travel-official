@@ -38,6 +38,7 @@ const translations = {
     languages: "Languages",
     includes: "Includes:",
     notIncluded: "Not Included:",
+    optionalExtras: "Optional extras",
     importantInfo: "Important Information",
     whatToBring: "What to Bring",
     tourNotFound: "Tour not found",
@@ -55,6 +56,7 @@ const translations = {
     languages: "Idiomas",
     includes: "Incluye:",
     notIncluded: "No Incluido:",
+    optionalExtras: "Extras opcionales",
     importantInfo: "Información Importante",
     whatToBring: "Qué Llevar",
     tourNotFound: "Tour no encontrado",
@@ -162,6 +164,25 @@ const tourContent = {
         "Shopping at 'Mi Pueblito Mall'",
         "Tequila Tasting"
       ],
+    },
+    "sea-doo-jet-ski": {
+      title: "Sea-Doo Jet Ski Cancún",
+      subtitle: "Drive your own jet ski in the Mexican Caribbean",
+      description: "Drive your own Sea-Doo across the turquoise water of Cancún, at your own pace and with your own music. We give you a safety briefing before departure, so no previous experience is needed.",
+      duration: "1 hour",
+      transport: "Not included",
+      languages: [],
+      includes: ["Sea-Doo jet ski for 1 hour, up to 2 people", "Life jackets", "Bluetooth audio for your music", "Safety briefing before departure"],
+      notIncluded: ["Dock fee: $150 MXN per person, paid at the marina", "Transportation to the marina"],
+      optionalExtras: ["Jet skis taken to your yacht: $300 MXN", "Photo and video package of your ride: ask us for the price"],
+      importantInfo: [
+        "Price is per jet ski, up to 2 people",
+        "First departure 6:30 AM, last departure 5:00 PM",
+        "Meeting point: Marina Kaybal, Blvd. Kukulcán Km 3.5, Hotel Zone",
+        "Subject to availability and weather",
+        "If the port is closed, the ride takes place in the lagoon or is canceled and refunded",
+      ],
+      whatToBring: ["Swimwear", "Biodegradable (reef-safe) sunscreen", "ID", "Money for the dock fee"],
     },
     "wave-runner": {
       title: "Puerto Maya Wave Runner",
@@ -698,6 +719,25 @@ const tourContent = {
         "Degustación de Tequila"
       ],
     },
+    "sea-doo-jet-ski": {
+      title: "Sea-Doo Jet Ski Cancún",
+      subtitle: "Maneja tu propio jet ski en el Caribe mexicano",
+      description: "Maneja tu propio Sea-Doo en las aguas turquesa de Cancún, a tu ritmo y con tu música. Antes de salir te damos una explicación de seguridad, así que no necesitas experiencia.",
+      duration: "1 hora",
+      transport: "No incluido",
+      languages: [],
+      includes: ["Jet ski Sea-Doo por 1 hora, hasta 2 personas", "Chalecos salvavidas", "Audio Bluetooth para tu música", "Explicación de seguridad antes de salir"],
+      notIncluded: ["Muelle: $150 MXN por persona, se paga en la marina", "Transporte a la marina"],
+      optionalExtras: ["Llevar los jet skis a tu yate: $300 MXN", "Paquete de fotos y video de tu paseo: pregúntanos el precio"],
+      importantInfo: [
+        "El precio es por jet ski, hasta 2 personas",
+        "Primera salida 6:30 AM, última salida 5:00 PM",
+        "Punto de encuentro: Marina Kaybal, Blvd. Kukulcán Km 3.5, Zona Hotelera",
+        "Sujeto a disponibilidad y clima",
+        "Si el puerto está cerrado, el paseo se hace en la laguna o se cancela y se reembolsa",
+      ],
+      whatToBring: ["Traje de baño", "Bloqueador biodegradable", "Identificación", "Dinero para el muelle"],
+    },
     "wave-runner": {
       title: "Puerto Maya Wave Runner",
       subtitle: "Adrenalina sobre la Laguna Nichupté",
@@ -1147,6 +1187,8 @@ const getTours = (language: "en" | "es"): Array<{
   languages: string[];
   includes: string[];
   notIncluded?: string[];
+  /** Paid extras the guest can add */
+  optionalExtras?: string[];
   importantInfo?: string[];
   whatToBring?: string[];
   familyNote?: {
@@ -1274,6 +1316,16 @@ const getTours = (language: "en" | "es"): Array<{
     reviews: 1245,
     minAge: "13+",
     schedules: ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"],
+  },
+  {
+    id: "sea-doo-jet-ski",
+    image: "/tour-images/jet-ski/sea-doo-1.webp",
+    galleryImages: [1, 2, 3, 4, 5, 6].map((n) => `/tour-images/jet-ski/sea-doo-${n}.webp`),
+    ...tourContent[language]["sea-doo-jet-ski"],
+    rating: 0,
+    reviews: 0,
+    minAge: "",
+    schedules: [language === "es" ? "6:30 AM a 5:00 PM" : "6:30 AM to 5:00 PM"],
   },
   {
     id: "mayan-jungle-tour",
@@ -1604,6 +1656,7 @@ export default function TourDetail() {
                   </div>
                 </div>
 
+                {tour.minAge && (
                 <div className="flex items-center gap-2">
                   <Users className="w-5 h-5 text-muted-foreground" />
                   <div>
@@ -1611,6 +1664,7 @@ export default function TourDetail() {
                     <p className="font-medium">{tour.minAge}</p>
                   </div>
                 </div>
+                )}
 
                 <div className="flex items-center gap-2">
                   <Calendar className="w-5 h-5 text-muted-foreground" />
@@ -1628,6 +1682,7 @@ export default function TourDetail() {
                   </div>
                 </div>
 
+                {tour.languages.length > 0 && (
                 <div className="flex items-center gap-2 col-span-2">
                   <Globe className="w-5 h-5 text-muted-foreground" />
                   <div>
@@ -1635,6 +1690,7 @@ export default function TourDetail() {
                     <p className="font-medium capitalize">{language === "en" ? tour.languages.join(" and ") : tour.languages.join(" y ")}</p>
                   </div>
                 </div>
+                )}
               </div>
 
               {/* Includes */}
@@ -1701,6 +1757,24 @@ export default function TourDetail() {
                 </Card>
               )}
 
+              {/* Optional extras */}
+              {tour.optionalExtras && tour.optionalExtras.length > 0 && (
+                <Card className="p-6">
+                  <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
+                    <Info className="w-5 h-5" style={{ color: '#b8975a' }} />
+                    {t.optionalExtras}
+                  </h3>
+                  <ul className="space-y-2">
+                    {tour.optionalExtras.map((item, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <span style={{ color: '#b8975a' }}>+</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              )}
+
               {/* Important Information */}
               {tour.importantInfo && tour.importantInfo.length > 0 && (
                 <Card className="p-6">
@@ -1756,6 +1830,7 @@ export default function TourDetail() {
                   adultAgeLabel={tourPricing.adultAgeLabel}
                   childAgeLabel={tourPricing.childAgeLabel}
                   unit={tourPricing.unit}
+                  payOnSite={tourPricing.payOnSite}
                 />
               ) : (
                 <Card className="p-6">

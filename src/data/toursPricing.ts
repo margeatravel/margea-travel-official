@@ -41,6 +41,8 @@ export interface TourPricing {
   };
   /** Set when there is no pick-up and guests go straight to the provider. */
   meetingPoint?: string;
+  /** Extras the guest pays on site: shown before paying and on the confirmation page. */
+  payOnSite?: { en: string[]; es: string[] };
 }
 
 // timeSlots = supplier departure times. Tours with a bokunExperienceId show live departures instead.
@@ -168,6 +170,25 @@ export const toursPricing: TourPricing[] = [
       oneEs: "moto", manyEs: "motos", per: "wave runner (2 people)", perEs: "moto (2 personas)", capacity: "up to 2 people each",
     },
     meetingPoint: "Puerto Maya, Blvd. Kukulcán Km 16.296, Zona Hotelera, Cancún",
+  },
+  {
+    // Dream Jet Skis. Same extras in supabase/functions/_shared/providers.ts (confirmation email)
+    id: "sea-doo-jet-ski",
+    title: "Sea-Doo Jet Ski Cancún",
+    currency: "MXN",
+    variants: [
+      { id: "1-hour", title: "1 hour", adultPrice: 1900, childPrice: null },
+    ],
+    timeSlots: ["6:30 AM", "7:00 AM", "8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"],
+    unit: {
+      one: "Jet ski", many: "Jet skis", note: "Up to 2 people each",
+      oneEs: "jet ski", manyEs: "jet skis", per: "jet ski (2 people)", perEs: "jet ski (2 personas)", capacity: "up to 2 people each",
+    },
+    meetingPoint: "Marina Kaybal, Blvd. Kukulcán Km 3.5, Zona Hotelera, Cancún",
+    payOnSite: {
+      en: ["Dock fee: $150 MXN per person"],
+      es: ["Muelle: $150 MXN por persona"],
+    },
   },
   {
     id: "mayan-jungle-tour",

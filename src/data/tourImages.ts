@@ -14,6 +14,7 @@ export const tourImageMap: Record<string, string> = {
   "dolphin-swim-experience": media("/tour-images/dolphin-tulum-5.jpg"),
   "isla-mujeres": media("/property-images/isla-mujeres-hero.webp"),
   "wave-runner": media("/tour-images/wave-runner-1.jpeg"),
+  "sea-doo-jet-ski": "/tour-images/jet-ski/sea-doo-card.webp",
   "mayan-jungle-tour": media("/tour-images/mayan-jungle-tour-1.jpeg"),
   "extreme-snorkeling-package": media("/tour-images/extreme-combo-1.png"),
   "full-experience-two-days": media("/tour-images/extreme-adventuring-1.png"),

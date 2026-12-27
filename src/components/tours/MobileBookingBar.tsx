@@ -42,7 +42,7 @@ export function MobileBookingBar({ tourTitle, fromPrice, currency, bookingRef, u
             ? language === "es" ? `Desde, por ${unit.perEs}` : `From, per ${unit.per}`
             : language === "es" ? "Desde, por persona" : "From, per person"}</div>
         <div className="text-[19px] font-bold text-[#1d2839] whitespace-nowrap">
-          ${fromPrice} <span className="text-[13px] font-medium">{currency}</span>
+          ${fromPrice.toLocaleString("en-US")} <span className="text-[13px] font-medium">{currency}</span>
         </div>
       </div>
       <a

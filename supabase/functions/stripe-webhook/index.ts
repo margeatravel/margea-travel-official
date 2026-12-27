@@ -12,7 +12,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import {
-  arrivalTime, catalogIdByName, ccFor, findProvider, groupLabel, norm, otherSale, profitLines, resolveTour, resolveTransport, tourNotice, tourUnit, transportNotice, whatsappLink,
+  arrivalTime, catalogIdByName, ccFor, findProvider, groupLabel, guestInfoLines, norm, otherSale, profitLines, resolveTour, resolveTransport, tourNotice, tourUnit, transportNotice, whatsappLink,
   type NetInfo, type Notice, type OtherSale, type Provider,
 } from "../_shared/providers.ts";
 
@@ -294,6 +294,7 @@ serve(async (req: Request) => {
     await sendEmail(clientEmail, `Reserva confirmada — Margea Travel`,
       [`Hola ${clientName},`, ``, `Tu reserva quedó confirmada y pagada:`, ``, ...lines, ``,
        `Total pagado: ${money(total, currency)}`, ``,
+       ...guestInfoLines(services.map((s) => s.tourTitle)),
        `Gracias por reservar con Margea Travel.`, `reservas@margeatravel.com`].join("\n"));
   }
   // Provider notices and net cost of each service

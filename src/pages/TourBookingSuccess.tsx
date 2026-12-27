@@ -171,6 +171,7 @@ export default function TourBookingSuccess() {
               <div className="px-6 py-5 space-y-5">
                 {booking.items.map((i, n) => {
                   const meetingPoint = pricingFor(i.title)?.meetingPoint;
+                  const payOnSite = pricingFor(i.title)?.payOnSite?.[es ? "es" : "en"];
                   const calendar = calendarUrl(i);
                   return (
                     <div key={n} className="space-y-3">
@@ -205,6 +206,12 @@ export default function TourBookingSuccess() {
                           </div>
                         )}
                       </div>
+                      {payOnSite && (
+                        <div className="rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900">
+                          <p className="font-semibold">{es ? "Se paga al llegar" : "Paid on arrival"}</p>
+                          {payOnSite.map((item) => <p key={item}>{item}</p>)}
+                        </div>
+                      )}
                       {calendar && (
                         <Button asChild variant="outline" size="sm" className="gap-2">
                           <a href={calendar} target="_blank" rel="noopener noreferrer">

@@ -174,6 +174,22 @@ const waveRunnerCard = {
   },
 };
 
+// Sea-Doo jet ski card (also shown on /yachts)
+export const jetSkiCard = {
+  id: "sea-doo-jet-ski",
+  image: "/tour-images/jet-ski/sea-doo-card.webp",
+  title: "Sea-Doo Jet Ski Cancún",
+  subtitle: "Drive your own jet ski in the Mexican Caribbean",
+  duration: "1 hour",
+  rating: 0,
+  reviews: 0,
+  hideRating: true,
+  currency: "MXN" as const,
+  highlights: ["Price per jet ski, up to 2 people", "No experience needed", "Bluetooth audio for your music"],
+  minPeople: "per jet ski",
+  pricing: { currentPrice: getFromPrice("sea-doo-jet-ski") },
+};
+
 // Mayan Jungle Tour card
 const mayanJungleCard = {
   id: "mayan-jungle-tour",
@@ -327,7 +343,7 @@ const packages = [
 ];
 
 // All tour cards in display order (also used by the home carousel)
-export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, mayanJungleCard, ...parkCards, ...partyCards];
+export const allTourCards = [chichenItzaCard, islaMujeresCard, whaleSharkCard, akumalCard, dolphinCard, ...tours, waveRunnerCard, jetSkiCard, mayanJungleCard, ...parkCards, ...partyCards];
 
 // Tours bookable this month: seasonal tours (e.g. whale sharks, May–September) drop out of
 // "popular" lists when out of season. The full /tours page still lists everything.

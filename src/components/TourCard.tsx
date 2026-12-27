@@ -19,6 +19,8 @@ interface TourCardProps {
   minPeople?: string;
   /** Oculta la calificación cuando el tour no tiene reseñas propias. */
   hideRating?: boolean;
+  /** Moneda del precio (USD por defecto). */
+  currency?: "USD" | "MXN";
   pricing: {
     shared?: {
       currentPrice: number;
@@ -42,6 +44,7 @@ export function TourCard({
   highlights,
   minPeople,
   hideRating,
+  currency = "USD",
   pricing,
 }: TourCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -122,8 +125,8 @@ export function TourCard({
           <div className="pt-3 border-t border-[rgba(29,40,57,0.07)] mt-auto">
             <div className="flex items-baseline gap-1">
               <span className="text-[13px] text-[#6b7280]">From</span>
-              <span className="font-inter font-bold text-[19px] text-[#1d2839]">${fromPrice}</span>
-              <span className="text-[13px] text-[#6b7280]">USD</span>
+              <span className="font-inter font-bold text-[19px] text-[#1d2839]">${fromPrice.toLocaleString("en-US")}</span>
+              <span className="text-[13px] text-[#6b7280]">{currency}</span>
               {minPeople && (
                 <span className="text-[11px] text-[#6b7280] ml-1">({minPeople})</span>
               )}

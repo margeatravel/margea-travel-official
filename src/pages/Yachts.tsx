@@ -6,11 +6,15 @@ import { yachts } from "@/data/yachts-data";
 import { ActivityHero } from "@/components/ActivityHero";
 import { media } from "@/lib/media";
 import { useSearchParams } from "react-router-dom";
+import { TourCard } from "@/components/TourCard";
+import { jetSkiCard } from "@/pages/Tours";
 
 const translations = {
   en: {
     title: "Luxury Yacht Charter",
     subtitle: "Discover our exclusive fleet of yachts in Cancún and Riviera Maya",
+    jetSkiTitle: "Wave Runners & Jet Skis",
+    jetSkiSubtitle: "Drive your own jet ski in the Mexican Caribbean",
     notesTitle: "Good to know",
     notes: [
       "Extra passenger: $1,000 MXN per person, up to the yacht's maximum capacity.",
@@ -22,6 +26,8 @@ const translations = {
   es: {
     title: "Renta de Yates de Lujo",
     subtitle: "Descubre nuestra flota exclusiva de yates en Cancún y Riviera Maya",
+    jetSkiTitle: "Wave Runners y Jet Skis",
+    jetSkiSubtitle: "Maneja tu propio jet ski en el Caribe mexicano",
     notesTitle: "Información importante",
     notes: [
       "Pasajero extra: $1,000 MXN por persona, hasta la capacidad máxima del yate.",
@@ -97,6 +103,14 @@ export default function Yachts() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div id="jet-skis" className="mt-16 scroll-mt-24">
+            <h2 className="text-2xl md:text-3xl font-bold mb-1">{t.jetSkiTitle}</h2>
+            <p className="text-muted-foreground mb-6">{t.jetSkiSubtitle}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <TourCard {...jetSkiCard} />
+            </div>
           </div>
         </div>
       </section>

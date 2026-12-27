@@ -116,6 +116,10 @@ const TOUR_META: Record<string, { title: string; description: string }> = {
     title: "Puerto Maya Wave Runner",
     description: "Adrenaline ride across the Nichupté Lagoon on wave runners.",
   },
+  "sea-doo-jet-ski": {
+    title: "Sea-Doo Jet Ski Cancún",
+    description: "Drive your own Sea-Doo jet ski in the Mexican Caribbean. 1 hour, up to 2 people.",
+  },
   "mayan-jungle-tour": {
     title: "Mayan Jungle Tour",
     description: "Speed boat, snorkeling & sacred Mayan ceremony in the jungle.",
